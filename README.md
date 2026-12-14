@@ -686,6 +686,7 @@ Other agents: replace `--claude` with `--cursor`, `--opencode` or `--universal`.
 | [Prompt Master](https://github.com/nidhinjs/prompt-master) | Turns loose ideas into a ready prompt for any AI tool | Free | ✅ Situational |
 | [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* | ✅ Situational |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* | ✅ Situational |
+| [ASC CLI Skills](https://github.com/rorkai/app-store-connect-cli-skills) | Ship iOS and macOS apps with the asc CLI | Free* | ✅ Situational |
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
@@ -996,6 +997,30 @@ Persistent memory for the agent, so it does not reread what it already analyzed 
 For other agents: `npx claude-mem install --ide <agent>`
 
 **Repository:** [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
+
+</details>
+
+<details>
+<summary><b>ASC CLI Skills</b>: ship iOS and macOS apps with the asc CLI</summary>
+
+**Rating:** ✅ Situational · **Cost:** Free* · **Works with:** Claude Code, Codex
+
+A community skill pack that lets an agent run App Store Connect work through the asc CLI.
+
+**What it does:** covers Xcode archive and export, TestFlight, metadata and screenshots, signing, release submission and Apple Ads. Mutating steps start with a read-only plan or dry run, and several skills require your approval before they change anything. One skill drives the App Store Connect web UI to create an app record, because no public API exists for that.
+
+**When to use:** when you ship an iOS or macOS app and want the agent to handle uploads, submissions or signing, or to find the right `asc` command and flags.
+
+> [!WARNING]
+> Unofficial and not affiliated with Apple. It needs the asc CLI and an Apple developer account, and its commands can change live App Store Connect and Apple Ads data, so review each plan before approving it.
+
+**Install**
+
+```bash
+npx skills add rorkai/app-store-connect-cli-skills
+```
+
+**Repository:** [rorkai/app-store-connect-cli-skills](https://github.com/rorkai/app-store-connect-cli-skills) · MIT
 
 </details>
 
