@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins and command-line tools for coding agents s
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**53 entries** · list last changed on 2026-12-14<!-- STATS-END -->
+<!-- STATS-START -->**54 entries** · list last changed on 2026-12-14<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -1592,6 +1592,7 @@ Realistic soundtracks for videos made with code, built from real licensed record
 | [Document skills](https://github.com/anthropics/skills) | Read and create real PDF, Word, PowerPoint and Excel files | Free |
 | [teach](https://github.com/mattpocock/skills) | The agent teaches you a topic over several sessions | Free |
 | [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* |
+| [Firecrawl Workflows](https://github.com/firecrawl/firecrawl-workflows) | Sourced web research, SEO audits and lead lists | Free* |
 
 <details>
 <summary><b>Humanizer</b>: removes the "AI feel" from text</summary>
@@ -1750,6 +1751,30 @@ Researches what people posted about a topic in the last 30 days, ranked by real 
 ```
 
 **Repository:** [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
+
+</details>
+
+<details>
+<summary><b>Firecrawl Workflows</b>: sourced web research, SEO audits and lead lists</summary>
+
+**Cost:** Free* (the skills are free; the Firecrawl service they call needs an account and API key) · **Works with:** Claude Code, Codex, Cursor
+
+Firecrawl's own set of workflow skills that turn web research into a finished, sourced deliverable.
+
+**What it does:** covers SEO audits, research reports, lead lists, QA reports for live sites, knowledge bases and a DESIGN.md extracted from an existing website. Each skill drives the Firecrawl CLI and keeps the source evidence with its result.
+
+**When to use:** when you ask for something like "audit this site's SEO", "build a prospect list" or "turn these docs into RAG-ready files" and want a sourced result instead of raw scraping.
+
+> [!WARNING]
+> Requires a Firecrawl account and a FIRECRAWL_API_KEY. The skills run the Firecrawl CLI on your machine and call Firecrawl's hosted service. Lead and SEO data from its Alexandria providers needs an authenticated account, and an organization admin may have to accept a provider's data terms.
+
+**Install**
+
+```bash
+npx skills add firecrawl/firecrawl-workflows
+```
+
+**Repository:** [firecrawl/firecrawl-workflows](https://github.com/firecrawl/firecrawl-workflows) · ISC
 
 </details>
 
