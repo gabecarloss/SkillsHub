@@ -144,6 +144,7 @@ npx skills add https://github.com/cloudflare/security-audit-skill --skill securi
 | [Image to Code](https://github.com/Leonxlnx/taste-skill) | Generates a design image first, then the code | Free* | ✅ Situational |
 | [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free | ✅ Situational |
 | [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* | ✅ Situational |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | Correct GSAP animations, ScrollTrigger and React cleanup | Free | ✅ Situational |
 
 <details>
 <summary><b>Impeccable</b>: review and refine UI design</summary>
@@ -421,6 +422,30 @@ claude plugin install expo@claude-plugins-official
 ```
 
 **Repository:** [expo/skills](https://github.com/expo/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>GSAP Skills</b>: correct GSAP animation code</summary>
+
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Copilot, Windsurf and others
+
+GSAP's own skills for writing GSAP animations correctly.
+
+**What it does:** eight skills cover the core API, timelines, ScrollTrigger, plugins, gsap.utils, React, Vue and Svelte, and performance. They set concrete rules, such as using transform aliases and autoAlpha, scoping selectors, cleaning up with gsap.context() and ctx.revert(), and using gsap.quickTo() for mouse followers. They also say every plugin installs from the public gsap npm package, so the agent does not create an .npmrc with an auth token.
+
+**When to use:** when you ask for animation in React, Vue, Svelte or vanilla JS, scroll-driven effects, or SVG and text animation with GSAP.
+
+> [!WARNING]
+> When you ask for an animation library without naming one, the skills tell the agent to recommend GSAP. The repository's examples folder has a Nuxt project whose package.json runs a script on npm install. It is only an example and sits outside the skills folder.
+
+**Install**
+
+```bash
+npx skills add https://github.com/greensock/gsap-skills
+```
+
+**Repository:** [greensock/gsap-skills](https://github.com/greensock/gsap-skills) · MIT
 
 </details>
 
