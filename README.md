@@ -1,8 +1,10 @@
 # SkillsHub
 
-The best skills for coding agents such as Claude Code, Codex and Cursor, in one place and updated every week. Every skill here meets the same bar for adoption, quality and security.
+The best skills, MCP servers, plugins and command-line tools for coding agents such as Claude Code, Codex and Cursor, in one place and updated every week. Every entry meets the same bar for adoption, quality and security.
 
-A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. Skills are grouped by category, and each entry gives the install command, the cost, a rating and the known caveats. New entries must show real adoption (at least 1,000 GitHub stars and 10,000 installs on skills.sh), pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
+A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
+
+<!-- STATS-START -->**53 entries** · list last changed on 2026-12-14<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -27,20 +29,15 @@ A **skill** is a package of instructions, sometimes with scripts, that teaches a
    - [📣 Marketing](#marketing)
    - [📦 Complete kits](#complete-kits)
 - [Installing skills](#installing-skills)
-- [How SkillsHub is updated](#how-skillshub-is-updated)
+- [How entries are chosen](#how-entries-are-chosen)
 
 ## Quick start
 
 1. **Find a skill.** If you know the task, start with [Find a skill by goal](#find-a-skill-by-goal). To browse by area, open the [Catalog](#catalog).
-2. **Read the entry.** Expand the skill below its category table. The rating says how much to trust it, the cost says whether anything is paid, and the notes say what can go wrong.
+2. **Read the entry.** Expand the entry below its category table. The cost says whether anything is paid, and the notes say what can go wrong.
 3. **Install with the command in the entry.** First time? See [Installing skills](#installing-skills).
 4. **Avoid installing two skills that do the same job.** Check [Pick one, not both](#pick-one-not-both).
 
-| Rating | Meaning |
-|---|---|
-| ⭐ Recommended | Wide adoption and independent or published evidence that it works |
-| ✅ Situational | Solid, but niche, paid in part, or tied to a specific service |
-| 🧪 Unproven | Little evidence yet, test before relying on it |
 
 ## Find a skill by goal
 
@@ -100,14 +97,14 @@ Each category has an overview table and one expandable entry per skill. `*` in t
 
 ## Security
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | In-depth security audit | Free | ⭐ Recommended |
+| Name | What it does | Cost |
+|---|---|---|
+| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | In-depth security audit | Free |
 
 <details>
 <summary><b>Cloudflare Security Audit</b>: in-depth security audit</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Copilot and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Copilot and others
 
 Turns the agent into a security auditor focused on exploitable flaws with real impact.
 
@@ -132,24 +129,24 @@ npx skills add https://github.com/cloudflare/security-audit-skill --skill securi
 
 ## Frontend
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Impeccable](https://github.com/pbakaus/impeccable) | Review and refine UI design | Free | ⭐ Recommended |
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Premium UI that does not look AI-made | Free | ⭐ Recommended |
-| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Review UI against best practices | Free | ⭐ Recommended |
-| [Apple Design](https://github.com/emilkowalski/skills) | Fluid, Apple-style interfaces and animations on the web | Free | ⭐ Recommended |
-| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Current native web APIs, with per-browser support | Free | ⭐ Recommended |
-| [Hallmark](https://github.com/Nutlope/hallmark) | Generate UI that does not look AI-made | Free | ⭐ Recommended |
-| [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Ready-made design systems for the agent to follow | Free | ✅ Situational |
-| [Image to Code](https://github.com/Leonxlnx/taste-skill) | Generates a design image first, then the code | Free* | ✅ Situational |
-| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free | ✅ Situational |
-| [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* | ✅ Situational |
-| [GSAP Skills](https://github.com/greensock/gsap-skills) | Correct GSAP animations, ScrollTrigger and React cleanup | Free | ✅ Situational |
+| Name | What it does | Cost |
+|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Review and refine UI design | Free |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Premium UI that does not look AI-made | Free |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Review UI against best practices | Free |
+| [Apple Design](https://github.com/emilkowalski/skills) | Fluid, Apple-style interfaces and animations on the web | Free |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Current native web APIs, with per-browser support | Free |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Generate UI that does not look AI-made | Free |
+| [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Ready-made design systems for the agent to follow | Free |
+| [Image to Code](https://github.com/Leonxlnx/taste-skill) | Generates a design image first, then the code | Free* |
+| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free |
+| [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | Correct GSAP animations, ScrollTrigger and React cleanup | Free |
 
 <details>
 <summary><b>Impeccable</b>: review and refine UI design</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Gemini CLI and others
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Gemini CLI and others
 
 Gives the agent a designer's vocabulary and judgment to plan, review and refine interfaces.
 
@@ -182,7 +179,7 @@ In Claude Code you can also use `/plugin marketplace add pbakaus/impeccable`.
 <details>
 <summary><b>Taste Skill</b>: premium UI that does not look AI-made</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Copilot and others
+**Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Copilot and others
 
 An "anti-slop" skill that makes the agent deliver interfaces that look premium instead of generic.
 
@@ -211,7 +208,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 <details>
 <summary><b>Web Design Guidelines</b>: review UI against best practices</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
 
 Vercel's skill that reviews your interface code against its Web Interface Guidelines.
 
@@ -237,7 +234,7 @@ npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-gu
 <details>
 <summary><b>Apple Design (Emil Kowalski)</b>: fluid, Apple-style web motion</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
 
 Brings the interface and motion principles Apple presents at WWDC to the web.
 
@@ -269,7 +266,7 @@ npx skills@latest add emilkowalski/skills
 <details>
 <summary><b>Modern Web Guidance</b>: current native web APIs</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and others
 
 A skill from the Chrome team that makes the agent use current browser features instead of libraries and workarounds.
 
@@ -306,7 +303,7 @@ npx skills add GoogleChrome/modern-web-guidance
 <details>
 <summary><b>Hallmark</b>: generate UI that does not look AI-made</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
 
 Stops the agent from generating interfaces that look "made by AI".
 
@@ -327,7 +324,7 @@ npx skills add nutlope/hallmark
 <details>
 <summary><b>Awesome DESIGN.md</b>: ready-made design systems</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** any agent that reads project files
+**Cost:** Free · **Works with:** any agent that reads project files
 
 A library of DESIGN.md files inspired by the look of well-known companies (Stripe, Linear, Vercel, Claude, Figma, IBM and others).
 
@@ -354,7 +351,7 @@ A library of DESIGN.md files inspired by the look of well-known companies (Strip
 <details>
 <summary><b>Image to Code</b>: design image first, then code</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free (the image generator may be paid) · **Works with:** Codex and Claude Code
+**Cost:** Free (the image generator may be paid) · **Works with:** Codex and Claude Code
 
 Generates an image of the design first and only then writes code that matches it.
 
@@ -380,7 +377,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill image-to-code
 <details>
 <summary><b>Three.js Skills</b>: correct 3D code</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free
+**Cost:** Free
 
 Accurate knowledge of the Three.js API so the agent stops inventing 3D code.
 
@@ -397,7 +394,7 @@ Accurate knowledge of the Three.js API so the agent stops inventing 3D code.
 <details>
 <summary><b>Expo Skills</b>: Expo and React Native, from code to EAS</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini and others
+**Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini and others
 
 Expo's skills to build, publish, update and debug Expo and React Native apps.
 
@@ -428,7 +425,7 @@ claude plugin install expo@claude-plugins-official
 <details>
 <summary><b>GSAP Skills</b>: correct GSAP animation code</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Copilot, Windsurf and others
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Copilot, Windsurf and others
 
 GSAP's own skills for writing GSAP animations correctly.
 
@@ -453,15 +450,15 @@ npx skills add https://github.com/greensock/gsap-skills
 
 ## Backend
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Cloudflare Skills](https://github.com/cloudflare/skills) | Build and run apps on Cloudflare (Workers and more) | Free* | ✅ Situational |
-| [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Auth, RLS and Postgres on Supabase without the usual traps | Free | ✅ Situational |
+| Name | What it does | Cost |
+|---|---|---|
+| [Cloudflare Skills](https://github.com/cloudflare/skills) | Build and run apps on Cloudflare (Workers and more) | Free* |
+| [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Auth, RLS and Postgres on Supabase without the usual traps | Free |
 
 <details>
 <summary><b>Cloudflare Skills</b>: build and run apps on Cloudflare</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
+**Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
 
 Cloudflare's official skills for building apps on Workers, the Agents SDK and the rest of the platform.
 
@@ -492,7 +489,7 @@ In Claude Code you can also use the plugin marketplace:
 <details>
 <summary><b>Supabase Agent Skills</b>: Auth, RLS and Postgres on Supabase</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor, Cline and others
+**Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor, Cline and others
 
 Supabase's skills for working with Auth, RLS, Edge Functions and Postgres without falling into security traps.
 
@@ -517,10 +514,10 @@ npx skills add supabase/agent-skills
 
 ## Testing
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Playwright CLI](https://github.com/microsoft/playwright-cli) | The agent drives a browser to test | Free | ⭐ Recommended |
-| [agent-browser](https://github.com/vercel-labs/agent-browser) | The agent drives a browser (fast, written in Rust) | Free* | ⭐ Recommended |
+| Name | What it does | Cost |
+|---|---|---|
+| [Playwright CLI](https://github.com/microsoft/playwright-cli) | The agent drives a browser to test | Free |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | The agent drives a browser (fast, written in Rust) | Free* |
 
 > [!TIP]
 > **agent-browser** and **Playwright CLI** do almost the same job. Pick one.
@@ -528,7 +525,7 @@ npx skills add supabase/agent-skills
 <details>
 <summary><b>Playwright CLI</b>: the agent drives a browser to test</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor and others
+**Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor and others
 
 Microsoft's official skill for the agent to control a real browser.
 
@@ -557,7 +554,7 @@ npx skills add https://github.com/microsoft/playwright-cli --skill playwright-cl
 <details>
 <summary><b>agent-browser</b>: fast browser control, written in Rust</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free and local (cloud integrations are paid and optional) · **Works with:** Claude Code, Codex, Cursor and any agent that reads SKILL.md
+**Cost:** Free and local (cloud integrations are paid and optional) · **Works with:** Claude Code, Codex, Cursor and any agent that reads SKILL.md
 
 Vercel's CLI, written in Rust, for the agent to control a real Chrome. It is the most installed skill on skills.sh.
 
@@ -587,15 +584,15 @@ brew install agent-browser
 
 ## Code quality
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Less unnecessary code | Free | ⭐ Recommended |
-| [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free | ⭐ Recommended |
+| Name | What it does | Cost |
+|---|---|---|
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Less unnecessary code | Free |
+| [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free |
 
 <details>
 <summary><b>Ponytail</b>: less unnecessary code</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini and others
 
 Makes the agent write the minimum code needed.
 
@@ -628,7 +625,7 @@ Makes the agent write the minimum code needed.
 <details>
 <summary><b>Context7</b>: current library docs, no invented APIs</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free (account required; signing in raises the limits) · **Works with:** Claude Code, Cursor, OpenCode and any agent with a terminal or MCP
+**Cost:** Free (account required; signing in raises the limits) · **Works with:** Claude Code, Cursor, OpenCode and any agent with a terminal or MCP
 
 Fetches the current documentation of a library before the agent writes code, so it does not invent APIs or use old versions.
 
@@ -675,22 +672,22 @@ Other agents: replace `--claude` with `--cursor`, `--opencode` or `--universal`.
 
 ## Workflow and engineering
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Matt Pocock Skills](https://github.com/mattpocock/skills) | TDD, diagnosis, PRD | Free | ⭐ Recommended |
-| [Grilling](https://github.com/mattpocock/skills) | The agent questions you before coding | Free | ⭐ Recommended |
-| [find-skills](https://github.com/vercel-labs/skills) | The agent finds and installs skills for you | Free | ⭐ Recommended |
-| [Superpowers](https://github.com/obra/superpowers) | A complete engineering process | Free | ⭐ Recommended |
-| [Brainstorming](https://github.com/obra/superpowers) | A design you approve before any code | Free | ⭐ Recommended |
-| [Skill Creator](https://github.com/anthropics/claude-plugins-official) | Create, test and improve your own skills | Free | ⭐ Recommended |
-| [Prompt Master](https://github.com/nidhinjs/prompt-master) | Turns loose ideas into a ready prompt for any AI tool | Free | ✅ Situational |
-| [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* | ✅ Situational |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* | ✅ Situational |
+| Name | What it does | Cost |
+|---|---|---|
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | TDD, diagnosis, PRD | Free |
+| [Grilling](https://github.com/mattpocock/skills) | The agent questions you before coding | Free |
+| [find-skills](https://github.com/vercel-labs/skills) | The agent finds and installs skills for you | Free |
+| [Superpowers](https://github.com/obra/superpowers) | A complete engineering process | Free |
+| [Brainstorming](https://github.com/obra/superpowers) | A design you approve before any code | Free |
+| [Skill Creator](https://github.com/anthropics/claude-plugins-official) | Create, test and improve your own skills | Free |
+| [Prompt Master](https://github.com/nidhinjs/prompt-master) | Turns loose ideas into a ready prompt for any AI tool | Free |
+| [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* |
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex and others
+**Cost:** Free · **Works with:** Claude Code, Codex and others
 
 The skills Matt Pocock uses day to day for disciplined engineering work.
 
@@ -726,7 +723,7 @@ Pick the skills (include `setup-matt-pocock-skills`) and run `/setup-matt-pocock
 <details>
 <summary><b>Grilling (grill-me and grill-with-docs)</b>: the agent questions you first</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex and others
+**Cost:** Free · **Works with:** Claude Code, Codex and others
 
 Before any code is written, the agent questions you about the plan until every decision is settled.
 
@@ -759,7 +756,7 @@ npx skills@latest add mattpocock/skills --skill=grill-with-docs --skill=grilling
 <details>
 <summary><b>find-skills</b>: the agent finds and installs skills</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and any agent compatible with skills.sh
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and any agent compatible with skills.sh
 
 Turns the agent into a skill search tool.
 
@@ -785,7 +782,7 @@ npx skills add vercel-labs/skills --skill find-skills
 <details>
 <summary><b>Superpowers</b>: a complete engineering process</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Copilot CLI and others
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Copilot CLI and others
 
 Jesse Vincent's (obra) pack that gives the agent a disciplined engineering process, applied automatically in every session.
 
@@ -816,7 +813,7 @@ Alternative:
 <details>
 <summary><b>Brainstorming</b>: a design you approve before any code</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, Gemini CLI and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, Gemini CLI and others
 
 The collaborative design skill from Superpowers, installed on its own. No code is written until you approve the design.
 
@@ -847,7 +844,7 @@ npx skills add https://github.com/obra/superpowers --skill brainstorming --skill
 <details>
 <summary><b>Skill Creator</b>: create, test and improve your own skills</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code (full), claude.ai (reduced version), Codex, Cursor and others
+**Cost:** Free · **Works with:** Claude Code (full), claude.ai (reduced version), Codex, Cursor and others
 
 Anthropic's official skill to create, test and improve your own skills, with evidence that the skill works.
 
@@ -901,7 +898,7 @@ npx skills add anthropics/claude-plugins-official --skill skill-creator
 <details>
 <summary><b>Prompt Master</b>: loose ideas into a ready prompt</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** claude.ai (recommended by the author), Claude Code and others
+**Cost:** Free · **Works with:** claude.ai (recommended by the author), Claude Code and others
 
 Turns a loose request into a lean prompt, ready for the AI tool you are going to use.
 
@@ -913,7 +910,7 @@ It has profiles for more than 30 tools (Claude Code, Cursor, Codex, ChatGPT, Mid
 
 **Compared with Grilling and Brainstorming:** Prompt Master produces a **prompt** for you to paste into another tool, with few questions. [Grilling](#workflow-and-engineering) and [Brainstorming](#workflow-and-engineering) keep the conversation going until the plan is settled and then carry it out in the agent itself.
 
-**Adoption:** about 16k GitHub stars. Passed Skillselion's 3 security scans. There is no independent test of its effectiveness, hence the ✅ rating.
+**Adoption:** about 16k GitHub stars. Passed Skillselion's 3 security scans. There is no independent test of its effectiveness.
 
 > [!NOTE]
 > At version 1.8.0, already updated for current models. It deliberately leaves out techniques that tend to give unpredictable answers, such as Tree of Thought and prompt chaining.
@@ -944,7 +941,7 @@ npx skills add https://github.com/nidhinjs/prompt-master --skill prompt-master
 <details>
 <summary><b>Graphify</b>: a map of the codebase</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free* (reading code is free; documents use your plan)
+**Cost:** Free* (reading code is free; documents use your plan)
 
 Turns the project into a knowledge graph that the agent queries instead of grepping everything.
 
@@ -971,7 +968,7 @@ Then, in the agent, run `/graphify .`
 <details>
 <summary><b>claude-mem</b>: memory across agent sessions</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free and local (CMEM Pro, hosted, is paid and optional) · **Works with:** Claude Code, Codex, Gemini CLI, OpenCode, Copilot and others
+**Cost:** Free and local (CMEM Pro, hosted, is paid and optional) · **Works with:** Claude Code, Codex, Gemini CLI, OpenCode, Copilot and others
 
 Persistent memory for the agent, so it does not reread what it already analyzed or repeat mistakes you already corrected.
 
@@ -1003,15 +1000,15 @@ For other agents: `npx claude-mem install --ide <agent>`
 
 ## AI and machine learning
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [DeepEval](https://github.com/confident-ai/deepeval) | Evals for chatbots, RAG and agents in Python | Free* | ✅ Situational |
-| [Hugging Face Skills](https://github.com/huggingface/skills) | Models, datasets, Spaces and training on Hugging Face | Free* | ✅ Situational |
+| Name | What it does | Cost |
+|---|---|---|
+| [DeepEval](https://github.com/confident-ai/deepeval) | Evals for chatbots, RAG and agents in Python | Free* |
+| [Hugging Face Skills](https://github.com/huggingface/skills) | Models, datasets, Spaces and training on Hugging Face | Free* |
 
 <details>
 <summary><b>DeepEval</b>: evals for chatbots, RAG and agents</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free (metrics pay for calls to an LLM judge) · **Works with:** Claude Code, Cursor and others
+**Cost:** Free (metrics pay for calls to an LLM judge) · **Works with:** Claude Code, Cursor and others
 
 Confident AI's skills to build and run evaluations (evals) of AI apps in Python with DeepEval.
 
@@ -1051,7 +1048,7 @@ npx skills add confident-ai/deepeval --skill deepeval
 <details>
 <summary><b>Hugging Face Skills</b>: models, datasets, Spaces and training</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free (training on HF Jobs requires a paid plan) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor and others
+**Cost:** Free (training on HF Jobs requires a paid plan) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor and others
 
 Hugging Face's official skills for the agent to work on the Hub: models, datasets, Spaces and cloud training.
 
@@ -1088,18 +1085,18 @@ npx skills add huggingface/skills --skill hf-cli
 
 ## Video
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Remotion Skills](https://github.com/remotion-dev/skills) | Video with React | Free* | ⭐ Recommended |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | Video with HTML | Free* | ⭐ Recommended |
-| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Short films made only with code, in dozens of styles | Free | 🧪 Unproven |
-| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Local editing with FFmpeg | Free | 🧪 Unproven |
-| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Clips from long videos | Free* | 🧪 Unproven |
-| [explainroo](https://github.com/vincentsch/explainroo) | Narrated explainer videos | Free* | 🧪 Unproven |
-| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Talking-head reels (Mac) | Free* | 🧪 Unproven |
-| [motion-video-kit](https://github.com/echris6/motion-video-kit) | Commercials for businesses | Free* | 🧪 Unproven |
-| [Motion Skills](https://github.com/iart-ai/motion-skills) | Packs by type of video | Free* | 🧪 Unproven |
-| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Index of video skills | Free | 🧪 Unproven |
+| Name | What it does | Cost |
+|---|---|---|
+| [Remotion Skills](https://github.com/remotion-dev/skills) | Video with React | Free* |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | Video with HTML | Free* |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Short films made only with code, in dozens of styles | Free |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Local editing with FFmpeg | Free |
+| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Clips from long videos | Free* |
+| [explainroo](https://github.com/vincentsch/explainroo) | Narrated explainer videos | Free* |
+| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Talking-head reels (Mac) | Free* |
+| [motion-video-kit](https://github.com/echris6/motion-video-kit) | Commercials for businesses | Free* |
+| [Motion Skills](https://github.com/iart-ai/motion-skills) | Packs by type of video | Free* |
+| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Index of video skills | Free |
 
 > [!TIP]
 > For video made with code, pick a base, **Remotion** or **HyperFrames**, and try the other skills on top of it.
@@ -1107,7 +1104,7 @@ npx skills add huggingface/skills --skill hf-cli
 <details>
 <summary><b>Remotion Skills</b>: video with React</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free* (paid license for companies above a certain size)
+**Cost:** Free* (paid license for companies above a certain size)
 
 The official skills for Remotion, a React video framework.
 
@@ -1133,7 +1130,7 @@ npx remotion skills add
 <details>
 <summary><b>HyperFrames</b>: video with HTML</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free* (ready-made templates and copying a reference video need a paid account)
+**Cost:** Free* (ready-made templates and copying a reference video need a paid account)
 
 HeyGen's framework that turns HTML, CSS and animations into MP4. It is the alternative to Remotion with no charge for companies.
 
@@ -1159,7 +1156,7 @@ npx skills add heygen-com/hyperframes
 <details>
 <summary><b>Lemo-Opuscar</b>: short films made only with code</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free, no paid services · **Works with:** Claude Code (plugin); in other agents, copy `plugin/skills/lemo-opuscar/` into the skills folder
+**Cost:** Free, no paid services · **Works with:** Claude Code (plugin); in other agents, copy `plugin/skills/lemo-opuscar/` into the skills folder
 
 The agent directs, draws, scores, mixes and renders a whole short film in code, in dozens of film styles.
 
@@ -1188,7 +1185,7 @@ claude plugin install lemo-opuscar@lemolab
 <details>
 <summary><b>FFmpeg Skill</b>: local editing with FFmpeg</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free and local, no API key or account · **Works with:** Claude Code, Cursor, Codex
+**Cost:** Free and local, no API key or account · **Works with:** Claude Code, Cursor, Codex
 
 A local FFmpeg video editor that analyzes, edits and checks the result.
 
@@ -1210,7 +1207,7 @@ npx ffmpeg-skill doctor   # checks FFmpeg
 <details>
 <summary><b>Claude Shorts</b>: clips from long videos</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free* (renders with Remotion, so the same license rule for companies applies)
+**Cost:** Free* (renders with Remotion, so the same license rule for companies applies)
 
 Turns long videos into vertical shorts.
 
@@ -1236,7 +1233,7 @@ bash install.sh
 <details>
 <summary><b>explainroo</b>: narrated explainer videos</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free and local (ElevenLabs voices, AI clips and automatic publishing are paid and optional)
+**Cost:** Free and local (ElevenLabs voices, AI clips and automatic publishing are paid and optional)
 
 The agent writes the script and the scenes, and explainroo renders a narrated explainer video as MP4.
 
@@ -1257,7 +1254,7 @@ The agent writes the script and the scenes, and explainroo renders a narrated ex
 <details>
 <summary><b>Ghost Editor</b>: talking-head reels (Mac)</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free* · **Works with:** Mac with Apple Silicon only
+**Cost:** Free* · **Works with:** Mac with Apple Silicon only
 
 Turns raw recordings of you talking to the camera into vertical reels.
 
@@ -1284,7 +1281,7 @@ bash ~/.claude/skills/ghost-editor/scripts/doctor.sh
 <details>
 <summary><b>motion-video-kit</b>: commercials for businesses</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free (paid model-generated assets are optional)
+**Cost:** Free (paid model-generated assets are optional)
 
 "Launch video" style commercials for real businesses.
 
@@ -1308,7 +1305,7 @@ cp -r motion-video-kit/business-motion-film ~/.claude/skills/
 <details>
 <summary><b>Motion Skills</b>: packs by type of video</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Mostly free
+**Cost:** Mostly free
 
 Video packs organized by audience.
 
@@ -1334,7 +1331,7 @@ npx skills add iart-ai/data-animation-skills
 <details>
 <summary><b>Awesome Claude Video Skills</b>: index of video skills</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free
+**Cost:** Free
 
 An index of open-source video skills and kits for agents, with a test ranking that compares the results.
 
@@ -1348,12 +1345,12 @@ An index of open-source video skills and kits for agents, with a test ranking th
 
 ## YouTube
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Claude Video](https://github.com/bradautomates/claude-video) | The agent watches any video: frames and transcript | Free* | ⭐ Recommended |
-| [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Transcript in full sentences, with chapters and speakers | Free | ⭐ Recommended |
-| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Captioned clips from long videos | Free | 🧪 Unproven |
-| [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Script, title, retention and more for your channel | Free | 🧪 Unproven |
+| Name | What it does | Cost |
+|---|---|---|
+| [Claude Video](https://github.com/bradautomates/claude-video) | The agent watches any video: frames and transcript | Free* |
+| [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Transcript in full sentences, with chapters and speakers | Free |
+| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Captioned clips from long videos | Free |
+| [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Script, title, retention and more for your channel | Free |
 
 > [!TIP]
 > - **Understanding videos:** use **Baoyu YouTube Transcript** when only the speech matters, because it is cheaper. Use **Claude Video** when the visuals matter (editing, thumbnail, what is on screen).
@@ -1363,7 +1360,7 @@ An index of open-source video skills and kits for agents, with a test ranking th
 <details>
 <summary><b>Claude Video</b>: the agent watches any video</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free* (Whisper API transcription is paid; local Whisper is free) · **Works with:** Claude Code, claude.ai, Codex, Cursor, Copilot, Gemini CLI and more than 50 agents
+**Cost:** Free* (Whisper API transcription is paid; local Whisper is free) · **Works with:** Claude Code, claude.ai, Codex, Cursor, Copilot, Gemini CLI and more than 50 agents
 
 Lets the agent watch a video: it downloads it, extracts frames, transcribes it and hands everything to Claude to analyze.
 
@@ -1406,7 +1403,7 @@ On claude.ai: download `watch.skill` from the repository's releases page and upl
 <details>
 <summary><b>Baoyu YouTube Transcript</b>: clean YouTube transcripts</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor and others
+**Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor and others
 
 Downloads YouTube transcripts already organized into full sentences, with chapters, speakers and the cover image.
 
@@ -1441,7 +1438,7 @@ npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript
 <details>
 <summary><b>YouTube Clipper</b>: captioned clips from long videos</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free and local · **Works with:** Claude Code, Cursor, Codex, Copilot and others
+**Cost:** Free and local · **Works with:** Claude Code, Cursor, Codex, Copilot and others
 
 Turns a long YouTube video into captioned clips, ready for Shorts, Reels and TikTok.
 
@@ -1480,7 +1477,7 @@ bash install_as_skill.sh
 <details>
 <summary><b>YouTube Agent Skill</b>: script, title and retention for a channel</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free, no API key or account · **Works with:** Claude Code, Codex and claude.ai (without the scripts)
+**Cost:** Free, no API key or account · **Works with:** Claude Code, Codex and claude.ai (without the scripts)
 
 Eleven skills to run a YouTube channel: script, title and thumbnail, editing, retention, Shorts and audit.
 
@@ -1507,7 +1504,7 @@ It also has skills for Shorts, weekly planning and replies to comments. All of t
 > - The six scripts are plain Python with no dependencies.
 
 > [!WARNING]
-> - **New repository,** published in a single commit with no history, hence the 🧪 rating.
+> - **New repository,** published in a single commit with no history.
 > - **Dependencies between skills:** `yt-retention` and `yt-chapters` use code from `yt-edit`, so install the whole pack.
 > - **Audit:** Gen Agent Trust Hub flagged medium risk in `yt-retention`, because the script imports code from another folder and the CSV and subtitles enter the context unfiltered. The script itself does not access the network.
 
@@ -1535,15 +1532,15 @@ Then open a new Claude Code session.
 
 ## Audio
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Earshot](https://github.com/Leonxlnx/earshot) | Sound effects from text | Free | 🧪 Unproven |
-| [Real SFX](https://github.com/Leonxlnx/earshot) | Realistic soundtracks | Free | 🧪 Unproven |
+| Name | What it does | Cost |
+|---|---|---|
+| [Earshot](https://github.com/Leonxlnx/earshot) | Sound effects from text | Free |
+| [Real SFX](https://github.com/Leonxlnx/earshot) | Realistic soundtracks | Free |
 
 <details>
 <summary><b>Earshot</b>: sound effects from text</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free and local, CPU only
+**Cost:** Free and local, CPU only
 
 Gives the agent "ears": it creates sound effects from text and describes audio files.
 
@@ -1570,7 +1567,7 @@ npx skills add Leonxlnx/earshot
 <details>
 <summary><b>Real SFX (real-sound)</b>: realistic soundtracks</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free
+**Cost:** Free
 
 Realistic soundtracks for videos made with code, built from real licensed recordings. It ships inside Earshot.
 
@@ -1588,18 +1585,18 @@ Realistic soundtracks for videos made with code, built from real licensed record
 
 ## Productivity
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Humanizer](https://github.com/blader/humanizer) | Removes the "AI feel" from text | Free | ⭐ Recommended |
-| [Obsidian Skills](https://github.com/kepano/obsidian-skills) | The agent reads and writes in your Obsidian vault | Free | ⭐ Recommended |
-| [Document skills](https://github.com/anthropics/skills) | Read and create real PDF, Word, PowerPoint and Excel files | Free | ⭐ Recommended |
-| [teach](https://github.com/mattpocock/skills) | The agent teaches you a topic over several sessions | Free | ✅ Situational |
-| [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* | ✅ Situational |
+| Name | What it does | Cost |
+|---|---|---|
+| [Humanizer](https://github.com/blader/humanizer) | Removes the "AI feel" from text | Free |
+| [Obsidian Skills](https://github.com/kepano/obsidian-skills) | The agent reads and writes in your Obsidian vault | Free |
+| [Document skills](https://github.com/anthropics/skills) | Read and create real PDF, Word, PowerPoint and Excel files | Free |
+| [teach](https://github.com/mattpocock/skills) | The agent teaches you a topic over several sessions | Free |
+| [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* |
 
 <details>
 <summary><b>Humanizer</b>: removes the "AI feel" from text</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, claude.ai and Claude Desktop (by uploading the repository ZIP as a skill in Settings) and others
+**Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, claude.ai and Claude Desktop (by uploading the repository ZIP as a skill in Settings) and others
 
 Rewrites AI-sounding text so it reads as written by a person, without changing the content or inventing anything.
 
@@ -1630,7 +1627,7 @@ npx skills add blader/humanizer --global
 <details>
 <summary><b>Obsidian Skills</b>: the agent works in your Obsidian vault</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Copilot and others
+**Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Copilot and others
 
 Teaches the agent to work in your Obsidian vault properly instead of treating everything as plain Markdown.
 
@@ -1669,7 +1666,7 @@ npx skills add https://github.com/kepano/obsidian-skills
 <details>
 <summary><b>Document skills: PDF, Word, PowerPoint and Excel</b>: real office files</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, claude.ai (already included in paid plans) and the API
+**Cost:** Free · **Works with:** Claude Code, claude.ai (already included in paid plans) and the API
 
 The official skills Anthropic itself uses behind the scenes for Claude to create and edit documents.
 
@@ -1705,7 +1702,7 @@ The official skills Anthropic itself uses behind the scenes for Claude to create
 <details>
 <summary><b>teach (Matt Pocock)</b>: learn a topic over several sessions</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Codex and others
+**Cost:** Free · **Works with:** Claude Code, Codex and others
 
 The agent becomes your tutor for a topic you want to learn over several weeks.
 
@@ -1729,7 +1726,7 @@ npx skills@latest add mattpocock/skills --skill=teach
 <details>
 <summary><b>last30days</b>: what people said about a topic lately</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free* (some sources need paid API keys) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor and others
+**Cost:** Free* (some sources need paid API keys) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor and others
 
 Researches what people posted about a topic in the last 30 days, ranked by real engagement.
 
@@ -1760,15 +1757,15 @@ Researches what people posted about a topic in the last 30 days, ranked by real 
 
 ## Marketing
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free | ⭐ Recommended |
-| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free | ⭐ Recommended |
+| Name | What it does | Cost |
+|---|---|---|
+| [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free |
+| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free |
 
 <details>
 <summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Windsurf and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Windsurf and others
 
 Dozens of professional-grade marketing skills focused on SaaS and digital products. Install only the ones you need.
 
@@ -1805,7 +1802,7 @@ npx skills add coreyhaines31/marketingskills --skill <name>
 <details>
 <summary><b>Marketing Psychology</b>: psychology and biases for marketing</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
 
 More than 70 mental models and behavioral science principles applied to marketing. Part of the Corey Haines Marketing Skills pack.
 
@@ -1829,14 +1826,14 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 
 ## Complete kits
 
-| Skill | What it does | Cost | Rating |
-|---|---|---|---|
-| [ECC](https://github.com/affaan-m/ECC) | A complete agent system | Free | ⭐ Recommended |
+| Name | What it does | Cost |
+|---|---|---|
+| [ECC](https://github.com/affaan-m/ECC) | A complete agent system | Free |
 
 <details>
 <summary><b>ECC (Everything Claude Code)</b>: a complete agent system</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free (not made by Anthropic) · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot and others
+**Cost:** Free (not made by Anthropic) · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot and others
 
 Turns Claude Code into a complete, opinionated agent system, much larger in scope than a single skill.
 
@@ -1883,21 +1880,19 @@ Each entry has the right command for that skill. Commands come in three formats:
 > [!WARNING]
 > A skill can run commands on your computer. Install only from the repository named in the entry and read its warnings first.
 
-## How SkillsHub is updated
+## How entries are chosen
 
-Every Monday at 06:07 Brasília time (09:07 UTC), a bot looks for new skills on [skills.sh](https://skills.sh) and GitHub. A candidate moves forward only if it meets all of these:
+Every entry passes the same bar:
 
-- **Adoption:** at least 1,000 GitHub stars and 10,000 installs on skills.sh. Skills from trusted organizations need at least 1,000 installs and skip the stars and age checks.
+- **Adoption:** at least 1,000 GitHub stars, plus installs on skills.sh, downloads of its own npm or PyPI package, or wide use on GitHub.
 - **Age and activity:** more than three weeks old, with activity in the last 6 months.
-- **Originality:** repositories that look like a copy of a better-known one are dropped.
+- **Originality:** copies of better-known repositories are left out.
 - **Security:** a static scan of the code for signs of malware.
-- **Review:** Claude scores the skill with a fixed rubric: it solves a concrete problem, the instructions are specific, installation is documented, it does not duplicate a skill already listed, and it is not just marketing. Only skills with the top score on every criterion pass.
+- **Quality:** an AI review with a fixed rubric: a concrete problem, specific instructions, documented installation, no duplicate of an entry already listed, and no empty marketing. Only the top score on every criterion passes.
 
-The bot only reads repositories. It never installs or runs anything it finds.
+New entries arrive as pull requests. Nothing is merged automatically.
 
-At most three approved skills a week arrive as a pull request, already placed in the right category and with a rating set by the criteria. ⭐ Recommended goes only to skills with at least 50,000 installs, at least 90 days of history, a recognized maintainer and some evidence that they work beyond the author's word. Popular skills that are not on skills.sh cannot have their usage measured, so the pull request lists them separately for manual review.
-
-The bot's code is in [`scripts/`](scripts/) and [`.github/workflows/weekly-skills.yml`](.github/workflows/weekly-skills.yml).
+[↑ Back to top](#contents)
 
 ## Disclaimer
 
