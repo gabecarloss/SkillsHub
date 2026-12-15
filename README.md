@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins and command-line tools for coding agents s
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**53 entries** · list last changed on 2026-12-14<!-- STATS-END -->
+<!-- STATS-START -->**56 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -588,6 +588,7 @@ brew install agent-browser
 |---|---|---|
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Less unnecessary code | Free |
 | [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free |
+| [.NET Agent Skills](https://github.com/dotnet/skills) | C# and .NET refactoring, builds, tests and upgrades | Free |
 
 <details>
 <summary><b>Ponytail</b>: less unnecessary code</summary>
@@ -668,6 +669,31 @@ Other agents: replace `--claude` with `--cursor`, `--opencode` or `--universal`.
 
 </details>
 
+<details>
+<summary><b>.NET Agent Skills</b>: C# and .NET skills from the .NET team</summary>
+
+**Cost:** Free · **Works with:** Claude Code, GitHub Copilot CLI, Cursor, Codex CLI, VS Code
+
+The .NET team's skills for coding agents, split into plugins by area.
+
+**What it does:** covers refactoring, breaking-change checks, MSBuild, Entity Framework queries, performance and crash diagnostics, testing, upgrades, Blazor, ASP.NET Core, MAUI and more. The `csharp-refactoring` skill, for example, classifies each request first, renames by code bindings instead of text matches, and defers any behavior change instead of mixing it into the refactor.
+
+**When to use:** when you work on a C# or .NET codebase and ask for a refactor, a build failure diagnosis, a test or performance investigation, or a framework upgrade.
+
+> [!WARNING]
+> Specific to .NET. The `dotnet-msbuild` plugin declares an MCP server that runs on your machine through `dotnet dnx`. The `dotnet-maui` troubleshooting reference quotes Microsoft's official `dotnet-install.sh` piped to bash as a manual step, so read any command before approving it. Install only the plugins you need.
+
+**Install**
+
+```bash
+/plugin marketplace add dotnet/skills
+/plugin install dotnet@dotnet-agent-skills
+```
+
+**Repository:** [dotnet/skills](https://github.com/dotnet/skills) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Workflow and engineering
@@ -683,6 +709,7 @@ Other agents: replace `--claude` with `--cursor`, `--opencode` or `--universal`.
 | [Prompt Master](https://github.com/nidhinjs/prompt-master) | Turns loose ideas into a ready prompt for any AI tool | Free |
 | [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* |
+| [Unreal Engine Skills](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | Drive Unreal Editor from the agent via MCP | Free |
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
@@ -993,6 +1020,30 @@ Persistent memory for the agent, so it does not reread what it already analyzed 
 For other agents: `npx claude-mem install --ide <agent>`
 
 **Repository:** [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
+
+</details>
+
+<details>
+<summary><b>Unreal Engine Skills</b>: drive Unreal Editor from your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code
+
+Epic Games' plugin that lets Claude Code inspect and change a running Unreal Editor through MCP.
+
+**What it does:** exposes hundreds of editor tools across 30+ toolsets, such as actors, Blueprints, materials, Niagara, Sequencer and Live Coding recompiles. The `unreal-mcp` skill has the agent list toolsets, read a toolset's schema and then call the tool. It also tells the agent to save before bulk edits, wait for compilation and check every result. Two more skills cover writing new toolsets and new in-editor Agent Skills.
+
+**When to use:** when you ask the agent to spawn or edit actors, create a Blueprint, widget or material, read or write properties on assets, or recompile C++ in an Unreal project.
+
+> [!WARNING]
+> Only useful for Unreal Engine projects. It needs Unreal Editor running with the ModelContextProtocol and AllToolsets plugins enabled and the MCP server started. It runs code on your machine: a bash SessionStart hook runs on startup, resume and clear, and the editor tools can run arbitrary Python inside the editor through `execute_tool_script`. Any process under your user can reach the local MCP port. Commit or save your project before long sessions, and avoid `--dangerously-skip-permissions` while it is loaded.
+
+**Install**
+
+```bash
+/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official
+```
+
+**Repository:** [EpicGames/unreal-engine-skills-for-claude-code-plugin](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) · MIT
 
 </details>
 
@@ -1761,6 +1812,7 @@ Researches what people posted about a topic in the last 30 days, ranked by real 
 |---|---|---|
 | [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free |
 | [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free |
+| [ASO Skills](https://github.com/appeeky/aso-skills) | ASO audits, keywords and store metadata | Free* |
 
 <details>
 <summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
@@ -1819,6 +1871,30 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 ```
 
 **Repository:** [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+
+</details>
+
+<details>
+<summary><b>ASO Skills</b>: App Store and Google Play optimization</summary>
+
+**Cost:** Free* (the skills are free; live store data comes from the Appeeky service, whose pricing is not stated in the repository) · **Works with:** Claude Code, Cursor and other agents that support Agent Skills
+
+A set of 40 skills for App Store Optimization and app marketing.
+
+**What it does:** `aso-audit` scores a listing across weighted factors and says how much of the weight it could actually assess. `keyword-research` ranks keywords by volume, difficulty and relevance and groups them. `metadata-optimization` writes title, subtitle and keyword field variants with character counts. Other skills cover competitors, screenshots, localization, reviews, Apple Search Ads and more, and `/aso-router` picks the right one.
+
+**When to use:** when you ask for an ASO audit, keyword ideas, a rewritten store listing, or a plan for a launch or seasonal update.
+
+> [!WARNING]
+> Real keyword and ranking data comes from the Appeeky MCP or API, a third-party service that needs its own account. Without it the skills ask you to paste your metadata. The skills are focused on mobile app stores.
+
+**Install**
+
+```bash
+npx skills add appeeky/aso-skills
+```
+
+**Repository:** [appeeky/aso-skills](https://github.com/appeeky/aso-skills) · MIT
 
 </details>
 
