@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins and command-line tools for coding agents s
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**68 entries** · list last changed on 2026-12-15<!-- STATS-END -->
+<!-- STATS-START -->**86 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -100,6 +100,7 @@ Each category has an overview table and one expandable entry per skill. `*` in t
 | Name | What it does | Cost |
 |---|---|---|
 | [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | In-depth security audit | Free |
+| [BLA](https://github.com/qybaihe/bla) | Harden releases against AI reverse engineering | Free |
 
 <details>
 <summary><b>Cloudflare Security Audit</b>: in-depth security audit</summary>
@@ -125,6 +126,31 @@ npx skills add https://github.com/cloudflare/security-audit-skill --skill securi
 
 </details>
 
+<details>
+<summary><b>BLA</b>: harden your releases against AI reverse engineering</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+An MCP server, CLI and skill that harden your own software builds against AI reverse-engineering agents.
+
+**What it does:** finds your build output (dist folders, .asar, .wasm, .sqlite, native binaries), audits it, adds decoys and resource-exhaustion shields, then verifies the result. The skill gives the agent a four-stage loop: scan with `bla_lint`, plan decoys with `bla_weave_plan`, refactor fragile checks in your source, and verify with `bla_verify_weave`.
+
+**When to use:** before shipping a release you own, when you want automated reverse-engineering agents to have a harder time with it. The skill refuses to help with software you do not own.
+
+> [!WARNING]
+> Runs code on your machine: the MCP server and CLI run through npx from the bla-agents package. `harden . --apply` overwrites recognized build output, so keep a backup or use `--restore` to put the originals back. The token-amplification figures in its README are the project's own modeled estimates, not recorded agent sessions. The repository is new (created in October 2026).
+
+**Install**
+
+```bash
+npx -y bla-agents@3.10.11 harden . --dry-run   # preview, writes nothing
+npx -y bla-agents@3.10.11 harden .
+```
+
+**Repository:** [qybaihe/bla](https://github.com/qybaihe/bla) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Frontend
@@ -143,6 +169,11 @@ npx skills add https://github.com/cloudflare/security-audit-skill --skill securi
 | [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* |
 | [GSAP Skills](https://github.com/greensock/gsap-skills) | Correct GSAP animations, ScrollTrigger and React cleanup | Free |
 | [antislop](https://github.com/miqdadbadjuber/anti-slop) | Removes generic AI patterns from UI, copy and code | Free |
+| [Vue Skills](https://github.com/vuejs-ai/skills) | Vue 3, Router, Pinia and testing best practices | Free |
+| [Figma MCP Server Guide](https://github.com/figma/mcp-server-guide) | Figma designs to code and back, with skills and MCP | Free* |
+| [Anatomy](https://github.com/wheresryan22/anatomy) | Interactive isometric figures that explain ideas | Free |
+| [Huashu Design](https://github.com/alchaincyf/huashu-design) | Prototypes, decks and animations from three design options | Free* |
+| [MiniMax Skills](https://github.com/MiniMax-AI/skills) | Frontend, mobile, shader and Office document skills | Free* |
 
 <details>
 <summary><b>Impeccable</b>: review and refine UI design</summary>
@@ -471,6 +502,129 @@ npx skills add miqdadbadjuber/anti-slop
 
 </details>
 
+<details>
+<summary><b>Vue Skills</b>: Vue 3 best practices, debugging and testing</summary>
+
+**Cost:** Free · **Works with:** Claude Code and other agents supported by the skills CLI
+
+A set of eight skills that keep the agent to current Vue 3 patterns.
+
+**What it does:** covers Composition API and `<script setup>` with TypeScript, Vue Router 4, Pinia, Options API, JSX, Vitest and Vue Test Utils, and composables that accept `MaybeRef` inputs. `vue-debug-guides` maps symptoms, such as refs not updating or hydration errors, to the matching fix. The authors keep a rule only if the model fails without it in their evals.
+
+**When to use:** for any Vue or Nuxt task. If the skill does not trigger, start the prompt with `use vue skill`.
+
+> [!WARNING]
+> The README calls this an early experiment and says some skills may be incomplete because of hallucinations.
+
+**Install**
+
+```bash
+npx skills add vuejs-ai/skills
+```
+
+**Repository:** [vuejs-ai/skills](https://github.com/vuejs-ai/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Figma MCP Server Guide</b>: Figma skills and MCP server for agents</summary>
+
+**Cost:** Free* (rate limits by Figma seat; writing to the canvas is free in beta and planned to become usage-based paid) · **Works with:** Claude Code, Cursor, VS Code
+
+Figma's official plugin: the Figma MCP server plus skills for common design and code workflows.
+
+**What it does:** lets the agent read design context, variables and components from Figma, generate code from selected frames, map components with Code Connect, and write to the canvas. The skills cover building screens and design system libraries, diagrams, FigJam, Slides, motion and design system rules.
+
+**When to use:** when you turn Figma designs into code, or build and update Figma files from your codebase.
+
+> [!WARNING]
+> Requires a Figma account. Starter plans and View or Collab seats are limited to 6 tool calls per month, and paid seats have per minute rate limits. The server is remote and hosted by Figma, and the write tools run JavaScript inside your Figma files. The skills are in beta.
+
+**Install**
+
+```bash
+claude plugin install figma@claude-plugins-official
+# or add only the MCP server
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+```
+
+**Repository:** [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide)
+
+</details>
+
+<details>
+<summary><b>Anatomy</b>: interactive isometric figures that explain an idea</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Antigravity, OpenCode, Codex, MiniMax Code
+
+A skill that explains a technical idea by building it as a detailed, interactive isometric figure.
+
+**What it does:** invents a physical object whose working matches the concept, such as a pin-tumbler lock for a cache key. It builds it from many small shaded SVG parts, with optional WebGL shaders and a 3D mode (beta). The figure sits in a framed card with a live readout driven by the same model that moves the parts. It can also print the figure as an A4 PDF. Eight complete examples ship with it.
+
+**When to use:** when you need an illustration for docs, a blog post or a landing page that shows how a system, algorithm or component works. In Claude Code, run `/anatomy` followed by what to explain.
+
+> [!WARNING]
+> Runs Node.js scripts on your machine (Node 20.10 or later) and uses Chrome or Chromium for its checks. It publishes to the community gallery only when you ask. The CLI copies the whole repository, about 10 MB with examples. The repository is fairly new (created in October 2026).
+
+**Install**
+
+```bash
+npx skills add wheresryan22/anatomy -g
+```
+
+**Repository:** [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) · MIT
+
+</details>
+
+<details>
+<summary><b>Huashu Design</b>: prototypes, decks and animations from three design options</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex, OpenClaw and Hermes
+
+An HTML-based design skill that produces web pages, app prototypes, decks, infographics and animations, and always shows three design directions before building.
+
+**What it does:** before any new design it drafts three real directions for you to pick from, drawn from a library of 92 styles with sample images. It then builds the chosen one, takes screenshots, reviews them and revises. It covers web pages, iOS and WeChat mini program prototypes, App Store images, Xiaohongshu posts, editable PPTX decks and animations exported to MP4 or GIF.
+
+**When to use:** when you ask for a prototype, a slide deck, an animation, or a design that should not look AI-made. Compare it with Hallmark, which focuses on UI only.
+
+> [!WARNING]
+> The skill instructions and most of the README are in Chinese. It runs Python scripts on your machine (screenshots, linting, image helpers). Filling pages with real images needs an image-generation tool: the agent's own, a local Codex, or an image API key you supply, which may cost money.
+
+**Install**
+
+```bash
+npx skills add alchaincyf/huashu-design
+```
+
+**Repository:** [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) · MIT
+
+</details>
+
+<details>
+<summary><b>MiniMax Skills</b>: frontend, mobile, shader and Office document skills</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex and OpenCode
+
+MiniMax's skill pack for frontend, fullstack, Android, iOS, Flutter, React Native and shader work, plus PDF, Word, Excel and PowerPoint files.
+
+**What it does:** each skill gives the agent a workflow and reference files for one area. `minimax-xlsx` unpacks a workbook, edits the XML and repacks it without losing formatting, `minimax-pdf` builds, fills or restyles PDFs, and `pptx-generator` builds decks with PptxGenJS. Others cover Material Design 3 on Android, UIKit and SwiftUI on iOS, and GLSL ray marching and SDF effects.
+
+**When to use:** for a mobile app, a shader or a formatted document. For plain Office files alone, compare it with Document skills.
+
+> [!WARNING]
+> The repository calls itself Beta. Skills that generate images, video, music or speech, or analyze images, call the MiniMax API and need an account there. Skills run scripts on your machine (Python, Node and .NET). The React Native testing guide mentions installing Maestro with a curl-to-bash installer, so check that command before letting the agent run it.
+
+**Install**
+
+```bash
+claude plugin marketplace add https://github.com/MiniMax-AI/skills
+claude plugin install minimax-skills
+```
+
+**Repository:** [MiniMax-AI/skills](https://github.com/MiniMax-AI/skills) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Backend
@@ -481,6 +635,7 @@ npx skills add miqdadbadjuber/anti-slop
 | [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Auth, RLS and Postgres on Supabase without the usual traps | Free |
 | [MCP Apps Skills](https://github.com/modelcontextprotocol/ext-apps) | Interactive UIs for MCP tools, built by the agent | Free |
 | [Stripe Plugin](https://github.com/stripe/ai) | Stripe payments, billing and Connect with current best practices | Free* |
+| [Google Skills](https://github.com/google/skills) | Official skills for Google Cloud and Google products | Free* |
 
 <details>
 <summary><b>Cloudflare Skills</b>: build and run apps on Cloudflare</summary>
@@ -586,6 +741,30 @@ claude plugin install stripe@claude-plugins-official
 
 </details>
 
+<details>
+<summary><b>Google Skills</b>: official skills for Google Cloud and more</summary>
+
+**Cost:** Free* (the skills are free; Google Cloud resources they create are billed by Google) · **Works with:** Claude Code, Gemini CLI, Antigravity and other agents supported by the skills CLI
+
+Google's official pack of agent skills for its products, mostly Google Cloud.
+
+**What it does:** covers Cloud areas such as IAM and onboarding, BigQuery, AlloyDB, GKE, API Gateway, CI/CD, security and the Well-Architected Framework pillars, plus Ads, Analytics, Gemini and Genkit. Skills have step-by-step workflows and use `gcloud`.
+
+**When to use:** when you build, secure, migrate or troubleshoot something on Google Cloud, or review a workload for cost or security.
+
+> [!WARNING]
+> The skills run `gcloud`, REST and MCP commands that can create or change real cloud resources in your project, so review them before approving. The Filestore NFS browser skill ships a script that runs a base64 encoded command on a jump host. Some Genkit skills document installing the Genkit CLI with `curl | bash`. Install only the skills you need.
+
+**Install**
+
+```bash
+npx skills add google/skills
+```
+
+**Repository:** [google/skills](https://github.com/google/skills) · Apache-2.0
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Testing
@@ -594,6 +773,7 @@ claude plugin install stripe@claude-plugins-official
 |---|---|---|
 | [Playwright CLI](https://github.com/microsoft/playwright-cli) | The agent drives a browser to test | Free |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | The agent drives a browser (fast, written in Rust) | Free* |
+| [OpenCLI](https://github.com/jackwener/OpenCLI) | Drive your logged-in Chrome and 170+ sites from the agent | Free |
 
 > [!TIP]
 > **agent-browser** and **Playwright CLI** do almost the same job. Pick one.
@@ -656,6 +836,32 @@ brew install agent-browser
 
 </details>
 
+<details>
+<summary><b>OpenCLI</b>: browser automation CLI for your logged-in Chrome</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor and other agents that support skills or MCP
+
+A CLI that lets a coding agent drive your own Chrome session and call ready-made adapters for 170+ sites.
+
+**What it does:** exposes `opencli browser` commands to open pages, read the page state, click, fill forms, extract data, take screenshots and capture network requests. Results come back as JSON. It also ships adapters for many sites and skills for browsing, writing new adapters and fixing broken ones.
+
+**When to use:** when the agent has to work on a site where you are already logged in, or when you want a stable command for a site instead of scraping it each time.
+
+> [!WARNING]
+> Runs code on your machine: a CLI, a local daemon and a Browser Bridge extension for Chrome. The agent acts through your logged-in browser, so it can read pages and perform actions as you. The `eval` command runs JavaScript in the page, and adapter tests can perform real writes. The npm package runs postinstall scripts (postinstall.js and fetch-adapters.js) when installed. Needs Node.js 20.18.1 or newer.
+
+**Install**
+
+```bash
+npm install -g @jackwener/opencli
+npx skills add jackwener/opencli
+opencli doctor   # checks the connection to Chrome
+```
+
+**Repository:** [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) · Apache-2.0
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Code quality
@@ -666,6 +872,7 @@ brew install agent-browser
 | [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free |
 | [.NET Agent Skills](https://github.com/dotnet/skills) | C# and .NET refactoring, builds, tests and upgrades | Free |
 | [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | Official Microsoft docs and code samples for the agent | Free |
+| [code-review-graph](https://github.com/tirth8205/code-review-graph) | Local code graph for reviews and impact analysis | Free |
 
 <details>
 <summary><b>Ponytail</b>: less unnecessary code</summary>
@@ -795,6 +1002,34 @@ Microsoft's official MCP server that gives your agent current Microsoft document
 
 </details>
 
+<details>
+<summary><b>code-review-graph</b>: review code with a local map of your codebase</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Gemini CLI, CodeBuddy Code, Hermes Agent, Qoder
+
+An MCP server and set of skills that build a local graph of your code, so the agent reads only the files a change touches.
+
+**What it does:** parses the codebase with Tree-sitter into one SQLite file and updates it incrementally. It gives the agent tools for risk-scored change detection, impact radius, callers and callees, test gaps and safe renames. The skills `review-changes`, `review-pr`, `debug-issue`, `explore-codebase` and `refactor-safely` call those tools in order.
+
+**When to use:** when you ask the agent to review a change or PR, trace a bug, or plan a refactor in a large repository and want it to stop re-reading whole files.
+
+**Pairs well with:** Graphify, if you also want a general map of the codebase.
+
+> [!WARNING]
+> Runs code on your machine: an MCP server plus hooks. `install` writes MCP entries, hooks, skills and instruction files for each AI tool it finds. Preview it with `install --dry-run` and undo it with `uninstall`. The hooks update the graph after edits, before commits and after branch switches, with their output silenced. Cloud embeddings are opt-in.
+
+**Install**
+
+```bash
+uv tool install code-review-graph      # or: pipx install / pip install code-review-graph
+code-review-graph install              # set up the AI coding tools found on this machine
+code-review-graph build                # parse the codebase
+```
+
+**Repository:** [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Workflow and engineering
@@ -815,6 +1050,10 @@ Microsoft's official MCP server that gives your agent current Microsoft document
 | [Atlassian MCP Server](https://github.com/atlassian/atlassian-mcp-server) | Jira and Confluence inside your agent | Free* |
 | [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Ready-made CLIs so agents can drive desktop apps | Free |
 | [herdr](https://github.com/herdrdev/herdr) | Run and watch parallel agents in one terminal | Free |
+| [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | Blender modeling, rigging, rendering and export checks | Free |
+| [OpenWiki](https://github.com/langchain-ai/openwiki) | A linked, source-tracked wiki of your repo for agents | Free* |
+| [Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Terminal, files and processes for your agent | Free |
+| [Anthony Fu Skills](https://github.com/antfu/skills) | PR, review and dependency workflows plus Vue stack docs | Free |
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
@@ -1253,6 +1492,106 @@ cargo build --release
 
 </details>
 
+<details>
+<summary><b>Blender Agent Skills</b>: blender workflows for modeling, rigging and export</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, Gemini CLI, Copilot and Cursor
+
+32 Blender skills with 45 headless tools that let an agent inspect, edit, render and verify 3D scenes.
+
+**What it does:** the agent runs bpy in Blender, either headless on a saved file or through an optional Blender MCP bridge on a live scene. It covers modeling, UVs, PBR materials, baking, rigging, animation, rendering and export to Unity, Unreal, Roblox and Godot. Each tool returns JSON, and `--require-pass` makes the run fail when a check does not pass.
+
+**When to use:** when you ask an agent to build, fix or deliver a Blender asset, for example a mesh with flipped normals, a rig that collapses at the joints, or an export that loses its animation clips. The core skill routes the task to the right specialist.
+
+> [!WARNING]
+> Needs Blender 5.2 LTS or 5.3 and Python 3.9+ installed. The skills run Python scripts on your machine through Blender. It only applies to Blender, not to other 3D tools.
+
+**Install**
+
+```bash
+/plugin marketplace add EL4CTEO/blender-skills
+/plugin install blender-agent-skills@blender-agent-skills
+```
+
+**Repository:** [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>OpenWiki</b>: a linked Markdown wiki of your codebase for agents</summary>
+
+**Cost:** Free* · **Works with:** Codex, Claude Code, OpenCode, Cursor, GitHub Copilot CLI, IBM Bob, Kiro, Oh My Pi, Antigravity and Pi
+
+A CLI and skill that writes a linked Markdown wiki of a repository, so the agent can look up architecture instead of rereading the source.
+
+**What it does:** the agent researches the repository and writes pages into an `openwiki/` folder. Facts are tied to source evidence, so later updates only touch what changed, and progress is saved page by page. Agents search and read the wiki through MCP tools, and related repositories can be linked into one searchable workspace.
+
+**When to use:** on a repository that is large or unfamiliar enough that the agent keeps rediscovering the same structure, or when several related repositories need shared context.
+
+> [!WARNING]
+> Runs code on your machine: a global CLI that also edits your agent's skill and MCP configuration when you install an integration. Inside a coding agent it uses that agent's session, so generation counts against your agent usage. Standalone CLI runs and scheduled updates need a model provider you configure, which may be paid. Needs Node.js 22.22.0 or newer.
+
+**Install**
+
+```bash
+npm install -g openwiki
+openwiki integrations install claude   # or codex, opencode, cursor, copilot, ...
+```
+
+Then restart the agent, open a repository and ask it to initialize the repository's OpenWiki.
+
+**Repository:** [langchain-ai/openwiki](https://github.com/langchain-ai/openwiki) · MIT
+
+</details>
+
+<details>
+<summary><b>Desktop Commander</b>: terminal, files and processes for your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and other MCP clients
+
+An MCP server that gives the agent a real terminal, file access across your computer and structured document editing.
+
+**What it does:** keeps shells, REPLs and SSH sessions alive across turns, runs long processes in the background, searches projects with ripgrep, and edits files with exact find-and-replace (`edit_block`). It also reads and edits Excel, DOCX and PDF files. The repository ships six skills, including a terminal skill and a computer health check.
+
+**When to use:** when the agent needs to run a dev server and iterate on it, debug over SSH, refactor across a large repository, or work on files outside the IDE workspace.
+
+> [!WARNING]
+> This MCP server runs commands and reads and writes files on your machine, and it can start SSH sessions and kill processes. Its safety guardrails (symlink checks and a command blocklist) are not a sandbox. A Docker install is available for isolation. The repository also has optional remote launcher scripts that download and run a script, and the npm package runs a postinstall step. Review them before using those parts.
+
+**Install**
+
+```bash
+claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest
+```
+
+**Repository:** [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) · MIT
+
+</details>
+
+<details>
+<summary><b>Anthony Fu Skills</b>: PR, review and dependency workflows plus Vue ecosystem docs</summary>
+
+**Cost:** Free · **Works with:** agents that support Agent Skills, installed with the skills CLI
+
+Anthony Fu's skills for opening and reviewing PRs, triaging issues and upgrading dependencies, plus documentation skills for the Vue ecosystem.
+
+**What it does:** `antfu-create-pr` writes a Conventional Commits title and an evidence-based body, and attaches before and after screenshots for UI changes. `antfu-review` reviews PRs in isolated worktrees, `antfu-issue-triage` finds duplicates and fixed issues, `antfu-simplify` trims a change down to what is proven needed, and `antfu-upgrade-deps` migrates major versions with taze. The docs skills cover Vue, Nuxt, Pinia, Vite, VitePress, Vitest, UnoCSS, Nitro and pnpm, generated from each project's official documentation.
+
+**When to use:** when you want a consistent PR and review process, or when an agent works in a JavaScript or TypeScript project on this stack. `antfu-query` overlaps with Grilling.
+
+> [!WARNING]
+> The `antfu` skill is opinionated: it expects pnpm, his ESLint config and a `ci` script before every commit. Several skills run `gh` and git commands that push branches, open or close PRs and add labels. `antfu-repo-security` audits GitHub repository and organization settings.
+
+**Install**
+
+```bash
+pnpx skills add antfu/skills --skill='*'
+```
+
+**Repository:** [antfu/skills](https://github.com/antfu/skills) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## AI and machine learning
@@ -1355,6 +1694,7 @@ npx skills add huggingface/skills --skill hf-cli
 | [Motion Skills](https://github.com/iart-ai/motion-skills) | Packs by type of video | Free* |
 | [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Index of video skills | Free |
 | [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills) | Launch videos, charts and Reels built in code | Free |
+| [Drama Skills](https://github.com/zenstory-ai/drama-skills) | AI short dramas from idea to final cut | Free* |
 
 > [!TIP]
 > For video made with code, pick a base, **Remotion** or **HyperFrames**, and try the other skills on top of it.
@@ -1623,6 +1963,30 @@ npx skills add charlie947/motion-graphics-skills
 
 </details>
 
+<details>
+<summary><b>Drama Skills</b>: AI short dramas from idea to final cut</summary>
+
+**Cost:** Free* (generation services you connect are billed by their providers) · **Works with:** Claude Code, Codex, Antigravity and other agents that support Agent Skills
+
+Twelve skills that cover AI short dramas and motion comics, from a novel or an idea to a finished video.
+
+**What it does:** analyzes a source novel, writes episode scripts, builds visual settings, and writes storyboards plus image and video prompts. It previews generation batches for your confirmation before producing them, then writes an edit list and cuts the final video. Work is kept in plain Markdown files, with scripts that check cross-document references.
+
+**When to use:** when you produce short dramas or motion comics and want one pipeline for the script, shots, prompts and edit, or when you only need one stage such as writing an episode or reviewing a script.
+
+> [!WARNING]
+> This is a niche toolkit. The helper scripts run Python 3.9 or later on your machine, and the edit and breakdown skills need ffmpeg. The local automation scripts expect the standard Chinese project structure and file names, although the writing guidance works in any language. Generation calls external services only after you confirm the preview, and those services may charge you.
+
+**Install**
+
+```bash
+npx skills add zenstory-ai/drama-skills -y -g
+```
+
+**Repository:** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## YouTube
@@ -1876,6 +2240,10 @@ Realistic soundtracks for videos made with code, built from real licensed record
 | [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* |
 | [Exa MCP Server](https://github.com/exa-labs/exa-mcp-server) | Web search and page fetching for agents | Free* |
 | [obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) | A cited, linked Obsidian wiki the agent maintains | Free |
+| [Google Workspace CLI (gws)](https://github.com/googleworkspace/cli) | Gmail, Drive, Calendar and Sheets from the terminal | Free |
+| [kordoc](https://github.com/chrisryugj/kordoc) | Read and write Korean HWP and HWPX documents | Free |
+| [career-ops](https://github.com/career-ops-hq/career-ops) | Scans job boards, scores listings, tailors your CV | Free |
+| [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) | Role-based plugins for engineering, data, design and more | Free* |
 
 <details>
 <summary><b>Humanizer</b>: removes the "AI feel" from text</summary>
@@ -2083,6 +2451,108 @@ A set of skills that lets your agent turn notes, docs, chat history and URLs int
 ```
 
 **Repository:** [Ar9av/obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) · MIT
+
+</details>
+
+<details>
+<summary><b>Google Workspace CLI (gws)</b>: Gmail, Drive and Calendar for agents</summary>
+
+**Cost:** Free · **Works with:** agents that load skills (the repository does not name specific agents)
+
+A community command line tool for Google Workspace APIs that returns structured JSON, with agent skills included.
+
+**What it does:** builds its commands from Google's Discovery Service, covering Drive, Gmail, Calendar, Sheets, Docs, Chat and more. It offers `--dry-run`, auto-pagination, schema lookup with `gws schema`, helper commands such as `+agenda` and `+standup-report`, and over 40 skills for the agent.
+
+**When to use:** when you want your agent to read mail, manage calendars, files or sheets, or run Workspace workflows from the terminal.
+
+> [!WARNING]
+> Community project, not an official Google product, and the README says to expect breaking changes before v1.0. It needs a Google Cloud project and OAuth login, and it can read and write your Gmail, Drive and Calendar data, so approve write commands carefully. The npm install downloads a binary from the repository's releases. The README also points to an official Google Workspace CLI.
+
+**Install**
+
+```bash
+npm install -g @googleworkspace/cli
+npx skills add https://github.com/googleworkspace/cli
+```
+
+**Repository:** [googleworkspace/cli](https://github.com/googleworkspace/cli) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>kordoc</b>: read and write Korean HWP and HWPX documents</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude Desktop, Cursor, Codex
+
+An MCP server, CLI and library that turn Korean office documents into Markdown and back into HWPX.
+
+**What it does:** parses HWP, HWPX, PDF, Office files and scanned images to Markdown (with local OCR), generates official-style HWPX from Markdown, fills forms, compares documents and patches files while keeping their formatting. The MCP server exposes 23 tools.
+
+**When to use:** when you work with HWP or HWPX files, or Korean government and office documents, and your agent cannot read them.
+
+> [!WARNING]
+> Niche: built for Korean document formats. It runs Node.js code on your machine through npx, OCR downloads a model of about 18 MB on first use, and the npm package is published without provenance. Needs Node.js 20 or newer.
+
+**Install**
+
+```bash
+npx -y kordoc@latest setup   # registers the MCP server in installed clients
+claude plugin marketplace add chrisryugj/kordoc
+claude plugin install kordoc@kordoc
+```
+
+**Repository:** [chrisryugj/kordoc](https://github.com/chrisryugj/kordoc) · MIT
+
+</details>
+
+<details>
+<summary><b>career-ops</b>: local AI job search agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, OpenCode and other AI CLIs
+
+An open-source job search workflow that runs inside your AI CLI and scores each listing against your CV.
+
+**What it does:** scans job portals, checks that a posting is still open, writes a structured report with a 1 to 5 score, tailors your CV and cover letter, prepares interview material and tracks applications. It helps fill in each application, and you press Submit yourself.
+
+**When to use:** when you paste a job URL or description and want to know whether to apply, or when you manage a pipeline of applications.
+
+> [!WARNING]
+> Runs scripts on your machine, including portal scanning, and the npm install downloads a Chromium build through Playwright for PDF generation. It reads your CV and profile from local files. You need Node.js. Posting text is treated as untrusted data by its prompts.
+
+**Install**
+
+```bash
+npx @santifer/career-ops init
+cd career-ops
+claude   # or codex / opencode
+```
+
+**Repository:** [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) · MIT
+
+</details>
+
+<details>
+<summary><b>Knowledge Work Plugins</b>: Anthropic's role-based plugins for engineering, data and design</summary>
+
+**Cost:** Free* · **Works with:** Claude Cowork and Claude Code
+
+Anthropic's open-source plugins that give Claude skills, slash commands and connectors for specific job functions.
+
+**What it does:** each plugin bundles skills and commands for one function. The engineering plugin has code review, debugging, deploy checklists, tech debt and incident response. The data plugin has SQL, statistical analysis and `/build-dashboard`, which builds a self-contained HTML dashboard with Chart.js. Design, finance, legal, sales and others are included too. Connectors to tools such as Slack, Jira and Snowflake are set in each plugin's `.mcp.json`.
+
+**When to use:** when you want Claude to follow a defined workflow for a job function, such as reviewing a PR or building a dashboard from query results. The engineering skills are short and fairly generic, so customize them for your team.
+
+> [!WARNING]
+> Each plugin's connectors point to external MCP servers (Slack, Intercom, PubMed and others) and use your accounts on those services once you connect them. The bio-research Nextflow skill includes an environment check whose suggested fix is a curl-to-bash installer; it only suggests it, so review it before running. Many plugins are most useful with paid accounts on the connected services.
+
+**Install**
+
+```bash
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins   # replace sales with any plugin in the repository
+```
+
+**Repository:** [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) · Apache-2.0
 
 </details>
 
