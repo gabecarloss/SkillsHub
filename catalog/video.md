@@ -1,0 +1,367 @@
+# 🎬 Video
+
+Video made with code, editing, clips for Shorts, motion graphics and video ads.
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Remotion Skills](https://github.com/remotion-dev/skills) | Skill | Video with React | video, react, remotion | `npx skills add remotion-dev/skills` | Free* |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | Skill | Video with HTML | video, html, gsap | `npx skills add heygen-com/hyperframes` | Free* |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Skill | Short films made only with code, in dozens of styles | video, short films, canvas, webgl | `claude plugin marketplace add lemomo-ai/lemo-opuscar` | Free |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Skill | Local editing with FFmpeg | video editing, ffmpeg, captions | `npx ffmpeg-skill` | Free |
+| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Skill | Clips from long videos | video clips, shorts, podcasts | `git clone https://github.com/AgriciDaniel/claude-shorts.git` | Free* |
+| [explainroo](https://github.com/vincentsch/explainroo) | CLI | Narrated explainer videos | explainer videos, tutorials, demos | — | Free* |
+| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Skill | Talking-head reels (Mac) | video, reels, talking head, mac | `git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor` | Free* |
+| [motion-video-kit](https://github.com/echris6/motion-video-kit) | Skill | Commercials for businesses | video ads, gsap, three.js | `git clone https://github.com/echris6/motion-video-kit.git` | Free* |
+| [Motion Skills](https://github.com/iart-ai/motion-skills) | Skill | Packs by type of video | video, reels, ads, data animation | `npx skills add iart-ai/data-animation-skills` | Free* |
+| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Skill | Index of video skills | video skills, discovery | — | Free |
+| [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills) | Skill | Launch videos, charts and Reels built in code | motion graphics, video, charts | `npx skills add charlie947/motion-graphics-skills` | Free |
+| [Drama Skills](https://github.com/zenstory-ai/drama-skills) | Skill | AI short dramas from idea to final cut | video, short dramas, scripts | `npx skills add zenstory-ai/drama-skills -y -g` | Free* |
+| [Hypit](https://github.com/hypit-ai/hypit) | Skill | Clone or author videos as an agent workflow | video, short-form, captions, b-roll | `npx skills add hypit-ai/hypit -g` | Free* |
+| [brag](https://github.com/latent-spaces/brag) | Skill | Turns your project into a short launch video | launch video, web apps, share copy | `npx skills add https://github.com/latent-spaces/brag --skill brag` | Free |
+
+`*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
+
+## Details
+
+The full notes for each entry, in the same order as the table.
+
+> [!TIP]
+> For video made with code, pick a base, **Remotion** or **HyperFrames**, and try the other skills on top of it.
+
+<details>
+<summary><b>Remotion Skills</b>: video with React</summary>
+
+**Cost:** Free* (paid license for companies above a certain size)
+
+The official skills for Remotion, a React video framework.
+
+**What it does:** teaches the agent to create projects, animate, make captions and animated maps, open the preview, render and look up the current documentation.
+
+**When to use:** in any Remotion project. If in doubt, start with `/remotion-best-practices`.
+
+> [!NOTE]
+> Use is free, but the repository declares no license, so the text cannot be copied. Remotion itself is free for individuals and small teams; companies above a certain size pay for a license.
+
+**Install**
+
+```bash
+npx skills add remotion-dev/skills
+# or, inside a Remotion project:
+npx remotion skills add
+```
+
+**Repository:** [remotion-dev/skills](https://github.com/remotion-dev/skills)
+
+</details>
+
+<details>
+<summary><b>HyperFrames</b>: video with HTML</summary>
+
+**Cost:** Free* (ready-made templates and copying a reference video need a paid account)
+
+HeyGen's framework that turns HTML, CSS and animations into MP4. It is the alternative to Remotion with no charge for companies.
+
+**What it does:** the skills teach the agent to plan, compose, animate (GSAP, Lottie, Three.js and others), check and render. Extras cover narration, transcription, background removal and website → video.
+
+**When to use:** as the base for videos made with code.
+
+**Requirements:** Node 22+ and FFmpeg
+
+> [!NOTE]
+> Rendering, checking and measuring are free and local. Downloading ready-made templates and copying a reference video need a paid account.
+
+**Install** (use with `/hyperframes`)
+
+```bash
+npx skills add heygen-com/hyperframes
+```
+
+**Repository:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Lemo-Opuscar</b>: short films made only with code</summary>
+
+**Cost:** Free, no paid services · **Works with:** Claude Code (plugin); in other agents, copy `plugin/skills/lemo-opuscar/` into the skills folder
+
+The agent directs, draws, scores, mixes and renders a whole short film in code, in dozens of film styles.
+
+**What it does:** styles include oil painting, watercolor, ukiyo-e, satellite briefing, exploded product view, documentary and others. Every frame is drawn with Canvas and WebGL, the original score uses a free sample library and the narration uses a local voice. It uses no video generation model and no stock images. The "Evidence Films" styles work with real material, with every number measured or sourced.
+
+**When to use:** for short films, music clips, documentary or data videos with a striking look. Ask for the film and name the style, or type `/lemo-opuscar:lemo-opuscar` on its own to open a guided menu. You can adapt a style to your brand (saved in `~/lemo-my-styles/`).
+
+**Requirements:** Node 20+, FFmpeg and Python 3.11+ (or uv)
+
+> [!WARNING]
+> - The styles were calibrated for Claude Opus 5.5 and may come out differently with other models.
+> - It does not edit or convert videos you already have.
+> - On first use it downloads the library to `~/lemo-opuscar`.
+
+**Install** (Claude Code)
+
+```bash
+claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab
+```
+
+**Repository:** [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) · MIT
+
+</details>
+
+<details>
+<summary><b>FFmpeg Skill</b>: local editing with FFmpeg</summary>
+
+**Cost:** Free and local, no API key or account · **Works with:** Claude Code, Cursor, Codex
+
+A local FFmpeg video editor that analyzes, edits and checks the result.
+
+**What it does:** cuts, animated captions (including karaoke style) and formats for Shorts, Reels and similar.
+
+**When to use:** for video and audio editing or conversion without the cloud.
+
+**Install**
+
+```bash
+npx ffmpeg-skill
+npx ffmpeg-skill doctor   # checks FFmpeg
+```
+
+**Repository:** [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Claude Shorts</b>: clips from long videos</summary>
+
+**Cost:** Free* (renders with Remotion, so the same license rule for companies applies)
+
+Turns long videos into vertical shorts.
+
+**What it does:** transcribes, scores the best segments (hook, coherence, emotion, value, payoff), asks which ones you want and exports them with animated captions for YouTube Shorts, TikTok or Reels.
+
+**When to use:** to cut clips from podcasts, talks and livestreams. For a comparison with YouTube Clipper, see [Pick one, not both](../README.md#pick-one-not-both).
+
+**Requirements:** FFmpeg, Python 3.10+, Node 18+. An NVIDIA GPU is recommended. On Windows, WSL only.
+
+**Install** (use with `/shorts`)
+
+```bash
+git clone https://github.com/AgriciDaniel/claude-shorts.git
+cd claude-shorts
+bash setup.sh
+bash install.sh
+```
+
+**Repository:** [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) · MIT
+
+</details>
+
+<details>
+<summary><b>explainroo</b>: narrated explainer videos</summary>
+
+**Cost:** Free and local (ElevenLabs voices, AI clips and automatic publishing are paid and optional)
+
+The agent writes the script and the scenes, and explainroo renders a narrated explainer video as MP4.
+
+**What it does:** the voice (Kokoro) and word timing (Whisper) run on your computer. It has several visual styles, sizes for each social network, captions and product demos with a cursor.
+
+**When to use:** for tutorials, technical explanations, product demos and short narrated videos.
+
+**Requirements:** tested on Linux. Mac and Windows have had less testing.
+
+**Install:** tell the agent:
+
+> use explainroo: run `npx --yes explainroo docs` and follow what it shows
+
+**Repository:** [vincentsch/explainroo](https://github.com/vincentsch/explainroo) · MIT
+
+</details>
+
+<details>
+<summary><b>Ghost Editor</b>: talking-head reels (Mac)</summary>
+
+**Cost:** Free* · **Works with:** Mac with Apple Silicon only
+
+Turns raw recordings of you talking to the camera into vertical reels.
+
+**What it does:** captions that do not cover your face, B-roll and motion graphics. You pick a one-word style (clean, pop, cinematic, kinetic...). It runs on top of HyperFrames.
+
+**When to use:** for talking-head reels on Instagram, TikTok or Shorts.
+
+**Requirements:** a Mac with Apple Silicon (not tested on Linux) and about 4 GB of free space
+
+> [!NOTE]
+> The code is free. Narration in one of the styles uses a paid service. The B-roll check uses a Gemini key on the free tier, and the frames are sent to Google.
+
+**Install**
+
+```bash
+git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor
+bash ~/.claude/skills/ghost-editor/scripts/doctor.sh
+```
+
+**Repository:** [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) · MIT
+
+</details>
+
+<details>
+<summary><b>motion-video-kit</b>: commercials for businesses</summary>
+
+**Cost:** Free (paid model-generated assets are optional)
+
+"Launch video" style commercials for real businesses.
+
+**What it does:** combines AI images, HTML/GSAP motion and Three.js, with an independent critique loop, quality rules and sound design. AI images must be labeled.
+
+**When to use:** for promotional and corporate videos.
+
+**Requirements:** FFmpeg. Optional: Node 22+ and HyperFrames.
+
+**Install**
+
+```bash
+git clone https://github.com/echris6/motion-video-kit.git
+cp -r motion-video-kit/business-motion-film ~/.claude/skills/
+```
+
+**Repository:** [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) · MIT
+
+</details>
+
+<details>
+<summary><b>Motion Skills</b>: packs by type of video</summary>
+
+**Cost:** Mostly free
+
+Video packs organized by audience.
+
+**What it does:** packs for TikTok/Reels, YouTube, e-commerce, ads, data animation, explainers, motion design, kinetic typography, WebGL and others.
+
+**When to use:** when you want a ready-made pack for a specific kind of video. Install only what you need.
+
+> [!NOTE]
+> Packs that depend on a paid service are not free: talking avatar, model-generated illustration and AI music.
+
+**Install**
+
+```bash
+npx skills add iart-ai/<pack>
+# example:
+npx skills add iart-ai/data-animation-skills
+```
+
+**Repository:** [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Awesome Claude Video Skills</b>: index of video skills</summary>
+
+**Cost:** Free
+
+An index of open-source video skills and kits for agents, with a test ranking that compares the results.
+
+**When to use:** to discover and compare video skills. It installs nothing. Of its 641 entries, 118 depend on a paid service.
+
+**Repository:** [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)
+
+</details>
+
+<details>
+<summary><b>Motion Graphics Skills</b>: launch videos and charts built in code</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+A pack of 15 skills that build motion graphics as code and render them to MP4.
+
+**What it does:** brand-intake writes brand.md and MOTION.md so every other skill follows your colors and type. Other skills build launch videos, animated charts, Vox-style explainers and looping effects, then export vertical Reels with an ffprobe check before upload.
+
+**When to use:** when you want a launch video, an animated chart or a Reel made by the agent without After Effects. Run brand-intake first.
+
+> [!WARNING]
+> Rendering to MP4 uses ffmpeg or HyperFrames on your machine. The skills tell the agent to ask before installing anything. The repository is about three months old.
+
+**Install**
+
+```bash
+npx skills add charlie947/motion-graphics-skills
+```
+
+**Repository:** [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Drama Skills</b>: AI short dramas from idea to final cut</summary>
+
+**Cost:** Free* (generation services you connect are billed by their providers) · **Works with:** Claude Code, Codex, Antigravity and other agents that support Agent Skills
+
+Twelve skills that cover AI short dramas and motion comics, from a novel or an idea to a finished video.
+
+**What it does:** analyzes a source novel, writes episode scripts, builds visual settings, and writes storyboards plus image and video prompts. It previews generation batches for your confirmation before producing them, then writes an edit list and cuts the final video. Work is kept in plain Markdown files, with scripts that check cross-document references.
+
+**When to use:** when you produce short dramas or motion comics and want one pipeline for the script, shots, prompts and edit, or when you only need one stage such as writing an episode or reviewing a script.
+
+> [!WARNING]
+> This is a niche toolkit. The helper scripts run Python 3.9 or later on your machine, and the edit and breakdown skills need ffmpeg. The local automation scripts expect the standard Chinese project structure and file names, although the writing guidance works in any language. Generation calls external services only after you confirm the preview, and those services may charge you.
+
+**Install**
+
+```bash
+npx skills add zenstory-ai/drama-skills -y -g
+```
+
+**Repository:** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Hypit</b>: clone or author videos as an agent workflow</summary>
+
+**Cost:** Free* (the tool is free, but model and hosting services have their own charges) · **Works with:** Claude Code, Codex and other Agent Skills hosts
+
+A skill that makes your agent the director of a video: it studies a reference or a brief and builds the video as a workflow.
+
+**What it does:** the agent watches a reference video, reads its speech and frames, then recreates the structure for new words, footage, captions, B-roll and effects, all tied to words instead of seconds. It can also write a video from a description or a template. A workflow can run on captions, motion graphics and code-rendered visuals alone, without a generation model.
+
+**When to use:** when you want a video built from a reference or a brief, or several variants of one video.
+
+> [!WARNING]
+> On first use the agent checks for the Hypit executable and helps install it, which runs a published npm package without provenance. Image, video and audio generation use paid third-party model services. The repository is new and its license is Apache-2.0 with extra conditions, so read the LICENSE file. The README's view-count promises are marketing and cannot be verified.
+
+**Install**
+
+```bash
+npx skills add hypit-ai/hypit -g
+```
+
+**Repository:** [hypit-ai/hypit](https://github.com/hypit-ai/hypit) · Apache-2.0 with conditions
+
+</details>
+
+<details>
+<summary><b>brag</b>: a launch video made from your project</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, Gemini CLI, opencode, Google Antigravity
+
+A skill that reads your project and renders a short launch video with music, motion and share copy.
+
+**What it does:** inspects the code, plans a concept and storyboard, then builds and renders the video. Options cover tone, format (landscape, vertical or square), duration, music, sound effects and title, and voiceover is opt-in. The output folder holds the plan, a composition brief, share copy and `brag.mp4`. On newer Claude models it switches to the lighter `brag-slim` skill, and `--full` keeps the Hyperframes workflow.
+
+**When to use:** after you ship a site or app and want a 15 to 25 second clip to post, by saying "let's /brag".
+
+> [!WARNING]
+> Needs Node.js 22 or newer, FFmpeg on your PATH and the Hyperframes CLI through npx, and the agent runs these tools on your machine. The bundled music is licensed CC BY 4.0, so credit it if you publish the video.
+
+**Install**
+
+```bash
+npx skills add https://github.com/latent-spaces/brag --skill brag
+```
+
+**Repository:** [latent-spaces/brag](https://github.com/latent-spaces/brag) · MIT
+
+</details>
+
+[← Back to the README](../README.md)

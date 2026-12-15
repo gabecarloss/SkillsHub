@@ -1,0 +1,207 @@
+# 📣 Marketing
+
+Marketing copy, SEO, app store optimization and social media.
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | Skill | A pack of dozens of marketing skills | marketing, saas, seo, copywriting | `npx skills add coreyhaines31/marketingskills` | Free |
+| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Skill | Psychology and biases applied to marketing | marketing, copywriting, pricing | `npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology` | Free |
+| [ASO Skills](https://github.com/appeeky/aso-skills) | Skill | ASO audits, keywords and store metadata | mobile apps, aso, app store | `npx skills add appeeky/aso-skills` | Free* |
+| [OPC Skills](https://github.com/ReScienceLab/opc-skills) | Skill | SEO, demand research, domains and logos for solo founders | seo, solo founders, logos, research | `npx skills add ReScienceLab/opc-skills` | Free* |
+| [Instagram Agent Skill](https://github.com/Jakeschincariol/instagram-agent-skill) | Skill | Instagram Reels, captions, carousels and profile plans | instagram, reels, social content | `/plugin marketplace add Jakeschincariol/instagram-agent-skill` | Free |
+| [Social Media Research Skills](https://github.com/ScrapeCreators/social-media-research-skills) | Skill | Social media research: outliers, comments, ads, trends | social media, competitor research, ads | `npx skills add ScrapeCreators/social-media-research-skills` | Free* |
+| [SEO Skills](https://github.com/Illyism/seo-skills) | Skill | SEO and AI-search workflows that change your repo | seo, search console, blog, geo | `npx skills add Illyism/seo-skills` | Free* |
+
+`*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
+
+## Details
+
+The full notes for each entry, in the same order as the table.
+
+<details>
+<summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Windsurf and others
+
+Dozens of professional-grade marketing skills focused on SaaS and digital products. Install only the ones you need.
+
+**Main skills:**
+
+| Area | Skills |
+|---|---|
+| 🏁 **Start here** | `product-marketing-context`: records audience, positioning and differentiators for the other skills to use |
+| ✍️ Copy | `copywriting` · `copy-editing` |
+| 📈 Conversion | `page-cro` · `form-cro` · `popup-cro` · `paywall-upgrade-cro` |
+| 🔍 SEO | `seo-audit` · `programmatic-seo` · `ai-seo` (showing up in AI answers) |
+| 📅 Content | `content-strategy` · `social-content` (LinkedIn, X and Instagram) |
+| 🚀 Strategy | `pricing-strategy` · `launch-strategy` · `competitor-alternatives` |
+| 📊 Data | `analytics-tracking` · `ab-test-setup` (event plan, GA4, A/B tests) |
+| 🤝 Other | `cold-email` · `churn-prevention` · `marketing-ideas` · `marketing-psychology` |
+
+**When to use:** when you need to market your product without a dedicated team, or want the agent to follow good practice instead of giving generic advice.
+
+> [!NOTE]
+> The pack grows fast (already more than 60 skills), so check its README for the current list. The README promotes the author's paid courses and services, but the skills themselves are free.
+
+**Install** (the installer asks which skills you want)
+
+```bash
+npx skills add coreyhaines31/marketingskills
+# or a specific one:
+npx skills add coreyhaines31/marketingskills --skill <name>
+```
+
+**Repository:** [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+
+</details>
+
+<details>
+<summary><b>Marketing Psychology</b>: psychology and biases for marketing</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+
+More than 70 mental models and behavioral science principles applied to marketing. Part of the Corey Haines Marketing Skills pack.
+
+**What it does:** covers thinking models (first principles, jobs to be done, inversion), buyer psychology (social proof, loss aversion, anchoring), persuasion techniques (reciprocity, commitment, authority, scarcity) and pricing psychology (prices ending in .99, discounts as a percentage or an amount). For each case it identifies which models apply, explains the psychology behind them, suggests concrete applications and shows how to use them ethically.
+
+**When to use:** when writing copy, building sales pages, setting prices or working out why customers buy or not. For a page, use it with `page-cro`; for pricing, with `pricing-strategy`; for copy, with `copywriting`.
+
+**Evidence:** in a Tessl evaluation, it raised the agent's success rate by about 1.2x.
+
+**Install** (without `--skill` you can pick other skills from the pack)
+
+```bash
+npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology
+```
+
+**Repository:** [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+
+</details>
+
+<details>
+<summary><b>ASO Skills</b>: App Store and Google Play optimization</summary>
+
+**Cost:** Free* (the skills are free; live store data comes from the Appeeky service, whose pricing is not stated in the repository) · **Works with:** Claude Code, Cursor and other agents that support Agent Skills
+
+A set of 40 skills for App Store Optimization and app marketing.
+
+**What it does:** `aso-audit` scores a listing across weighted factors and says how much of the weight it could actually assess. `keyword-research` ranks keywords by volume, difficulty and relevance and groups them. `metadata-optimization` writes title, subtitle and keyword field variants with character counts. Other skills cover competitors, screenshots, localization, reviews, Apple Search Ads and more, and `/aso-router` picks the right one.
+
+**When to use:** when you ask for an ASO audit, keyword ideas, a rewritten store listing, or a plan for a launch or seasonal update.
+
+> [!WARNING]
+> Real keyword and ranking data comes from the Appeeky MCP or API, a third-party service that needs its own account. Without it the skills ask you to paste your metadata. The skills are focused on mobile app stores.
+
+**Install**
+
+```bash
+npx skills add appeeky/aso-skills
+```
+
+**Repository:** [appeeky/aso-skills](https://github.com/appeeky/aso-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>OPC Skills</b>: skills for solo founders: SEO, research, logos</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex, Windsurf, Factory Droid, OpenCode and others
+
+A pack of skills for one-person companies: search optimization, demand research, domain hunting and brand assets.
+
+**What it does:** `seo-geo` audits a site and gives meta tag, schema and AI-search guidance, `reddit` and `twitter` search those platforms, `requesthunt` collects feature requests from Reddit, X and GitHub, `domain-hunter` compares registrar prices, `logo-creator` and `banner-creator` generate and process images, and `archive` stores session learnings as indexed markdown.
+
+**When to use:** when you are launching a product alone and want the agent to check search visibility, research what users ask for, or produce a logo or banner.
+
+> [!WARNING]
+> The Free* cost covers the skills only. `logo-creator` needs Gemini, remove.bg and Recraft API keys, `nanobanana` uses Gemini image generation, and `twitter` goes through twitterapi.io, all of which can be paid. `domain-hunter` needs `twitter` and `reddit`, and `logo-creator` and `banner-creator` need `nanobanana`. The `requesthunt` setup downloads and runs an installer script from the RequestHunt service and needs a login. The skills run Python scripts on your machine, and `archive` adds a session hook. The GEO percentages in `seo-geo` are the skill's own claims and were not verified.
+
+**Install**
+
+```bash
+npx skills add ReScienceLab/opc-skills
+npx skills add ReScienceLab/opc-skills --skill reddit
+```
+
+**Repository:** [ReScienceLab/opc-skills](https://github.com/ReScienceLab/opc-skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Instagram Agent Skill</b>: thirteen skills for running an Instagram account</summary>
+
+**Cost:** Free · **Works with:** Claude Code (other agents can paste a single SKILL.md as a mode, with the scripts lost)
+
+Thirteen skills that write Reels, captions, carousels, stories, DMs and plans for an Instagram account, and leave posting to you.
+
+**What it does:** `/ig-reel` drafts three hooks from 26 formulas, scores them and builds a timed beat sheet. `/ig-caption` lints the caption and shows the first 125 characters the feed displays. `/ig-viral` ranks reels by how far each beat its own account's median. `/ig-profile` scores a profile out of 100, and `/ig-human` strips AI wording and invisible characters from drafts. Nothing is posted for you.
+
+**When to use:** when you plan or write content for Instagram, such as "make a reel about X", "write the caption" or "what's working in my niche". Fill in `templates/voice.md` first, since every skill reads it.
+
+> [!WARNING]
+> Five Python scripts (hook scoring, beat timing, caption linting, humanizer, swipe-file builder) run on your machine, on your text only. `/ig-viral` is meant to read pages in your own logged-in browser at human speed and never asks for a password. The repository is new.
+
+**Install**
+
+```bash
+/plugin marketplace add Jakeschincariol/instagram-agent-skill
+/plugin install instagram-agent
+# or copy the skills by hand
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
+```
+
+**Repository:** [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Social Media Research Skills</b>: outliers, comments, competitors and ads</summary>
+
+**Cost:** Free* (the skills are free, but they call the paid ScrapeCreators API with your key) · **Works with:** Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, Windsurf and VS Code
+
+Research workflows for public social data on TikTok, Instagram, YouTube, Reddit, X, LinkedIn and more, each ending in a written report.
+
+**What it does:** finds outlier posts against a creator's own median, mines comments for objections and audience language, analyzes video transcripts, compares competitors, tears down Meta, Google and LinkedIn ads, finds trends and builds influencer prospect lists. Reports cite source URLs.
+
+**When to use:** when you research a niche, a competitor or a product idea from public social posts.
+
+> [!WARNING]
+> Requires an account and API key from ScrapeCreators, set as `SCRAPECREATORS_API_KEY`. The dossier does not state its pricing. The skills run curl calls to that service from your machine and only cover public data.
+
+**Install**
+
+```bash
+npx skills add ScrapeCreators/social-media-research-skills
+export SCRAPECREATORS_API_KEY=sk_...
+```
+
+**Repository:** [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>SEO Skills</b>: SEO workflows that end in repo changes</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex and other tools that read SKILL.md
+
+A pack of 32 SEO and AI-search skills that make changes in your site's repository instead of producing audit reports.
+
+**What it does:** rewrites page titles, refreshes blog posts against the current search results, plans a 30-day push for one money page, fixes internal links and robots rules, builds comparison pages and checks Google Search Console data. `seo-autopilot` keeps its state in an `seo/` folder and runs a daily, weekly and monthly routine.
+
+**When to use:** when you own a site in a code repository and want an agent to handle on-page SEO, content refreshes or AI-search visibility.
+
+> [!WARNING]
+> Some skills use optional third-party services. The Search Console skills use a hosted MCP server run by the author's LinkDR product, and others use Ahrefs or DataForSEO, which have their own accounts and costs. Several skills point to the author's other products.
+
+**Install**
+
+```bash
+npx skills add Illyism/seo-skills
+```
+
+**Repository:** [Illyism/seo-skills](https://github.com/Illyism/seo-skills) · MIT
+
+</details>
+
+[← Back to the README](../README.md)

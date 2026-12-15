@@ -1,0 +1,90 @@
+# 🔒 Security
+
+Security audits, security review and release hardening.
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Skill | In-depth security audit | security audit, web apps, apis | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` | Free |
+| [BLA](https://github.com/qybaihe/bla) | CLI | Harden releases against AI reverse engineering | release hardening, build output | `npx -y bla-agents@3.10.11 harden .` | Free |
+| [Sentry Skills](https://github.com/getsentry/skills) | Skill | Sentry's security review, bug finding and PR skills | security review, django, pr workflow | `npx skills add getsentry/skills` | Free |
+
+`*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
+
+## Details
+
+The full notes for each entry, in the same order as the table.
+
+<details>
+<summary><b>Cloudflare Security Audit</b>: in-depth security audit</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Copilot and others
+
+Turns the agent into a security auditor focused on exploitable flaws with real impact.
+
+**What it does:** runs in six phases with isolated subagents (reconnaissance, bug hunting, validation, report, structured output and independent verification). It produces a schema-validated JSON report, and the findings are checked by an agent that took no part in the search, which reduces false positives.
+
+**When to use:** for an in-depth security review of web apps, APIs, services, CLIs, libraries or daemons. Open the agent in the repository and ask for an audit. For a quick check before a release, a checklist skill is cheaper.
+
+> [!CAUTION]
+> Use it only on code and systems you own or are authorized to audit. Results are stored outside the project, in `~/security-audit-skill/<repo>/run-N`.
+
+**Install** (add `--global` for all projects)
+
+```bash
+npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit
+```
+
+**Repository:** [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>BLA</b>: harden your releases against AI reverse engineering</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+An MCP server, CLI and skill that harden your own software builds against AI reverse-engineering agents.
+
+**What it does:** finds your build output (dist folders, .asar, .wasm, .sqlite, native binaries), audits it, adds decoys and resource-exhaustion shields, then verifies the result. The skill gives the agent a four-stage loop: scan with `bla_lint`, plan decoys with `bla_weave_plan`, refactor fragile checks in your source, and verify with `bla_verify_weave`.
+
+**When to use:** before shipping a release you own, when you want automated reverse-engineering agents to have a harder time with it. The skill refuses to help with software you do not own.
+
+> [!WARNING]
+> Runs code on your machine: the MCP server and CLI run through npx from the bla-agents package. `harden . --apply` overwrites recognized build output, so keep a backup or use `--restore` to put the originals back. The token-amplification figures in its README are the project's own modeled estimates, not recorded agent sessions. The repository is new (created in October 2026).
+
+**Install**
+
+```bash
+npx -y bla-agents@3.10.11 harden . --dry-run   # preview, writes nothing
+npx -y bla-agents@3.10.11 harden .
+```
+
+**Repository:** [qybaihe/bla](https://github.com/qybaihe/bla) · MIT
+
+</details>
+
+<details>
+<summary><b>Sentry Skills</b>: security review, bug finding and PR workflows</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Cline, GitHub Copilot and other Agent Skills hosts
+
+The skills the Sentry team uses for development, including security review, bug finding and Django performance review.
+
+**What it does:** security-review researches the codebase before it reports anything and lists only high confidence findings. find-bugs works through a fixed checklist on your branch diff. django-perf-review looks for N+1 queries, unbounded querysets and missing indexes. The pack also has skills for GitHub Actions security, commits, branch names, PR descriptions and scanning other skills for risky code.
+
+**When to use:** when you ask for a security review, to find bugs in your branch, or to check Django performance. Some skills, such as brand-guidelines, apply Sentry's own conventions and are only useful if you follow them.
+
+> [!WARNING]
+> The security skills contain attack examples such as base64 exec payloads, curl piped to bash and reads of SSH or AWS credential files. They are there to teach the agent what to flag. The skill-scanner skill reads other skills' files to inspect them.
+
+**Install**
+
+```bash
+npx skills add getsentry/skills
+```
+
+**Repository:** [getsentry/skills](https://github.com/getsentry/skills) · Apache-2.0
+
+</details>
+
+[← Back to the README](../README.md)

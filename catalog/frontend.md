@@ -1,0 +1,682 @@
+# 🎨 Frontend
+
+UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slide decks.
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Skill | Review and refine UI design | ui design, css, ui review | `npx skills add pbakaus/impeccable` | Free |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Skill | Premium UI that does not look AI-made | landing pages, ui design, react | `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"` | Free |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Skill | Review UI against best practices | ui review, accessibility, forms | `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` | Free |
+| [Apple Design](https://github.com/emilkowalski/skills) | Skill | Fluid, Apple-style interfaces and animations on the web | css, web animation, gestures | `npx skills add https://github.com/emilkowalski/skills --skill apple-design` | Free |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Skill | Current native web APIs, with per-browser support | html, css, javascript, web apis | `/plugin marketplace add GoogleChrome/modern-web-guidance` | Free |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Skill | Generate UI that does not look AI-made | ui design, landing pages, themes | `npx skills add nutlope/hallmark` | Free |
+| [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Skill | Ready-made design systems for the agent to follow | design systems, ui, landing pages | — | Free |
+| [Image to Code](https://github.com/Leonxlnx/taste-skill) | Skill | Generates a design image first, then the code | landing pages, frontend, image gen | `npx skills add https://github.com/Leonxlnx/taste-skill --skill image-to-code` | Free* |
+| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Skill | Correct 3D code | three.js, 3d, shaders, webgl | — | Free |
+| [Expo Skills](https://github.com/expo/skills) | Skill | Expo and React Native apps, from code to EAS | expo, react native, eas, mobile | `npx skills@latest add expo/skills --skill '*'` | Free* |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | Skill | Correct GSAP animations, ScrollTrigger and React cleanup | gsap, animation, react, vue | `npx skills add https://github.com/greensock/gsap-skills` | Free |
+| [antislop](https://github.com/miqdadbadjuber/anti-slop) | Skill | Removes generic AI patterns from UI, copy and code | ui, copywriting, code comments | `npx skills add miqdadbadjuber/anti-slop` | Free |
+| [Vue Skills](https://github.com/vuejs-ai/skills) | Skill | Vue 3, Router, Pinia and testing best practices | vue, nuxt, pinia, vitest | `npx skills add vuejs-ai/skills` | Free |
+| [Figma MCP Server Guide](https://github.com/figma/mcp-server-guide) | MCP server | Figma designs to code and back, with skills and MCP | figma, design to code, design systems | `claude plugin install figma@claude-plugins-official` | Free* |
+| [Anatomy](https://github.com/wheresryan22/anatomy) | Skill | Interactive isometric figures that explain ideas | diagrams, svg, docs illustrations | `npx skills add wheresryan22/anatomy -g` | Free |
+| [Huashu Design](https://github.com/alchaincyf/huashu-design) | Skill | Prototypes, decks and animations from three design options | prototypes, slide decks, animation | `npx skills add alchaincyf/huashu-design` | Free* |
+| [MiniMax Skills](https://github.com/MiniMax-AI/skills) | Skill | Frontend, mobile, shader and Office document skills | mobile, shaders, office documents | `claude plugin marketplace add https://github.com/MiniMax-AI/skills` | Free* |
+| [Stageshow](https://github.com/benjitaylor/skills) | Skill | Faux product UI stills and cursor demos in React | react, css, product illustrations | `npx skills add benjitaylor/skills --skill stageshow` | Free |
+| [AI Website Cloner](https://github.com/JCodesMore/ai-website-cloner-template) | Skill | Rebuild any website as an editable Next.js app | next.js, website cloning, migration | `git clone https://github.com/JCodesMore/ai-website-cloner-template` | Free |
+| [Interface Design](https://github.com/Dammyjay93/interface-design) | Skill | Product UI with design decisions saved across sessions | dashboards, admin panels, design system | `npx skills add https://github.com/dammyjay93/interface-design --skill interface-design` | Free |
+| [Motion Design Skill](https://github.com/LottieFiles/motion-design-skill) | Skill | Motion design rules for UI animations and transitions | ui animation, css, framer motion | `npx skills add LottieFiles/motion-design-skill` | Free |
+| [SwiftUI Expert Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill) | Skill | SwiftUI best practices, review and API migration | swiftui, ios, macos, performance | `npx skills@latest add https://github.com/avdlee/swiftui-agent-skill --skill swiftui-expert-skill` | Free |
+| [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) | Skill | Web performance, Core Web Vitals, a11y and SEO audits | web performance, accessibility, seo | `npx skills add addyosmani/web-quality-skills` | Free |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Skill | Branded diagrams as HTML and SVG, 54 types | diagrams, svg, architecture docs | `npx skills add cathrynlavery/diagram-design` | Free |
+| [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) | Skill | HTML slide decks, with PowerPoint conversion | slide decks, html, pptx conversion | `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` | Free |
+
+`*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
+
+## Details
+
+The full notes for each entry, in the same order as the table.
+
+<details>
+<summary><b>Impeccable</b>: review and refine UI design</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Gemini CLI and others
+
+Gives the agent a designer's vocabulary and judgment to plan, review and refine interfaces.
+
+**What it does:** covers typography, color, spacing, responsiveness and interactions, with more than 20 commands and a local detector for visual anti-patterns.
+
+**When to use:** to polish or review an existing UI, or to plan a new one. Start with `/impeccable teach`, which sets up the project's design context.
+
+**Commands:**
+
+| Command | What it does |
+|---|---|
+| `shape` | Plans before code |
+| `audit` · `critique` | Evaluate the UI |
+| `polish` | Refines |
+| `document` | Generates a DESIGN.md |
+| `extract` | Pulls components and tokens into the design system |
+
+**Install**
+
+```bash
+npx skills add pbakaus/impeccable
+```
+
+In Claude Code you can also use `/plugin marketplace add pbakaus/impeccable`.
+
+**Repository:** [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Taste Skill</b>: premium UI that does not look AI-made</summary>
+
+**Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Copilot and others
+
+An "anti-slop" skill that makes the agent deliver interfaces that look premium instead of generic.
+
+**What it does:** reads the brief before designing and covers layout, typography, color, spacing and motion, with a final check before delivery. Works with any framework (React, Vue, Svelte and others).
+
+**When to use:** for landing pages, portfolios and redesigns. It works best when the request includes references, "vibe" words and the target audience.
+
+**Requirements:** Node 22+ and Chrome, Edge or Chromium
+
+> [!NOTE]
+> **Usage cost:** it is the most detailed of the three design skills (the SKILL.md has about 1,200 lines), so it is slower and more expensive. In an independent test it took 13 turns and US$ 2.28, against 2 turns and US$ 0.98 without the skill. See [Pick one, not both](../README.md#pick-one-not-both).
+
+> [!WARNING]
+> The default version (v2) is marked as experimental. For the original, install `design-taste-frontend-v1`.
+
+**Install**
+
+```bash
+npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
+```
+
+**Repository:** [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
+
+</details>
+
+<details>
+<summary><b>Web Design Guidelines</b>: review UI against best practices</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+
+Vercel's skill that reviews your interface code against its Web Interface Guidelines.
+
+**What it does:** checks accessibility, UX, visual hierarchy, interactions and forms. On each review it downloads the latest version of the rules, reads the files you point to and reports problems as `file:line`.
+
+**When to use:** before publishing a page, or when you ask "review my UI", "check accessibility" or "audit the design". If you do not name any files, it asks which ones to review.
+
+**Pairs well with:** Impeccable or Taste. It only reviews and never designs, so one creates and the other checks.
+
+> [!NOTE]
+> Needs internet access, because it fetches the updated rules on every use.
+
+**Install**
+
+```bash
+npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
+```
+
+**Repository:** [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Apple Design (Emil Kowalski)</b>: fluid, Apple-style web motion</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+
+Brings the interface and motion principles Apple presents at WWDC to the web.
+
+**What it does:** based mainly on the talk "Designing Fluid Interfaces". Covers gesture-driven interfaces, spring animations that can be interrupted midway, velocity continuity and momentum when a drag is released, spatial consistency, translucent materials and depth, typography (optical size, letter spacing and line height) and support for reduced motion. Everything uses CSS, Pointer Events, `requestAnimationFrame` and libraries such as Motion/Framer Motion.
+
+**When to use:** when building or reviewing a draggable sheet, swipe actions, gesture menus or any animation that should feel physical and natural.
+
+**Pairs well with** other skills by the same author:
+- `emil-design-eng`: the main one, about animation and design
+- `animate`: creates an animation with the right curve and duration
+- `review-animations` · `improve-animations`: audit the project's animations
+- `pick-ui-library`: picks reliable libraries instead of reinventing components
+
+> [!TIP]
+> Called without a concrete question, it only replies that it is ready, so ask for the interaction you want right away. It is for the web: for native iPhone and Mac apps, use Apple HIG Skills.
+
+**Install**
+
+```bash
+npx skills add https://github.com/emilkowalski/skills --skill apple-design
+# or the whole pack:
+npx skills@latest add emilkowalski/skills
+```
+
+**Repository:** [emilkowalski/skills](https://github.com/emilkowalski/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Modern Web Guidance</b>: current native web APIs</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and others
+
+A skill from the Chrome team that makes the agent use current browser features instead of libraries and workarounds.
+
+**What it does:** before writing frontend HTML, CSS or JavaScript, the agent searches about 200 guides for the native API that solves the problem (`<dialog>`, popover, view transitions, container queries and others), with support in each browser and a fallback where support is missing. It ships with a `chrome-extensions` skill for Manifest V3 extensions and Chrome Web Store publishing.
+
+**When to use:** when building web interfaces, so the agent does not reinvent what the browser already does or use an unsupported API. It acts while implementing; to review a finished UI, use Web Design Guidelines.
+
+**Adoption:** about 108k installs on skills.sh and a new version every week. In Google's own published evaluations, Claude Code's success rate on frontend tasks rises from 54% to 93% with the skill.
+
+**Requirements:** Node.js 22+
+
+> [!WARNING]
+> - **Telemetry is on by default:** it sends Google the agent name, the guides consulted and the searches made. To turn it off, set `DISABLE_TELEMETRY=1` or pass `--telemetry=false`.
+> - On every use the skill runs `npx modern-web-guidance@latest`, which downloads the latest version of the package.
+> - It describes itself as mandatory for every frontend HTML, CSS or JS task, so it loads on almost every request of that kind.
+
+**Install** (Claude Code)
+
+```
+/plugin marketplace add GoogleChrome/modern-web-guidance
+/plugin install modern-web-guidance@googlechrome
+```
+
+Other agents:
+
+```bash
+npx skills add GoogleChrome/modern-web-guidance
+```
+
+**Repository:** [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Hallmark</b>: generate UI that does not look AI-made</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
+
+Stops the agent from generating interfaces that look "made by AI".
+
+**What it does:** avoids generic layouts, colors and typography, and includes 50 ready-made themes.
+
+**When to use:** when creating a new app or landing page, or with the `audit`, `redesign` and `study` commands. It focuses on generating new screens, while Impeccable focuses on critique and refinement. In most cases one of the two is enough.
+
+**Install** (also updates)
+
+```bash
+npx skills add nutlope/hallmark
+```
+
+**Repository:** [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · MIT
+
+</details>
+
+<details>
+<summary><b>Awesome DESIGN.md</b>: ready-made design systems</summary>
+
+**Cost:** Free · **Works with:** any agent that reads project files
+
+A library of DESIGN.md files inspired by the look of well-known companies (Stripe, Linear, Vercel, Claude, Figma, IBM and others).
+
+**What it does:** a DESIGN.md is a Markdown file at the project root with the design tokens (colors, typography, spacing) and the visual philosophy, which the agent follows when building interfaces. Swapping the file changes the style of the result without changing the prompt.
+
+**When to use:** when you want a consistent, defined look from the start instead of letting the agent choose. Good for MVPs, dashboards and landing pages.
+
+**How to use:**
+1. Pick a style in the repository (or at getdesign.md).
+2. Save it as `DESIGN.md` at the project root.
+3. Ask the agent: *"build this page following DESIGN.md"*.
+
+**Pairs well with:** Impeccable (`/impeccable document` generates a DESIGN.md for your own project) and Web Design Guidelines (to review the result).
+
+> [!WARNING]
+> Use it as a starting point and adapt it to your brand. Copying a real company's look in a public product can cause trademark problems.
+
+**Install:** nothing to install, just copy the file.
+
+**Repository:** [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
+
+</details>
+
+<details>
+<summary><b>Image to Code</b>: design image first, then code</summary>
+
+**Cost:** Free (the image generator may be paid) · **Works with:** Codex and Claude Code
+
+Generates an image of the design first and only then writes code that matches it.
+
+**What it does:** before writing code, the agent generates an image of the page, analyzes it and implements the frontend keeping the layout, spacing, section order, typography and component style. This keeps the result from sliding into generic layouts.
+
+**When to use:** for landing pages, hero sections and pages where visual fidelity matters more than speed.
+
+**Pairs well with:** Taste Skill, by the same author.
+
+> [!WARNING]
+> Despite the name, it does **not** turn your screenshot into code: it generates the design first. Image generation is required. Without a generator available, it only describes the design and quality drops. It was written with Codex in mind, which already generates images. In Claude Code you need to connect a generator.
+
+**Install**
+
+```bash
+npx skills add https://github.com/Leonxlnx/taste-skill --skill image-to-code
+```
+
+**Repository:** [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`skills/image-to-code-skill`) · MIT
+
+</details>
+
+<details>
+<summary><b>Three.js Skills</b>: correct 3D code</summary>
+
+**Cost:** Free
+
+Accurate knowledge of the Three.js API so the agent stops inventing 3D code.
+
+**What it does:** covers constructors, imports, patterns and performance, split by topic: fundamentals, loaders (GLTF, Draco), animation, shaders, post-processing and interaction.
+
+**When to use:** in web projects with 3D scenes, models, shaders or effects.
+
+**Install:** clone the repository and copy the `.claude/skills` folder into your project.
+
+**Repository:** [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Expo Skills</b>: Expo and React Native, from code to EAS</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini and others
+
+Expo's skills to build, publish, update and debug Expo and React Native apps.
+
+**What it does:** skills for Expo Router, animations, native UI, data fetching, native modules, SDK upgrades and EAS (builds, stores, EAS Update, workflows). The EAS Update skill says to use `update:configure` instead of writing `updates.url` and `runtimeVersion` by hand, and explains when an OTA update is enough and when a new build is needed.
+
+**When to use:** for any Expo or EAS task, such as building screens with Expo Router, setting up OTA updates, uploading to TestFlight or upgrading the SDK. The `expo-overview` skill is the entry point and points to the right skill.
+
+> [!NOTE]
+> - The service skills use EAS, which has a free plan with limits and paid plans. Each one opens with a cost notice. Local builds are free.
+> - The plugin includes Expo's MCP server, which connects to an external address.
+
+**Install**
+
+```bash
+npx skills@latest add expo/skills --skill '*'
+```
+
+In Claude Code you can also install the plugin:
+
+```bash
+claude plugin install expo@claude-plugins-official
+```
+
+**Repository:** [expo/skills](https://github.com/expo/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>GSAP Skills</b>: correct GSAP animation code</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Copilot, Windsurf and others
+
+GSAP's own skills for writing GSAP animations correctly.
+
+**What it does:** eight skills cover the core API, timelines, ScrollTrigger, plugins, gsap.utils, React, Vue and Svelte, and performance. They set concrete rules, such as using transform aliases and autoAlpha, scoping selectors, cleaning up with gsap.context() and ctx.revert(), and using gsap.quickTo() for mouse followers. They also say every plugin installs from the public gsap npm package, so the agent does not create an .npmrc with an auth token.
+
+**When to use:** when you ask for animation in React, Vue, Svelte or vanilla JS, scroll-driven effects, or SVG and text animation with GSAP.
+
+> [!WARNING]
+> When you ask for an animation library without naming one, the skills tell the agent to recommend GSAP. The repository's examples folder has a Nuxt project whose package.json runs a script on npm install. It is only an example and sits outside the skills folder.
+
+**Install**
+
+```bash
+npx skills add https://github.com/greensock/gsap-skills
+```
+
+**Repository:** [greensock/gsap-skills](https://github.com/greensock/gsap-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>antislop</b>: filters generic AI output in UI, copy and code</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Antigravity, Kimi Code, Cline and others
+
+Seven skills that catch generic AI patterns in generated UI, user-facing text and code comments.
+
+**What it does:** each rule gives the tell, why it reads as AI and the fix. The skills cover UI, copywriting, accessibility, mobile layout, code comments and extracting a design from a reference. The accessibility skill includes a contrast checker script. It needs a `DESIGN.md` for visual direction.
+
+**When to use:** when the agent builds or reviews a page, writes product copy, or comments code, and you want the result to look made by a person.
+
+> [!WARNING]
+> The accessibility and pixel skills run local Python scripts, and the Claude plugin adds a local contrast MCP server that runs on your machine. It overlaps with Hallmark and Taste Skill on UI.
+
+**Install**
+
+```bash
+npx skills add miqdadbadjuber/anti-slop
+```
+
+**Repository:** [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) · MIT
+
+</details>
+
+<details>
+<summary><b>Vue Skills</b>: Vue 3 best practices, debugging and testing</summary>
+
+**Cost:** Free · **Works with:** Claude Code and other agents supported by the skills CLI
+
+A set of eight skills that keep the agent to current Vue 3 patterns.
+
+**What it does:** covers Composition API and `<script setup>` with TypeScript, Vue Router 4, Pinia, Options API, JSX, Vitest and Vue Test Utils, and composables that accept `MaybeRef` inputs. `vue-debug-guides` maps symptoms, such as refs not updating or hydration errors, to the matching fix. The authors keep a rule only if the model fails without it in their evals.
+
+**When to use:** for any Vue or Nuxt task. If the skill does not trigger, start the prompt with `use vue skill`.
+
+> [!WARNING]
+> The README calls this an early experiment and says some skills may be incomplete because of hallucinations.
+
+**Install**
+
+```bash
+npx skills add vuejs-ai/skills
+```
+
+**Repository:** [vuejs-ai/skills](https://github.com/vuejs-ai/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Figma MCP Server Guide</b>: Figma skills and MCP server for agents</summary>
+
+**Cost:** Free* (rate limits by Figma seat; writing to the canvas is free in beta and planned to become usage-based paid) · **Works with:** Claude Code, Cursor, VS Code
+
+Figma's official plugin: the Figma MCP server plus skills for common design and code workflows.
+
+**What it does:** lets the agent read design context, variables and components from Figma, generate code from selected frames, map components with Code Connect, and write to the canvas. The skills cover building screens and design system libraries, diagrams, FigJam, Slides, motion and design system rules.
+
+**When to use:** when you turn Figma designs into code, or build and update Figma files from your codebase.
+
+> [!WARNING]
+> Requires a Figma account. Starter plans and View or Collab seats are limited to 6 tool calls per month, and paid seats have per minute rate limits. The server is remote and hosted by Figma, and the write tools run JavaScript inside your Figma files. The skills are in beta.
+
+**Install**
+
+```bash
+claude plugin install figma@claude-plugins-official
+# or add only the MCP server
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+```
+
+**Repository:** [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide)
+
+</details>
+
+<details>
+<summary><b>Anatomy</b>: interactive isometric figures that explain an idea</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Antigravity, OpenCode, Codex, MiniMax Code
+
+A skill that explains a technical idea by building it as a detailed, interactive isometric figure.
+
+**What it does:** invents a physical object whose working matches the concept, such as a pin-tumbler lock for a cache key. It builds it from many small shaded SVG parts, with optional WebGL shaders and a 3D mode (beta). The figure sits in a framed card with a live readout driven by the same model that moves the parts. It can also print the figure as an A4 PDF. Eight complete examples ship with it.
+
+**When to use:** when you need an illustration for docs, a blog post or a landing page that shows how a system, algorithm or component works. In Claude Code, run `/anatomy` followed by what to explain.
+
+> [!WARNING]
+> Runs Node.js scripts on your machine (Node 20.10 or later) and uses Chrome or Chromium for its checks. It publishes to the community gallery only when you ask. The CLI copies the whole repository, about 10 MB with examples. The repository is fairly new (created in October 2026).
+
+**Install**
+
+```bash
+npx skills add wheresryan22/anatomy -g
+```
+
+**Repository:** [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) · MIT
+
+</details>
+
+<details>
+<summary><b>Huashu Design</b>: prototypes, decks and animations from three design options</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex, OpenClaw and Hermes
+
+An HTML-based design skill that produces web pages, app prototypes, decks, infographics and animations, and always shows three design directions before building.
+
+**What it does:** before any new design it drafts three real directions for you to pick from, drawn from a library of 92 styles with sample images. It then builds the chosen one, takes screenshots, reviews them and revises. It covers web pages, iOS and WeChat mini program prototypes, App Store images, Xiaohongshu posts, editable PPTX decks and animations exported to MP4 or GIF.
+
+**When to use:** when you ask for a prototype, a slide deck, an animation, or a design that should not look AI-made. Compare it with Hallmark, which focuses on UI only.
+
+> [!WARNING]
+> The skill instructions and most of the README are in Chinese. It runs Python scripts on your machine (screenshots, linting, image helpers). Filling pages with real images needs an image-generation tool: the agent's own, a local Codex, or an image API key you supply, which may cost money.
+
+**Install**
+
+```bash
+npx skills add alchaincyf/huashu-design
+```
+
+**Repository:** [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) · MIT
+
+</details>
+
+<details>
+<summary><b>MiniMax Skills</b>: frontend, mobile, shader and Office document skills</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex and OpenCode
+
+MiniMax's skill pack for frontend, fullstack, Android, iOS, Flutter, React Native and shader work, plus PDF, Word, Excel and PowerPoint files.
+
+**What it does:** each skill gives the agent a workflow and reference files for one area. `minimax-xlsx` unpacks a workbook, edits the XML and repacks it without losing formatting, `minimax-pdf` builds, fills or restyles PDFs, and `pptx-generator` builds decks with PptxGenJS. Others cover Material Design 3 on Android, UIKit and SwiftUI on iOS, and GLSL ray marching and SDF effects.
+
+**When to use:** for a mobile app, a shader or a formatted document. For plain Office files alone, compare it with Document skills.
+
+> [!WARNING]
+> The repository calls itself Beta. Skills that generate images, video, music or speech, or analyze images, call the MiniMax API and need an account there. Skills run scripts on your machine (Python, Node and .NET). The React Native testing guide mentions installing Maestro with a curl-to-bash installer, so check that command before letting the agent run it.
+
+**Install**
+
+```bash
+claude plugin marketplace add https://github.com/MiniMax-AI/skills
+claude plugin install minimax-skills
+```
+
+**Repository:** [MiniMax-AI/skills](https://github.com/MiniMax-AI/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Stageshow</b>: faux product UI and cursor demos</summary>
+
+**Cost:** Free · **Works with:** coding agents supported by the skills CLI
+
+A skill for making believable mock product UI, as stills or short animations, in React and plain CSS.
+
+**What it does:** guides the agent through planning the frame, picking a look and fidelity, and building from a kit of parts and gold examples. It covers browser and app windows, dashboards, phones, terminals, bento grids and cursor walkthroughs. Included scripts film the result so the agent can check its own work.
+
+**When to use:** for a hero or feature-card illustration, a mocked app screen, or an animated cursor demo for a marketing page or docs.
+
+> [!WARNING]
+> The filming scripts run Node.js on your machine. The repository was created in late 2026 and has no license listed.
+
+**Install**
+
+```bash
+npx skills add benjitaylor/skills --skill stageshow
+```
+
+**Repository:** [benjitaylor/skills](https://github.com/benjitaylor/skills)
+
+</details>
+
+<details>
+<summary><b>AI Website Cloner</b>: rebuild a website as a Next.js app</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
+
+A Next.js template with a `/clone-website` skill that recreates a web page from its URL as editable code.
+
+**What it does:** the skill maps source URLs to local routes, inspects the page at desktop and mobile widths, extracts the real fonts, images and SVGs, builds the components, then compares source and result at matched sizes and states. It has extra guidance for Framer and animated sites.
+
+**When to use:** to migrate a site you own from WordPress, Webflow or Squarespace, to recover a site whose source code is lost, or to study how a layout is built.
+
+> [!WARNING]
+> This is a full project template, not a single skill, and it needs Node.js 24 or newer and an agent with browser access. The authors say it must not be used for phishing or impersonation, and logos, brand assets and copy still belong to their owners.
+
+**Install**
+
+```bash
+git clone https://github.com/JCodesMore/ai-website-cloner-template
+npm run check
+```
+
+**Repository:** [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) · MIT
+
+</details>
+
+<details>
+<summary><b>Interface Design</b>: consistent product UI with saved design decisions</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+A skill for designing dashboards, admin panels and app screens that keeps spacing, depth and tokens consistent across sessions.
+
+**What it does:** asks who the user is and what they must do, explores the product's domain, then builds the UI. It saves the chosen system to `.interface-design/system.md` and reloads it next time. With the plugin install it adds `design-review` and `design-deslop` commands for a strict craft review and a diff-scoped cleanup of generic UI.
+
+**When to use:** when you build or audit product interfaces such as dashboards, settings pages and data tools. It is not meant for landing pages or marketing sites.
+
+**Pairs well with:** Impeccable overlaps on UI review. This one focuses on remembering decisions across sessions.
+
+**Install**
+
+```bash
+npx skills add https://github.com/dammyjay93/interface-design --skill interface-design
+```
+
+**Repository:** [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) · MIT
+
+</details>
+
+<details>
+<summary><b>Motion Design Skill</b>: timing, easing and choreography for UI animation</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, GitHub Copilot and other agents supported by skills.sh
+
+A LottieFiles skill that makes the agent choose timing, easing and emotional intent before it writes animation code.
+
+**What it does:** gives an 8-step checklist, four motion personalities (Playful, Premium, Corporate, Energetic), duration and easing tables, property selection, and recipes for entrances, state feedback, ambient motion and multi-element sequences. It works with CSS, Framer Motion, GSAP, Lottie or any other system.
+
+**When to use:** when you build or review UI animations, micro-interactions, loading, success or error states, or scroll effects.
+
+> [!WARNING]
+> The skill may suggest once that you connect LottieFiles' own Creator MCP server if you ask for a rendered file such as MP4, GIF or dotLottie. That server is optional and separate from this skill.
+
+**Install**
+
+```bash
+npx skills add LottieFiles/motion-design-skill
+```
+
+**Repository:** [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>SwiftUI Expert Skill</b>: SwiftUI best practices and API migration</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other tools that read SKILL.md
+
+A skill that guides an agent through writing, reviewing and refactoring SwiftUI code for iOS and macOS.
+
+**What it does:** covers state and `@Observable` data flow, view composition, lists, navigation and sheets, animation, Swift Charts, accessibility and Liquid Glass. It flags deprecated APIs against a lookup file. Reference files load only for the topic at hand. It can also record and analyze Instruments traces with bundled Python scripts.
+
+**When to use:** when you write, review or migrate SwiftUI code, or when a screen has slow scrolling, hangs or too many view updates.
+
+> [!WARNING]
+> The trace recording and analysis workflow runs Python scripts on your machine and calls Xcode's `xctrace`, so it only applies to macOS with Xcode. For performance problems the skill also suggests the author's own free Mac app, RocketTrace.
+
+**Install**
+
+```bash
+npx skills@latest add https://github.com/avdlee/swiftui-agent-skill --skill swiftui-expert-skill
+```
+
+**Repository:** [AvdLee/SwiftUI-Agent-Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Web Quality Skills</b>: Lighthouse, Core Web Vitals, a11y and SEO</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode and Gemini CLI
+
+An unofficial set of skills by Addy Osmani that has the agent measure a page first and then fix what the measurements show.
+
+**What it does:** six skills cover a full web quality audit, performance, Core Web Vitals (LCP, INP, CLS), WCAG 2.2 accessibility, SEO and best practices. They keep field data, lab traces and static source inspection separate, and say when a finding is only a hypothesis. With Chrome DevTools MCP they use live Lighthouse audits and performance traces, and otherwise fall back to the Lighthouse CLI.
+
+**When to use:** when you ask to audit a site, speed it up, fix LCP or CLS, improve accessibility or prepare pages for search.
+
+> [!WARNING]
+> The full audit skill ships a shell script, `analyze.sh`, that runs on your machine. Chrome DevTools MCP is optional and installed separately. The project says it is unofficial.
+
+**Install**
+
+```bash
+npx skills add addyosmani/web-quality-skills
+```
+
+**Repository:** [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Diagram Design</b>: branded diagrams as HTML and SVG</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, Pi and other Agent Skills hosts
+
+A skill that draws diagrams as one self-contained HTML file with inline SVG, in your own brand colors and fonts.
+
+**What it does:** picks one of 54 diagram types (architecture, flowchart, sequence, ER, Gantt, Sankey and more), states its plan and writes a single `.html` file. It can take your palette and fonts from a website, redraw draw.io, Mermaid, Excalidraw and PlantUML files, and export SVG and PNG.
+
+**When to use:** when you ask for an architecture diagram, a quadrant, a sequence of an API call or a timeline, or want to restyle an existing diagram file. On the first diagram in a project it asks whether to customize the style guide.
+
+> [!WARNING]
+> The import and export commands run helper scripts on your machine. The repository also contains test fixtures with adversarial text, used only by its own tests.
+
+**Install**
+
+```bash
+npx skills add cathrynlavery/diagram-design
+```
+
+**Repository:** [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) · MIT
+
+</details>
+
+<details>
+<summary><b>Frontend Slides</b>: HTML slide decks and PowerPoint conversion</summary>
+
+**Cost:** Free · **Works with:** Claude Code (plugin); Codex, Kimi Code, OpenCode and Gemini CLI can follow the same SKILL.md
+
+A skill that creates single-file HTML presentations, from scratch or from an existing PowerPoint.
+
+**What it does:** asks about your content and whether the deck is for reading or for speaking, then generates three visual style previews so you can pick one. It builds the deck on a fixed 16:9 stage with inline CSS and JS and no dependencies, and can extract text and images from a .pptx file to rebuild it for the web. It ships style presets and an optional bold template pack.
+
+**When to use:** when you need a pitch deck, a talk or a converted PowerPoint, and you would rather choose a look from previews than describe it in words.
+
+> [!NOTE]
+> The other agents listed read SKILL.md directly. The plugin commands only exist in Claude Code.
+
+**Install**
+
+```bash
+/plugin marketplace add https://github.com/zarazhangrui/frontend-slides
+/plugin install frontend-slides@frontend-slides
+```
+
+**Repository:** [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) · MIT
+
+</details>
+
+[← Back to the README](../README.md)
