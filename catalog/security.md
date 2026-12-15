@@ -7,6 +7,8 @@ Security audits, security review and release hardening.
 | [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Skill | In-depth security audit | security audit, web apps, apis | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` | Free |
 | [BLA](https://github.com/qybaihe/bla) | CLI | Harden releases against AI reverse engineering | release hardening, build output | `npx -y bla-agents@3.10.11 harden .` | Free |
 | [Sentry Skills](https://github.com/getsentry/skills) | Skill | Sentry's security review, bug finding and PR skills | security review, django, pr workflow | `npx skills add getsentry/skills` | Free |
+| [Trail of Bits Skills](https://github.com/trailofbits/skills) | Skill | Trail of Bits security audit and testing plugins | security audit, smart contracts, c++, semgrep | `/plugin marketplace add trailofbits/skills` | Free |
+| [Snyk Agent Scan](https://github.com/snyk/agent-scan) | CLI | Scans agents, MCP servers and skills for threats | agent security, mcp servers, skills audit | `brew install snyk-agent-scan` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -84,6 +86,55 @@ npx skills add getsentry/skills
 ```
 
 **Repository:** [getsentry/skills](https://github.com/getsentry/skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Trail of Bits Skills</b>: security audit and testing plugins</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+A marketplace of Trail of Bits plugins for security analysis, testing and development.
+
+**What it does:** covers smart contract scanners for several blockchains, C/C++ and Rust security review, differential review, GitHub Actions auditing for AI agent risks, Semgrep rule creation, CVSS scoring, mutation testing, fuzzing and YARA rules.
+
+**When to use:** when you audit code or a pull request for security bugs, check a CI workflow that runs AI agents, or write static analysis rules.
+
+> [!WARNING]
+> Some plugins run code on your machine: gh-cli and modern-python ship hooks that change PATH, and gh-cli deletes its temporary clones. Several skills expect tools such as uv to be installed. The license is CC-BY-SA-4.0, which has share-alike terms.
+
+**Install**
+
+```bash
+/plugin marketplace add trailofbits/skills
+```
+
+**Repository:** [trailofbits/skills](https://github.com/trailofbits/skills) · CC-BY-SA-4.0
+
+</details>
+
+<details>
+<summary><b>Snyk Agent Scan</b>: scan agents, MCP servers and skills for threats</summary>
+
+**Cost:** Free* (a Snyk account and API token are required, and the free tier has a daily usage limit) · **Works with:** Claude Code, Claude Desktop, Codex, GitHub Copilot, OpenCode, Cursor, VS Code, Windsurf, Kiro, Antigravity
+
+A command-line scanner from Snyk that finds the agent components on your machine and checks them for prompt injection and malware.
+
+**What it does:** discovers installed agents, MCP servers and skills, and scans their descriptions and instructions for prompt injections, risky data handling and hidden malware payloads. You can scan the whole machine, one MCP config, or a single SKILL.md.
+
+**When to use:** before you install a third-party skill or MCP server, or to audit what your agents already have.
+
+> [!WARNING]
+> Requires an account on Snyk and a SNYK_TOKEN. To read tool descriptions, the scanner starts stdio MCP servers by running the commands in your config and connects to remote servers, so run it in a sandbox for untrusted configs. The README says its output format is experimental.
+
+**Install**
+
+```bash
+brew install snyk-agent-scan
+export SNYK_TOKEN=your-api-token-here
+```
+
+**Repository:** [snyk/agent-scan](https://github.com/snyk/agent-scan) · Apache-2.0
 
 </details>
 

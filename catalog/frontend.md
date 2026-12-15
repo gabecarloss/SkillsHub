@@ -29,6 +29,15 @@ UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slid
 | [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) | Skill | Web performance, Core Web Vitals, a11y and SEO audits | web performance, accessibility, seo | `npx skills add addyosmani/web-quality-skills` | Free |
 | [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Skill | Branded diagrams as HTML and SVG, 54 types | diagrams, svg, architecture docs | `npx skills add cathrynlavery/diagram-design` | Free |
 | [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) | Skill | HTML slide decks, with PowerPoint conversion | slide decks, html, pptx conversion | `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` | Free |
+| [Logo Design Skill](https://github.com/kaankiziltug/logo-design-skill) | Skill | Logo design from brief to SVG files and brand guidelines | logos, svg, branding, favicons | `/plugin marketplace add kaankiziltug/logo-design-skill` | Free |
+| [Appllama Skills](https://github.com/Appllama/appllama-skills) | Skill | Native-quality mobile screens in Expo and React Native | expo, react native, mobile ui, paywalls | `npx skills@latest add appllama/appllama-skills` | Free* |
+| [unslop](https://github.com/heydamir/unslop) | Skill | Turns AI-looking UI into a designed interface | ui polish, react, tailwind, html | `claude plugin install unslop --marketplace heydamir/unslop` | Free* |
+| [Interfaces Skills](https://github.com/jakubkrehel/skills) | Skill | Interface skills: type, color, layout, a11y, motion | ui, accessibility, typography, motion | `npx skills add jakubkrehel/skills` | Free |
+| [Genjutsu](https://github.com/AThevon/genjutsu) | Skill | Motion, design systems and whole-site builds with approval | web animation, swiftui, compose, ui design | `/plugin install genjutsu --marketplace AThevon/genjutsu` | Free |
+| [AI Design Skills](https://github.com/elayadesign/ai-design-skills) | Skill | Landing page and Figma design skills with fixed tokens | landing pages, figma, ui design | `npx skills add elayadesign/ai-design-skills` | Free |
+| [Three.js Game Skills](https://github.com/majidmanzarpour/threejs-game-skills) | Skill | Build, polish and test Three.js browser games | three.js, browser games, vfx, qa | `npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y` | Free* |
+| [UX/UI Agent Skills](https://github.com/plugin87/ux-ui-agent-skills) | Plugin | Design-system skills with accessibility and token gates | design systems, a11y, ui review | `/plugin marketplace add plugin87/ux-ui-agent-skills` | Free |
+| [Superdesign](https://github.com/superdesigndev/superdesign-skill) | Skill | Design UI, slides and graphics on the Superdesign canvas | ui design, design systems, slide decks | `npx skills add superdesigndev/superdesign-skill` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -676,6 +685,225 @@ A skill that creates single-file HTML presentations, from scratch or from an exi
 ```
 
 **Repository:** [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) · MIT
+
+</details>
+
+<details>
+<summary><b>Logo Design Skill</b>: logo design from brief to SVG files</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Gemini CLI, Codex CLI, Cursor, GitHub Copilot and other agents that support Agent Skills
+
+A logo design skill that takes an agent from the first brief to production SVG files and brand guidelines.
+
+**What it does:** guides discovery, concepts, geometric SVG construction, colour, typography and testing (16 px, one colour, reversed, shelf test). It ships a searchable library of 1,400+ classified SVG logos and Python scripts that audit an SVG, build test sheets and presentation boards, render PNGs and export favicon and app-icon sets. It stops at a concept checkpoint and builds the full kit only after you pick a direction.
+
+**When to use:** when you ask for a logo, wordmark, monogram, app icon or favicon, a logo critique or redesign, or brand guidelines for a new product.
+
+> [!WARNING]
+> Runs bundled Python 3 scripts on your machine. It works best with a model that can view images, because it renders its own drafts to PNG and checks them.
+
+**Install**
+
+```bash
+/plugin marketplace add kaankiziltug/logo-design-skill
+/plugin install logo-design@logo-design-skill
+```
+
+**Repository:** [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Appllama Skills</b>: native-quality mobile screens in Expo and React Native</summary>
+
+**Cost:** Free* (the optional Appllama MCP needs a paid Pro plan) · **Works with:** Claude Code, Cursor, Codex
+
+Two skills for building mobile screens that hold up next to top-grossing apps.
+
+**What it does:** `appllama-app-design-skill` sets the build rules for Expo and React Native screens: Apple HIG fidelity, semantic colors, native controls, navigation semantics, motion rules and a simulator check loop. `appllama-usage` explains how to research real app screens, onboarding and paywalls through the Appllama MCP and build from what you find.
+
+**When to use:** when you build or polish a mobile screen, onboarding or paywall, for example "build me a habit tracker" or "make this screen feel native".
+
+> [!WARNING]
+> The research skill needs the Appllama MCP, which requires an Appllama account and its Pro plan, and each call spends a credit. The design skill also works without it. The scan flagged the MCP endpoint listed in the repository's MCP config files.
+
+**Install**
+
+```bash
+npx skills@latest add appllama/appllama-skills
+```
+
+**Repository:** [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>unslop</b>: turn AI-looking UI into a designed interface</summary>
+
+**Cost:** Free* (optional image services are paid) · **Works with:** Claude Code, Codex, Google Antigravity
+
+A skill that finds the typical tells of vibecoded UI and fixes the screen pass by pass.
+
+**What it does:** audits the screen for slop such as purple gradients, glows, emoji labels and uneven spacing, proposes a direction from your product and waits for your answer. It then fixes the screen in nine ordered passes, from spacing to motion. It can snapshot a live site from a link and make a short story video.
+
+**When to use:** when a dashboard, app or landing page looks AI-generated. Try `/unslop this dashboard` or `/unslop the hero of` a page link.
+
+> [!WARNING]
+> Snapshots and story videos need Playwright, Chromium and ffmpeg. Hero images can use an image service you connect, and it asks before each paid generation. The CC BY 4.0 license requires credit to the author.
+
+**Install**
+
+```bash
+claude plugin install unslop --marketplace heydamir/unslop
+```
+
+**Repository:** [heydamir/unslop](https://github.com/heydamir/unslop) · CC-BY-4.0
+
+</details>
+
+<details>
+<summary><b>Interfaces Skills</b>: UI, accessibility, typography and motion</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex and other agents that read skills
+
+A pack of skills for building and reviewing interfaces, with exact values instead of vague advice.
+
+**What it does:** `better-ui`, `better-motion`, `better-typography`, `better-colors`, `better-accessibility`, `better-layout` and `better-writing` each cover one area. `better-interface` runs them together and returns one ranked report. Other skills review a branch or pull request, break a component under every state, and audit an app at every width.
+
+**When to use:** when you build or review a screen and want checkable rules, such as contrast measured instead of guessed or image outlines at fixed opacity.
+
+> [!WARNING]
+> Some skills, such as `interface-review`, `break` and `viewport-audit`, only run when you call them, and some create temporary pages or save screenshots to your desktop.
+
+**Install**
+
+```bash
+npx skills add jakubkrehel/skills
+```
+
+**Repository:** [jakubkrehel/skills](https://github.com/jakubkrehel/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Genjutsu</b>: motion, design systems and whole-site builds</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and other agents that install skills
+
+Three skills that add motion, a design system or a full website to your project, each starting from a design plan you approve.
+
+**What it does:** `cast` animates one interface, `paint` designs a product's whole look and writes a design system file, and `bunshin` builds a whole site with a team of subagents. The modules cover web (React, Vue, Svelte, Astro, CSS, Three.js, Canvas), Android (Jetpack Compose) and Apple (SwiftUI). Before writing code it proposes an interaction thesis and waits for your approval.
+
+**When to use:** when you ask for animations, micro-interactions, a product's visual identity or a redesign of a whole site, for example "make the pricing cards feel physical on hover".
+
+> [!WARNING]
+> `bunshin` runs many subagents, states its cost first and asks you to pick a tier, and it is web only. The maintainer develops and tests on Claude Code only; other agents are untested.
+
+**Install**
+
+```bash
+/plugin marketplace add AThevon/genjutsu
+/plugin install genjutsu --marketplace AThevon/genjutsu
+```
+
+**Repository:** [AThevon/genjutsu](https://github.com/AThevon/genjutsu) · MIT
+
+</details>
+
+<details>
+<summary><b>AI Design Skills</b>: landing page and Figma design rules</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Windsurf and others
+
+Two design skills: one builds landing pages, the other designs inside Figma with real variables and components.
+
+**What it does:** `landing-page-design` asks intake questions, picks a page structure, writes conversion copy and applies a fixed visual system for type, spacing, radius and motion. `figma-designer` builds Figma files with spacing and color variables, named text styles, auto layout and components with every state.
+
+**When to use:** when you build or review a landing page or marketing site, or when you ask the agent to design something in Figma.
+
+> [!WARNING]
+> `figma-designer` works through the Figma MCP and builds on the official Figma skills, so it needs Figma access. `landing-page-design` adapts some ideas from Taste Skill.
+
+**Install**
+
+```bash
+npx skills add elayadesign/ai-design-skills
+```
+
+**Repository:** [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Three.js Game Skills</b>: build and ship playable Three.js games</summary>
+
+**Cost:** Free* (asset generation is optional and uses your own API keys for Tripo and ElevenLabs) · **Works with:** Claude Code, Codex, Antigravity
+
+Ten skills for building Three.js browser games, led by a director skill that routes the work.
+
+**What it does:** `threejs-game-director` hands work to specialist skills for gameplay, graphics, VFX, UI, debugging and QA. It bundles a Vite and TypeScript scaffold, a VFX starter kit and Playwright templates for smoke tests, visual baselines and bot playtests. Optional skills generate 3D models, images and audio.
+
+**When to use:** to build a Three.js game from scratch, or to upgrade, debug or release an existing one. Name the director in your prompt.
+
+> [!WARNING]
+> Bundled Python and shell scripts run on your machine. The 3D and audio skills call the Tripo and ElevenLabs APIs and need your own keys. The README says no paid key is required for the rest.
+
+**Install**
+
+```bash
+npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y
+```
+
+**Repository:** [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>UX/UI Agent Skills</b>: design-system skills with build-failing gates</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, Gemini CLI
+
+Design-system skills for coding agents, with scripted checks that measure the UI the agent builds.
+
+**What it does:** 26 skills cover DTCG design tokens, components, WCAG 2.2 accessibility audits, design review, redesign and image-to-code. Gate scripts then check contrast, keyboard use, target size and reduced motion on the rendered page.
+
+**When to use:** when you ask the agent to design a screen or component, audit accessibility, or generate tokens, and you want the result measured rather than assumed.
+
+> [!WARNING]
+> Runs Node and Python scripts on your machine. Many gates need Chrome, and without a browser they report failing instead of passing. Installed through `npx skills add`, the skills run in guidance-only mode with no gates, so use the plugin or the project init.
+
+**Install**
+
+```bash
+/plugin marketplace add plugin87/ux-ui-agent-skills
+/plugin install ux-ui-agent-skills@ux-ui-agent-skills
+```
+
+**Repository:** [plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Superdesign</b>: design UI, slides and graphics from your agent</summary>
+
+**Cost:** Free* (the skill is MIT, but it drives the Superdesign CLI, which needs an account; the repository does not state pricing) · **Works with:** Claude Code, Cursor, Codex and others
+
+A skill that lets the agent design pages, flows, slide decks and graphics on the Superdesign canvas, using your codebase as context.
+
+**What it does:** reads your code, extracts or creates a design system, gathers style references, and produces design drafts you can branch and refine. It also builds presentations and marketing graphics.
+
+**When to use:** when you ask the agent to design or redesign a page, set up a design system from your codebase, or make a slide deck.
+
+> [!WARNING]
+> Requires an account on Superdesign and its separate CLI, which the skill runs on your machine. The README tells you to install and log in to that CLI after adding the skill.
+
+**Install**
+
+```bash
+npx skills add superdesigndev/superdesign-skill
+```
+
+**Repository:** [superdesigndev/superdesign-skill](https://github.com/superdesigndev/superdesign-skill) · MIT
 
 </details>
 

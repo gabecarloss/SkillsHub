@@ -8,6 +8,7 @@ Transcripts, video analysis, clips and channel scripts.
 | [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Skill | Transcript in full sentences, with chapters and speakers | youtube, transcripts, summaries | `npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript` | Free |
 | [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Skill | Captioned clips from long videos | youtube, clips, subtitles | `npx skills add https://github.com/op7418/Youtube-clipper-skill` | Free |
 | [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Skill | Script, title, retention and more for your channel | youtube, scripts, titles, retention | `git clone https://github.com/Jakeschincariol/youtube-agent-skill.git` | Free |
+| [YouTube Skills](https://github.com/ZeroPointRepo/youtube-skills) | Skill | YouTube transcripts, search, channels and playlists | youtube, transcripts, video research | `npx skills add ZeroPointRepo/youtube-skills --skill youtube-full` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -188,6 +189,30 @@ Or as a plugin in Claude Code:
 Then open a new Claude Code session.
 
 **Repository:** [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>YouTube Skills</b>: transcripts, search, channels and playlists</summary>
+
+**Cost:** Free* (100 free credits, then paid credits on TranscriptAPI) · **Works with:** Claude Code, Cursor, Codex, Antigravity, Cline, Hermes Agent, OpenClaw
+
+Skills that let your agent read YouTube transcripts and search videos, channels and playlists through the TranscriptAPI service.
+
+**What it does:** `youtube-full` covers transcripts with timestamps, video and channel search, channel uploads, handle lookup and playlist contents, with documented parameters and examples. Eleven smaller skills split the same features if you want less context.
+
+**When to use:** when you paste a YouTube link, ask for a video summary or quote, or research a topic where videos are the best source.
+
+> [!WARNING]
+> Requires an account on TranscriptAPI. On first use the agent asks for your email, registers you, and saves the API key to your shell or agent config. Each request spends a credit, and requests go to that third-party service.
+
+**Install**
+
+```bash
+npx skills add ZeroPointRepo/youtube-skills --skill youtube-full
+```
+
+**Repository:** [ZeroPointRepo/youtube-skills](https://github.com/ZeroPointRepo/youtube-skills) · MIT
 
 </details>
 

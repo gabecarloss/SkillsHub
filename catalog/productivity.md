@@ -21,6 +21,9 @@ Writing, notes, office documents, research, learning and Google Workspace.
 | [Guizang PPT Skill](https://github.com/op7418/guizang-ppt-skill) | Skill | HTML slide decks with a presenter mode | slide decks, html, talks | `npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill` | Free |
 | [Education Agent Skills](https://github.com/GarethManning/education-agent-skills) | Skill | Teaching, curriculum and assessment skills | teaching, curriculum, assessment | `npx skills add GarethManning/education-agent-skills` | Free |
 | [AnySearch](https://github.com/anysearch-ai/anysearch-skill) | Skill | Web, vertical and batch search with page extraction | web search, research, fact checking | `curl -L -o anysearch-skill.zip https://github.com/anysearch-ai/anysearch-skill/archive/refs/tags/v4.0.0.zip` | Free* |
+| [Kami](https://github.com/tw93/Kami) | Skill | Typeset PDFs, slides and cards with ready templates | pdf, resumes, slide decks, cjk | `npx skills add tw93/kami -a claude-code codex cursor -g -y` | Free |
+| [Excel MCP Server](https://github.com/haris-musa/excel-mcp-server) | MCP server | Create and edit Excel files with charts and PivotTables | excel, xlsx, pivot tables, charts | `claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks` | Free |
+| [Bright Data MCP](https://github.com/brightdata/brightdata-mcp) | MCP server | Web search, scraping and browser tools for agents | web scraping, research, search | `claude mcp add --transport http brightdata "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -485,6 +488,78 @@ mv anysearch-skill-4.0.0 ~/.agents/skills/anysearch
 ```
 
 **Repository:** [anysearch-ai/anysearch-skill](https://github.com/anysearch-ai/anysearch-skill) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Kami</b>: typeset PDF, slides and cards from your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other agents
+
+A skill with layout rules and templates that lets the agent export polished PDF, PNG and editable PowerPoint files.
+
+**What it does:** provides templates for resumes, one-pagers, white papers, letters, portfolios, slide decks and social cards, in Chinese, English and Korean. The agent fixes language, template, formats and length first, then builds and checks the output.
+
+**When to use:** when you ask for a PDF, a resume, a one-pager, slides or social cards that should look designed.
+
+> [!WARNING]
+> Runs Python and shell scripts on your machine. At the start of a task it checks GitHub Releases once a day for a newer version and uploads no document content. Large CJK fonts are not bundled, so some documents need a font install.
+
+**Install**
+
+```bash
+npx skills add tw93/kami -a claude-code codex cursor -g -y
+```
+
+**Repository:** [tw93/Kami](https://github.com/tw93/Kami) · MIT
+
+</details>
+
+<details>
+<summary><b>Excel MCP Server</b>: create and edit Excel files from your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude Desktop, Cursor, VS Code Copilot, Codex
+
+An MCP server that reads and edits Excel workbooks with no Microsoft Excel installed.
+
+**What it does:** creates charts, PivotTables, slicers, tables and formulas, and calculates formulas with a built-in engine. It also handles conditional formatting, data validation, sorting and filtering, and reads large sheets in pages. Works with `.xlsx`, `.xlsm`, `.xltx` and `.xltm` files.
+
+**When to use:** when the agent should build or fix spreadsheets, such as reports, pivots or formula audits.
+
+> [!WARNING]
+> An MCP server runs on your machine and changes files in the folder you allow with `--allow-dir`. Use `--read-only` to block edits. Writing VBA is off unless you pass `--allow-vba-write`, and macros are never run. It needs uv.
+
+**Install**
+
+```bash
+claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks
+```
+
+**Repository:** [haris-musa/excel-mcp-server](https://github.com/haris-musa/excel-mcp-server) · MIT
+
+</details>
+
+<details>
+<summary><b>Bright Data MCP</b>: web search, scraping and browser tools</summary>
+
+**Cost:** Free* (5,000 requests per month free, pay as you go after that) · **Works with:** Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, Zed, Warp
+
+An MCP server that gives your agent live access to public web data.
+
+**What it does:** exposes 33 tools for Bing and Google search, fetching any page as Markdown, structured data from over 1,200 pre-built scrapers, business search, dataset queries and a remote browser. A content gate asks you before returning page text that looks like instructions to change your MCP configuration.
+
+**When to use:** when the agent needs current web pages, search results or structured data from sites like Amazon, LinkedIn or npm.
+
+> [!WARNING]
+> Requires a Bright Data account and API token. The hosted option puts the token in the server address, and the local option runs an npx package on your machine. Usage past the free tier is billed.
+
+**Install**
+
+```bash
+claude mcp add --transport http brightdata "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"
+```
+
+**Repository:** [brightdata/brightdata-mcp](https://github.com/brightdata/brightdata-mcp) · MIT
 
 </details>
 

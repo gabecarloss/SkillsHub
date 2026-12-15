@@ -10,6 +10,7 @@ Cloud platforms, databases, payments, MCP servers and WordPress.
 | [Stripe Plugin](https://github.com/stripe/ai) | Plugin | Stripe payments, billing and Connect with current best practices | stripe, payments, subscriptions | `claude plugin install stripe@claude-plugins-official` | Free* |
 | [Google Skills](https://github.com/google/skills) | Skill | Official skills for Google Cloud and Google products | google cloud, gcloud, bigquery, gke | `npx skills add google/skills` | Free* |
 | [WordPress Agent Skills](https://github.com/WordPress/agent-skills) | Skill | WordPress blocks, themes, plugins and REST API skills | wordpress, php, gutenberg, plugins | `npx skills add WordPress/agent-skills --skill wp-plugin-development` | Free |
+| [Grafana MCP Server](https://github.com/grafana/mcp-grafana) | MCP server | Grafana dashboards, datasources and queries from the agent | grafana, dashboards, observability | `brew install mcp-grafana` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -167,6 +168,30 @@ npx skills add WordPress/agent-skills --list
 ```
 
 **Repository:** [WordPress/agent-skills](https://github.com/WordPress/agent-skills)
+
+</details>
+
+<details>
+<summary><b>Grafana MCP Server</b>: Grafana dashboards and data from your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude Desktop, Cursor and other MCP clients
+
+Grafana's MCP server gives the agent access to your Grafana instance and the services around it.
+
+**What it does:** searches dashboards, reads compact dashboard summaries or single JSONPath properties, patches dashboards without sending the full JSON, and lists datasources. Notebook and run-panel-query tools are off by default and turn on with `--enabled-tools`.
+
+**When to use:** when you investigate or edit Grafana dashboards, or query datasources, from the agent. Works with local Grafana 9.0 or later and Grafana Cloud.
+
+> [!WARNING]
+> An MCP server runs on your machine and acts on your Grafana with a service account token, so give that account only the permissions you need. Some tools can create or change dashboards. Large dashboard calls can use a lot of context.
+
+**Install**
+
+```bash
+brew install mcp-grafana
+```
+
+**Repository:** [grafana/mcp-grafana](https://github.com/grafana/mcp-grafana) · Apache-2.0
 
 </details>
 
