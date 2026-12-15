@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins and command-line tools for coding agents s
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**56 entries** · list last changed on 2026-12-15<!-- STATS-END -->
+<!-- STATS-START -->**68 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -142,6 +142,7 @@ npx skills add https://github.com/cloudflare/security-audit-skill --skill securi
 | [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free |
 | [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* |
 | [GSAP Skills](https://github.com/greensock/gsap-skills) | Correct GSAP animations, ScrollTrigger and React cleanup | Free |
+| [antislop](https://github.com/miqdadbadjuber/anti-slop) | Removes generic AI patterns from UI, copy and code | Free |
 
 <details>
 <summary><b>Impeccable</b>: review and refine UI design</summary>
@@ -446,6 +447,30 @@ npx skills add https://github.com/greensock/gsap-skills
 
 </details>
 
+<details>
+<summary><b>antislop</b>: filters generic AI output in UI, copy and code</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Antigravity, Kimi Code, Cline and others
+
+Seven skills that catch generic AI patterns in generated UI, user-facing text and code comments.
+
+**What it does:** each rule gives the tell, why it reads as AI and the fix. The skills cover UI, copywriting, accessibility, mobile layout, code comments and extracting a design from a reference. The accessibility skill includes a contrast checker script. It needs a `DESIGN.md` for visual direction.
+
+**When to use:** when the agent builds or reviews a page, writes product copy, or comments code, and you want the result to look made by a person.
+
+> [!WARNING]
+> The accessibility and pixel skills run local Python scripts, and the Claude plugin adds a local contrast MCP server that runs on your machine. It overlaps with Hallmark and Taste Skill on UI.
+
+**Install**
+
+```bash
+npx skills add miqdadbadjuber/anti-slop
+```
+
+**Repository:** [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Backend
@@ -454,6 +479,8 @@ npx skills add https://github.com/greensock/gsap-skills
 |---|---|---|
 | [Cloudflare Skills](https://github.com/cloudflare/skills) | Build and run apps on Cloudflare (Workers and more) | Free* |
 | [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Auth, RLS and Postgres on Supabase without the usual traps | Free |
+| [MCP Apps Skills](https://github.com/modelcontextprotocol/ext-apps) | Interactive UIs for MCP tools, built by the agent | Free |
+| [Stripe Plugin](https://github.com/stripe/ai) | Stripe payments, billing and Connect with current best practices | Free* |
 
 <details>
 <summary><b>Cloudflare Skills</b>: build and run apps on Cloudflare</summary>
@@ -507,6 +534,55 @@ npx skills add supabase/agent-skills
 ```
 
 **Repository:** [supabase/agent-skills](https://github.com/supabase/agent-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>MCP Apps Skills</b>: build interactive UIs for MCP tools</summary>
+
+**Cost:** Free · **Works with:** Claude Code, and other agents that support Agent Skills (manual install)
+
+Official skills from the MCP Apps project that help the agent build MCP servers whose tools show interactive interfaces inside the chat.
+
+**What it does:** four skills. `create-mcp-app` scaffolds a new MCP App, `add-app-to-server` adds a UI to the tools of an existing MCP server, `convert-web-app` turns a web app into a hybrid web and MCP App, and `migrate-oai-app` ports an OpenAI App to MCP Apps. They have the agent clone the SDK for reference and add dependencies with npm.
+
+**When to use:** when you ask "Create an MCP App", "Add UI to my MCP server" or "Migrate from OpenAI Apps SDK".
+
+> [!WARNING]
+> The skills run `git clone` and `npm install` on your machine while they work. The repository's own `package.json` has a Docker test script that pipes a download into `sh`, but it is a developer script that is not part of the plugin. Other agents need a manual install, described in the repository's agent skills guide.
+
+**Install**
+
+```bash
+/plugin marketplace add modelcontextprotocol/ext-apps
+/plugin install mcp-apps@modelcontextprotocol-ext-apps
+```
+
+**Repository:** [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps)
+
+</details>
+
+<details>
+<summary><b>Stripe Plugin</b>: skills and MCP for Stripe integrations</summary>
+
+**Cost:** Free* (needs a Stripe account) · **Works with:** Claude Code, Codex, Cursor, Grok Build, Gemini
+
+Stripe's official plugin and skills for building payments, billing, Connect and tax integrations with current API guidance.
+
+**What it does:** `stripe-best-practices` routes each task (one-time payments, subscriptions, Connect, tax, Treasury) to the right Stripe API and applies rules such as never passing `payment_method_types` and always setting up webhooks. Other skills cover Stripe Apps, the docs, implementation planning, and the Stripe CLI projects flow. The plugin also connects to Stripe's hosted MCP server.
+
+**When to use:** when planning, building, testing or reviewing a Stripe integration, such as accepting payments, setting up subscriptions or collecting sales tax.
+
+> [!WARNING]
+> Requires an account on Stripe. The plugin connects the agent to Stripe's hosted MCP server and includes hooks for Claude Code. Some skills tell the agent to install the Stripe CLI with a download piped into `sh`, so review that command before you run it. Use sandbox keys with limited permissions while developing.
+
+**Install**
+
+```bash
+claude plugin install stripe@claude-plugins-official
+```
+
+**Repository:** [stripe/ai](https://github.com/stripe/ai) · MIT
 
 </details>
 
@@ -589,6 +665,7 @@ brew install agent-browser
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Less unnecessary code | Free |
 | [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free |
 | [.NET Agent Skills](https://github.com/dotnet/skills) | C# and .NET refactoring, builds, tests and upgrades | Free |
+| [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | Official Microsoft docs and code samples for the agent | Free |
 
 <details>
 <summary><b>Ponytail</b>: less unnecessary code</summary>
@@ -694,6 +771,30 @@ The .NET team's skills for coding agents, split into plugins by area.
 
 </details>
 
+<details>
+<summary><b>Microsoft Learn MCP</b>: official Microsoft docs and code samples</summary>
+
+**Cost:** Free (no API key) · **Works with:** Claude Code, GitHub Copilot, Codex, Cursor, VS Code and other MCP clients
+
+Microsoft's official MCP server that gives your agent current Microsoft documentation and code samples.
+
+**What it does:** exposes three tools: `microsoft_docs_search` for semantic search of the docs, `microsoft_docs_fetch` to turn a docs page into markdown, and `microsoft_code_sample_search` for official code snippets with an optional language filter. The plugin adds three skills (`microsoft-docs`, `microsoft-code-reference`, `microsoft-skill-creator`), and an `mslearn` command-line fallback exists for when MCP is unavailable.
+
+**When to use:** when the agent writes or debugs code for Azure, .NET, Microsoft 365, Windows or Power Platform and you want method names, signatures and limits checked against the docs.
+
+> [!WARNING]
+> This is a remote MCP server, so your search queries go to Microsoft's servers. Keep credentials and private code out of queries. The server only reads Microsoft documentation.
+
+**Install**
+
+```bash
+/plugin install microsoft-docs@claude-plugins-official
+```
+
+**Repository:** [MicrosoftDocs/mcp](https://github.com/MicrosoftDocs/mcp) · CC-BY-4.0
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Workflow and engineering
@@ -710,6 +811,10 @@ The .NET team's skills for coding agents, split into plugins by area.
 | [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* |
 | [Unreal Engine Skills](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | Drive Unreal Editor from the agent via MCP | Free |
+| [delegate-skills](https://github.com/amElnagdy/delegate-skills) | Hand tasks to another agent CLI, review, then commit | Free* |
+| [Atlassian MCP Server](https://github.com/atlassian/atlassian-mcp-server) | Jira and Confluence inside your agent | Free* |
+| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Ready-made CLIs so agents can drive desktop apps | Free |
+| [herdr](https://github.com/herdrdev/herdr) | Run and watch parallel agents in one terminal | Free |
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
@@ -1047,6 +1152,107 @@ Epic Games' plugin that lets Claude Code inspect and change a running Unreal Edi
 
 </details>
 
+<details>
+<summary><b>delegate-skills</b>: hand a coding task to another agent CLI, then review and commit</summary>
+
+**Cost:** Free* · **Works with:** Claude Code (the tested orchestrator) and other agents the Skills CLI supports; implementers include Codex, OpenCode, Claude Code, Cursor Agent, Aider and Cline
+
+Skills that let your main agent delegate a bounded coding task to a separate agent CLI, then review the diff and commit it itself.
+
+**What it does:** each `*-delegate` skill wraps one implementer CLI in a relay script that runs it, saves a structured `result.json`, and never commits. The orchestrator writes the brief, re-runs the project's gates, reads the full diff and lands the commit. `delegate-setup` discovers the CLIs installed on your machine and writes named lanes (for example feature, tests, ui) after you approve them. It supports read-only runs, resuming a session and queues of tasks.
+
+**When to use:** when you want a second agent to do implementation work in the background while you or your orchestrating agent stay the reviewer.
+
+> [!WARNING]
+> The relay is a Node script that launches another agent CLI with write access to your repository, so it runs code on your machine. Several implementers use permissive modes by default (for example `--yolo`, `--yes-always` or `--auto-approve`), and some have no sandbox. Each implementer CLI needs its own install and login, and a paid plan or per-token billing may apply. Node 18 or newer and git are required. Orchestrators other than Claude Code are described as designed for but not yet proven.
+
+**Install**
+
+```bash
+npx skills add amElnagdy/delegate-skills
+npx skills add amElnagdy/delegate-skills --skill codex-delegate
+```
+
+**Repository:** [amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Atlassian MCP Server</b>: Jira and Confluence inside your agent</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, VS Code, Windsurf
+
+Atlassian's official remote MCP server, with skills for Jira and Confluence work.
+
+**What it does:** connects the agent to Jira, Confluence, Jira Service Management, Bitbucket and Compass. The bundled skills include triage-issue, which searches Jira for duplicates before filing a bug, search-company-knowledge, spec-to-backlog and generate-status-report.
+
+**When to use:** when you want the agent to search tickets and docs, file or update issues, or write status reports without leaving the editor.
+
+> [!WARNING]
+> Requires an Atlassian Cloud site and a sign-in through OAuth 2.1 or an API token. The server is hosted by Atlassian, and your agent can create and edit Jira and Confluence content once you authorize it.
+
+**Install**
+
+```bash
+claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
+```
+
+Then run `/mcp` in a session to authenticate.
+
+**Repository:** [atlassian/atlassian-mcp-server](https://github.com/atlassian/atlassian-mcp-server) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>CLI-Anything</b>: agent-ready command-line tools for desktop software</summary>
+
+**Cost:** Free · **Works with:** OpenClaw, Nanobot, Claude Code, Codex, Reasonix, Antigravity and other SKILL-compatible agents
+
+A meta-skill and a registry of command-line harnesses that let an agent operate software such as Blender, GIMP, LibreOffice and Draw.io through JSON commands.
+
+**What it does:** the meta-skill teaches the agent to search the CLI-Hub registry, check what is usable on your machine (`cli-hub matrix preflight`) and install only the CLIs a task needs (`cli-hub install <name>`). Each installed CLI offers stateful commands with `--json` output, a REPL mode and undo/redo. A plugin can also generate a new CLI for software the registry lacks.
+
+**When to use:** when you want an agent to edit images, 3D scenes, video, diagrams or office files through real software instead of guessing at file formats.
+
+> [!WARNING]
+> This installs and runs Python packages and command-line tools on your machine, and many harnesses need the underlying application (Blender, GIMP, LibreOffice and so on) already installed. The meta-skill tells the agent to `pip install` the hub package and to read a live catalog from a remote host, so that catalog text reaches your agent. Some harness messages and docs suggest installing third-party tools with a downloaded script piped into a shell, so read those commands before you run them. One optional game harness bundles a prebuilt .dll.
+
+**Install**
+
+```bash
+npx skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill -g -y
+```
+
+**Repository:** [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>herdr</b>: a terminal workspace for parallel coding agents</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode, Grok and others
+
+A terminal multiplexer that keeps your coding agents running and shows which one needs you.
+
+**What it does:** runs agents in workspaces, tabs and panes inside a background server, so work continues when you detach or lose an SSH connection. Each pane is marked working, blocked or idle. A bundled skill lets an agent use the `herdr` CLI to spawn panes, prompt other agents and wait until one is blocked.
+
+**When to use:** when you run several agents at once, or work over SSH and want sessions to survive disconnects.
+
+> [!WARNING]
+> Herdr is a program that runs on your machine and owns the terminals your agents run in. The README's main installer pipes a script into the shell, so this entry builds from source instead, which needs a Rust toolchain. The README also lists Homebrew and release binaries.
+
+**Install**
+
+```bash
+git clone https://github.com/herdrdev/herdr
+cd herdr
+cargo build --release
+```
+
+**Repository:** [herdrdev/herdr](https://github.com/herdrdev/herdr) · Apache-2.0
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## AI and machine learning
@@ -1148,6 +1354,7 @@ npx skills add huggingface/skills --skill hf-cli
 | [motion-video-kit](https://github.com/echris6/motion-video-kit) | Commercials for businesses | Free* |
 | [Motion Skills](https://github.com/iart-ai/motion-skills) | Packs by type of video | Free* |
 | [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Index of video skills | Free |
+| [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills) | Launch videos, charts and Reels built in code | Free |
 
 > [!TIP]
 > For video made with code, pick a base, **Remotion** or **HyperFrames**, and try the other skills on top of it.
@@ -1389,6 +1596,30 @@ An index of open-source video skills and kits for agents, with a test ranking th
 **When to use:** to discover and compare video skills. It installs nothing. Of its 641 entries, 118 depend on a paid service.
 
 **Repository:** [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)
+
+</details>
+
+<details>
+<summary><b>Motion Graphics Skills</b>: launch videos and charts built in code</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+A pack of 15 skills that build motion graphics as code and render them to MP4.
+
+**What it does:** brand-intake writes brand.md and MOTION.md so every other skill follows your colors and type. Other skills build launch videos, animated charts, Vox-style explainers and looping effects, then export vertical Reels with an ffprobe check before upload.
+
+**When to use:** when you want a launch video, an animated chart or a Reel made by the agent without After Effects. Run brand-intake first.
+
+> [!WARNING]
+> Rendering to MP4 uses ffmpeg or HyperFrames on your machine. The skills tell the agent to ask before installing anything. The repository is about three months old.
+
+**Install**
+
+```bash
+npx skills add charlie947/motion-graphics-skills
+```
+
+**Repository:** [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) · MIT
 
 </details>
 
@@ -1643,6 +1874,8 @@ Realistic soundtracks for videos made with code, built from real licensed record
 | [Document skills](https://github.com/anthropics/skills) | Read and create real PDF, Word, PowerPoint and Excel files | Free |
 | [teach](https://github.com/mattpocock/skills) | The agent teaches you a topic over several sessions | Free |
 | [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* |
+| [Exa MCP Server](https://github.com/exa-labs/exa-mcp-server) | Web search and page fetching for agents | Free* |
+| [obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) | A cited, linked Obsidian wiki the agent maintains | Free |
 
 <details>
 <summary><b>Humanizer</b>: removes the "AI feel" from text</summary>
@@ -1804,6 +2037,55 @@ Researches what people posted about a topic in the last 30 days, ranked by real 
 
 </details>
 
+<details>
+<summary><b>Exa MCP Server</b>: web search and page fetching for agents</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Windsurf, Zed
+
+Exa's official MCP server and plugin for web search, page fetching and multi-step research.
+
+**What it does:** `web_search_exa` searches the web and returns clean content, and `web_fetch_exa` reads full pages as markdown. Optional tools include `agent_run` for multi-step research with structured output. The bundled skills tell the agent to search before answering anything that may have changed.
+
+**When to use:** when the agent needs current facts, a supplied URL, or research on people, companies and news.
+
+> [!WARNING]
+> Your queries go to Exa's hosted MCP server, and the README links to an Exa API key page, so an Exa account and usage limits may apply. The server runs through your MCP client.
+
+**Install**
+
+```bash
+claude plugin install exa@claude-plugins-official
+```
+
+**Repository:** [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) · MIT
+
+</details>
+
+<details>
+<summary><b>obsidian-wiki</b>: an Obsidian knowledge base your agent maintains</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Windsurf, Gemini CLI and others
+
+A set of skills that lets your agent turn notes, docs, chat history and URLs into a linked Obsidian vault, then answer questions from it with citations.
+
+**What it does:** compiles your sources into interlinked markdown pages and keeps them in order. `/wiki-setup` creates the vault, `/wiki-capture` saves what you just worked out, `/wiki-query` retrieves it, `/wiki-lint` finds broken links and orphan pages, and `/wiki-dedup` merges duplicate pages. In all it has 39 skills, including ones that import past Claude and Codex sessions.
+
+**When to use:** when you keep re-solving problems because the answer sat in an old chat log, or when you want a persistent, cited memory that works across projects.
+
+> [!WARNING]
+> The pip install also registers two session hooks. They run shell scripts at the start and end of a session, including a background sync and cleanup of temporary files, and the capture hook reads your session. Pass `--no-hooks` to skip them. The Claude Code plugin installs the skills only, with no hooks and no `obsidian-wiki` command. The history-import skills read agent session files in your home folder.
+
+**Install**
+
+```bash
+/plugin marketplace add Ar9av/obsidian-wiki
+/plugin install obsidian-wiki@obsidian-wiki
+```
+
+**Repository:** [Ar9av/obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ## Marketing
@@ -1813,6 +2095,7 @@ Researches what people posted about a topic in the last 30 days, ranked by real 
 | [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free |
 | [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free |
 | [ASO Skills](https://github.com/appeeky/aso-skills) | ASO audits, keywords and store metadata | Free* |
+| [OPC Skills](https://github.com/ReScienceLab/opc-skills) | SEO, demand research, domains and logos for solo founders | Free* |
 
 <details>
 <summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
@@ -1895,6 +2178,31 @@ npx skills add appeeky/aso-skills
 ```
 
 **Repository:** [appeeky/aso-skills](https://github.com/appeeky/aso-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>OPC Skills</b>: skills for solo founders: SEO, research, logos</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex, Windsurf, Factory Droid, OpenCode and others
+
+A pack of skills for one-person companies: search optimization, demand research, domain hunting and brand assets.
+
+**What it does:** `seo-geo` audits a site and gives meta tag, schema and AI-search guidance, `reddit` and `twitter` search those platforms, `requesthunt` collects feature requests from Reddit, X and GitHub, `domain-hunter` compares registrar prices, `logo-creator` and `banner-creator` generate and process images, and `archive` stores session learnings as indexed markdown.
+
+**When to use:** when you are launching a product alone and want the agent to check search visibility, research what users ask for, or produce a logo or banner.
+
+> [!WARNING]
+> The Free* cost covers the skills only. `logo-creator` needs Gemini, remove.bg and Recraft API keys, `nanobanana` uses Gemini image generation, and `twitter` goes through twitterapi.io, all of which can be paid. `domain-hunter` needs `twitter` and `reddit`, and `logo-creator` and `banner-creator` need `nanobanana`. The `requesthunt` setup downloads and runs an installer script from the RequestHunt service and needs a login. The skills run Python scripts on your machine, and `archive` adds a session hook. The GEO percentages in `seo-geo` are the skill's own claims and were not verified.
+
+**Install**
+
+```bash
+npx skills add ReScienceLab/opc-skills
+npx skills add ReScienceLab/opc-skills --skill reddit
+```
+
+**Repository:** [ReScienceLab/opc-skills](https://github.com/ReScienceLab/opc-skills) · Apache-2.0
 
 </details>
 
