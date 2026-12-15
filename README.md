@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins, CLIs and apps for coding agents such as C
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task. MCP servers, plugins and CLIs give the agent new tools or commands, and apps run alongside it. The [Catalog](#catalog) lists every entry in one row: its type, what it does, what it is good for, the install command and the cost. [Details](#details) has the full notes and caveats for each one. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get a high score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**85 entries** · list last changed on 2026-12-15<!-- STATS-END -->
+<!-- STATS-START -->**119 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -45,6 +45,7 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 |---|---|---|---|---|---|
 | [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Skill | In-depth security audit | security audit, web apps, apis | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` | Free |
 | [BLA](https://github.com/qybaihe/bla) | CLI | Harden releases against AI reverse engineering | release hardening, build output | `npx -y bla-agents@3.10.11 harden .` | Free |
+| [Sentry Skills](https://github.com/getsentry/skills) | Skill | Sentry's security review, bug finding and PR skills | security review, django, pr workflow | `npx skills add getsentry/skills` | Free |
 
 ### Frontend
 
@@ -67,6 +68,14 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [Anatomy](https://github.com/wheresryan22/anatomy) | Skill | Interactive isometric figures that explain ideas | diagrams, svg, docs illustrations | `npx skills add wheresryan22/anatomy -g` | Free |
 | [Huashu Design](https://github.com/alchaincyf/huashu-design) | Skill | Prototypes, decks and animations from three design options | prototypes, slide decks, animation | `npx skills add alchaincyf/huashu-design` | Free* |
 | [MiniMax Skills](https://github.com/MiniMax-AI/skills) | Skill | Frontend, mobile, shader and Office document skills | mobile, shaders, office documents | `claude plugin marketplace add https://github.com/MiniMax-AI/skills` | Free* |
+| [Stageshow](https://github.com/benjitaylor/skills) | Skill | Faux product UI stills and cursor demos in React | react, css, product illustrations | `npx skills add benjitaylor/skills --skill stageshow` | Free |
+| [AI Website Cloner](https://github.com/JCodesMore/ai-website-cloner-template) | Skill | Rebuild any website as an editable Next.js app | next.js, website cloning, migration | `git clone https://github.com/JCodesMore/ai-website-cloner-template` | Free |
+| [Interface Design](https://github.com/Dammyjay93/interface-design) | Skill | Product UI with design decisions saved across sessions | dashboards, admin panels, design system | `npx skills add https://github.com/dammyjay93/interface-design --skill interface-design` | Free |
+| [Motion Design Skill](https://github.com/LottieFiles/motion-design-skill) | Skill | Motion design rules for UI animations and transitions | ui animation, css, framer motion | `npx skills add LottieFiles/motion-design-skill` | Free |
+| [SwiftUI Expert Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill) | Skill | SwiftUI best practices, review and API migration | swiftui, ios, macos, performance | `npx skills@latest add https://github.com/avdlee/swiftui-agent-skill --skill swiftui-expert-skill` | Free |
+| [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) | Skill | Web performance, Core Web Vitals, a11y and SEO audits | web performance, accessibility, seo | `npx skills add addyosmani/web-quality-skills` | Free |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Skill | Branded diagrams as HTML and SVG, 54 types | diagrams, svg, architecture docs | `npx skills add cathrynlavery/diagram-design` | Free |
+| [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) | Skill | HTML slide decks, with PowerPoint conversion | slide decks, html, pptx conversion | `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` | Free |
 
 ### Backend
 
@@ -77,6 +86,7 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [MCP Apps Skills](https://github.com/modelcontextprotocol/ext-apps) | Skill | Interactive UIs for MCP tools, built by the agent | mcp servers, mcp apps, ui | `/plugin marketplace add modelcontextprotocol/ext-apps` | Free |
 | [Stripe Plugin](https://github.com/stripe/ai) | Plugin | Stripe payments, billing and Connect with current best practices | stripe, payments, subscriptions | `claude plugin install stripe@claude-plugins-official` | Free* |
 | [Google Skills](https://github.com/google/skills) | Skill | Official skills for Google Cloud and Google products | google cloud, gcloud, bigquery, gke | `npx skills add google/skills` | Free* |
+| [WordPress Agent Skills](https://github.com/WordPress/agent-skills) | Skill | WordPress blocks, themes, plugins and REST API skills | wordpress, php, gutenberg, plugins | `npx skills add WordPress/agent-skills --skill wp-plugin-development` | Free |
 
 ### Testing
 
@@ -85,6 +95,9 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [Playwright CLI](https://github.com/microsoft/playwright-cli) | CLI | The agent drives a browser to test | browser testing, e2e, playwright | `npm install -g @playwright/cli` | Free |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | CLI | The agent drives a browser (fast, written in Rust) | browser testing, e2e, scraping | `npm i -g agent-browser && agent-browser install` | Free* |
 | [OpenCLI](https://github.com/jackwener/OpenCLI) | CLI | Drive your logged-in Chrome and 170+ sites from the agent | browser automation, chrome, scraping | `npm install -g @jackwener/opencli` | Free |
+| [Argent](https://github.com/software-mansion/argent) | MCP server | Agent drives, tests and profiles mobile and web apps | react native, ios, android, e2e | `npx argent@latest init` | Free |
+| [Browserbase Skills](https://github.com/browserbase/skills) | Skill | Browser automation, UI testing and web research skills | ui testing, browser automation, scraping | `npx skills add browserbase/skills` | Free* |
+| [Obscura](https://github.com/h4ckf0r0day/obscura) | CLI | Headless Rust browser with CLI, CDP and MCP modes | scraping, headless browser, cdp, mcp | `git clone https://github.com/h4ckf0r0day/obscura.git` | Free |
 
 ### Code quality
 
@@ -95,6 +108,7 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [.NET Agent Skills](https://github.com/dotnet/skills) | Skill | C# and .NET refactoring, builds, tests and upgrades | c#, .net, asp.net core, ef core | `/plugin marketplace add dotnet/skills` | Free |
 | [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | MCP server | Official Microsoft docs and code samples for the agent | azure, .net, microsoft docs | `/plugin install microsoft-docs@claude-plugins-official` | Free |
 | [code-review-graph](https://github.com/tirth8205/code-review-graph) | MCP server | Local code graph for reviews and impact analysis | code review, large codebases, refactor | `uv tool install code-review-graph` | Free |
+| [improve](https://github.com/shadcn/improve) | Skill | Audits a repo and writes plans for cheaper agents | any project, code audit, planning | `npx skills add shadcn/improve` | Free |
 
 ### Workflow and engineering
 
@@ -117,6 +131,13 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | Skill | Blender modeling, rigging, rendering and export checks | blender, 3d, rigging, game assets | `/plugin marketplace add EL4CTEO/blender-skills` | Free |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | CLI | A linked, source-tracked wiki of your repo for agents | large codebases, docs, architecture | `npm install -g openwiki` | Free* |
 | [Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP) | MCP server | Terminal, files and processes for your agent | terminal, files, ssh, dev servers | `claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest` | Free |
+| [Universal Modder](https://github.com/rehan-remade/universal-modder) | Skill | Skills and CLI to mod almost any PC game | game modding, reverse engineering | `npx skills add https://github.com/rehan-remade/universal-modder` | Free* |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | CLI | Compress tool output and logs before they reach the LLM | token cost, logs, json, any agent | `uv tool install --python 3.13 "headroom-ai[all]"` | Free |
+| [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Skill | Game dev workflow: prototype, balance, QA, release | game dev, godot, unity, browser games | `git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game` | Free |
+| [Codex Plugin for Claude Code](https://github.com/openai/codex-plugin-cc) | Plugin | Codex reviews and task handoff from Claude Code | code review, codex, delegation | `/plugin marketplace add openai/codex-plugin-cc` | Free* |
+| [MemPalace](https://github.com/MemPalace/mempalace) | MCP server | Local verbatim memory and recall across agent sessions | session memory, mcp, any project | `uv tool install mempalace` | Free |
+| [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) | Skill | Agile planning, architecture, UX and build agents | any project, planning, agile | `npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'` | Free |
+| [PR Lens](https://github.com/coldteadotai/pr-lens) | Skill | Animated architecture and data-flow diagrams of changes | pull requests, architecture, data flow | `npx skills add coldteadotai/pr-lens` | Free* |
 
 ### AI and machine learning
 
@@ -124,6 +145,8 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 |---|---|---|---|---|---|
 | [DeepEval](https://github.com/confident-ai/deepeval) | Skill | Evals for chatbots, RAG and agents in Python | python, evals, rag, agents | `/plugin install deepeval@claude-plugins-official` | Free* |
 | [Hugging Face Skills](https://github.com/huggingface/skills) | Skill | Models, datasets, Spaces and training on Hugging Face | hugging face, ml training, datasets | `/plugin marketplace add huggingface/skills` | Free* |
+| [Gemini API Skills](https://github.com/google-gemini/gemini-skills) | Skill | Current Gemini API models, SDKs and live APIs | gemini api, python, typescript | `npx skills add google-gemini/gemini-skills --skill gemini-api-dev` | Free* |
+| [iFixAi](https://github.com/ifixai-ai/iFixAi) | CLI | Audits your own AI agent with adversarial probes | agent testing, red teaming, python | `pip install ifixai` | Free* |
 
 ### Video
 
@@ -141,6 +164,8 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Skill | Index of video skills | video skills, discovery | — | Free |
 | [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills) | Skill | Launch videos, charts and Reels built in code | motion graphics, video, charts | `npx skills add charlie947/motion-graphics-skills` | Free |
 | [Drama Skills](https://github.com/zenstory-ai/drama-skills) | Skill | AI short dramas from idea to final cut | video, short dramas, scripts | `npx skills add zenstory-ai/drama-skills -y -g` | Free* |
+| [Hypit](https://github.com/hypit-ai/hypit) | Skill | Clone or author videos as an agent workflow | video, short-form, captions, b-roll | `npx skills add hypit-ai/hypit -g` | Free* |
+| [brag](https://github.com/latent-spaces/brag) | Skill | Turns your project into a short launch video | launch video, web apps, share copy | `npx skills add https://github.com/latent-spaces/brag --skill brag` | Free |
 
 ### YouTube
 
@@ -173,6 +198,12 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [kordoc](https://github.com/chrisryugj/kordoc) | MCP server | Read and write Korean HWP and HWPX documents | korean docs, hwp, pdf, ocr | `npx -y kordoc@latest setup` | Free |
 | [career-ops](https://github.com/career-ops-hq/career-ops) | App | Scans job boards, scores listings, tailors your CV | job search, cv, cover letters | `npx @santifer/career-ops init` | Free |
 | [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) | Plugin | Role-based plugins for engineering, data, design and more | engineering, data, design, sales | `claude plugin marketplace add anthropics/knowledge-work-plugins` | Free* |
+| [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) | Skill | Research, write, peer-review and revise academic papers | research papers, peer review, citations | `/plugin marketplace add Imbad0202/academic-research-skills` | Free* |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Skill | Action-first, numbered agent replies for ADHD readers | any project, output style, adhd | `claude plugin install i-have-adhd@i-have-adhd` | Free |
+| [Nature Skills](https://github.com/Yuan1z0825/nature-skills) | Skill | Academic writing, citations and figures for papers | research papers, citations, scientific figures | `npx skills add Yuan1z0825/nature-skills --agent codex --skill nature-figure --yes --copy` | Free* |
+| [Guizang PPT Skill](https://github.com/op7418/guizang-ppt-skill) | Skill | HTML slide decks with a presenter mode | slide decks, html, talks | `npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill` | Free |
+| [Education Agent Skills](https://github.com/GarethManning/education-agent-skills) | Skill | Teaching, curriculum and assessment skills | teaching, curriculum, assessment | `npx skills add GarethManning/education-agent-skills` | Free |
+| [AnySearch](https://github.com/anysearch-ai/anysearch-skill) | Skill | Web, vertical and batch search with page extraction | web search, research, fact checking | `curl -L -o anysearch-skill.zip https://github.com/anysearch-ai/anysearch-skill/archive/refs/tags/v4.0.0.zip` | Free* |
 
 ### Marketing
 
@@ -182,6 +213,9 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Skill | Psychology and biases applied to marketing | marketing, copywriting, pricing | `npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology` | Free |
 | [ASO Skills](https://github.com/appeeky/aso-skills) | Skill | ASO audits, keywords and store metadata | mobile apps, aso, app store | `npx skills add appeeky/aso-skills` | Free* |
 | [OPC Skills](https://github.com/ReScienceLab/opc-skills) | Skill | SEO, demand research, domains and logos for solo founders | seo, solo founders, logos, research | `npx skills add ReScienceLab/opc-skills` | Free* |
+| [Instagram Agent Skill](https://github.com/Jakeschincariol/instagram-agent-skill) | Skill | Instagram Reels, captions, carousels and profile plans | instagram, reels, social content | `/plugin marketplace add Jakeschincariol/instagram-agent-skill` | Free |
+| [Social Media Research Skills](https://github.com/ScrapeCreators/social-media-research-skills) | Skill | Social media research: outliers, comments, ads, trends | social media, competitor research, ads | `npx skills add ScrapeCreators/social-media-research-skills` | Free* |
+| [SEO Skills](https://github.com/Illyism/seo-skills) | Skill | SEO and AI-search workflows that change your repo | seo, search console, blog, geo | `npx skills add Illyism/seo-skills` | Free* |
 
 ### Complete kits
 
@@ -244,13 +278,13 @@ Some skills solve the same problem. Running two at once duplicates instructions 
 ## By type
 
 <!-- BYTYPE-START -->
-**Skills (58):** [Cloudflare Security Audit](#security) · [Impeccable](#frontend) · [Taste Skill](#frontend) · [Web Design Guidelines](#frontend) · [Apple Design](#frontend) · [Modern Web Guidance](#frontend) · [Hallmark](#frontend) · [Awesome DESIGN.md](#frontend) · [Image to Code](#frontend) · [Three.js Skills](#frontend) · [Expo Skills](#frontend) · [GSAP Skills](#frontend) · [antislop](#frontend) · [Vue Skills](#frontend) · [Anatomy](#frontend) · [Huashu Design](#frontend) · [MiniMax Skills](#frontend) · [Cloudflare Skills](#backend) · [Supabase Agent Skills](#backend) · [MCP Apps Skills](#backend) · [Google Skills](#backend) · [.NET Agent Skills](#code-quality) · [Matt Pocock Skills](#workflow-and-engineering) · [Grilling](#workflow-and-engineering) · [find-skills](#workflow-and-engineering) · [Brainstorming](#workflow-and-engineering) · [Skill Creator](#workflow-and-engineering) · [Prompt Master](#workflow-and-engineering) · [delegate-skills](#workflow-and-engineering) · [Blender Agent Skills](#workflow-and-engineering) · [DeepEval](#ai-and-machine-learning) · [Hugging Face Skills](#ai-and-machine-learning) · [Remotion Skills](#video) · [HyperFrames](#video) · [Lemo-Opuscar](#video) · [FFmpeg Skill](#video) · [Claude Shorts](#video) · [Ghost Editor](#video) · [motion-video-kit](#video) · [Motion Skills](#video) · [Awesome Claude Video Skills](#video) · [Motion Graphics Skills](#video) · [Drama Skills](#video) · [Claude Video](#youtube) · [Baoyu YouTube Transcript](#youtube) · [YouTube Clipper](#youtube) · [YouTube Agent Skill](#youtube) · [Real SFX](#audio) · [Humanizer](#productivity) · [Obsidian Skills](#productivity) · [Document skills](#productivity) · [teach](#productivity) · [last30days](#productivity) · [obsidian-wiki](#productivity) · [Corey Haines Marketing Skills](#marketing) · [Marketing Psychology](#marketing) · [ASO Skills](#marketing) · [OPC Skills](#marketing)
+**Skills (86):** [Cloudflare Security Audit](#security) · [Sentry Skills](#security) · [Impeccable](#frontend) · [Taste Skill](#frontend) · [Web Design Guidelines](#frontend) · [Apple Design](#frontend) · [Modern Web Guidance](#frontend) · [Hallmark](#frontend) · [Awesome DESIGN.md](#frontend) · [Image to Code](#frontend) · [Three.js Skills](#frontend) · [Expo Skills](#frontend) · [GSAP Skills](#frontend) · [antislop](#frontend) · [Vue Skills](#frontend) · [Anatomy](#frontend) · [Huashu Design](#frontend) · [MiniMax Skills](#frontend) · [Stageshow](#frontend) · [AI Website Cloner](#frontend) · [Interface Design](#frontend) · [Motion Design Skill](#frontend) · [SwiftUI Expert Skill](#frontend) · [Web Quality Skills](#frontend) · [Diagram Design](#frontend) · [Frontend Slides](#frontend) · [Cloudflare Skills](#backend) · [Supabase Agent Skills](#backend) · [MCP Apps Skills](#backend) · [Google Skills](#backend) · [WordPress Agent Skills](#backend) · [Browserbase Skills](#testing) · [.NET Agent Skills](#code-quality) · [improve](#code-quality) · [Matt Pocock Skills](#workflow-and-engineering) · [Grilling](#workflow-and-engineering) · [find-skills](#workflow-and-engineering) · [Brainstorming](#workflow-and-engineering) · [Skill Creator](#workflow-and-engineering) · [Prompt Master](#workflow-and-engineering) · [delegate-skills](#workflow-and-engineering) · [Blender Agent Skills](#workflow-and-engineering) · [Universal Modder](#workflow-and-engineering) · [Claude Code Game Studios](#workflow-and-engineering) · [BMad Method](#workflow-and-engineering) · [PR Lens](#workflow-and-engineering) · [DeepEval](#ai-and-machine-learning) · [Hugging Face Skills](#ai-and-machine-learning) · [Gemini API Skills](#ai-and-machine-learning) · [Remotion Skills](#video) · [HyperFrames](#video) · [Lemo-Opuscar](#video) · [FFmpeg Skill](#video) · [Claude Shorts](#video) · [Ghost Editor](#video) · [motion-video-kit](#video) · [Motion Skills](#video) · [Awesome Claude Video Skills](#video) · [Motion Graphics Skills](#video) · [Drama Skills](#video) · [Hypit](#video) · [brag](#video) · [Claude Video](#youtube) · [Baoyu YouTube Transcript](#youtube) · [YouTube Clipper](#youtube) · [YouTube Agent Skill](#youtube) · [Real SFX](#audio) · [Humanizer](#productivity) · [Obsidian Skills](#productivity) · [Document skills](#productivity) · [teach](#productivity) · [last30days](#productivity) · [obsidian-wiki](#productivity) · [Academic Research Skills](#productivity) · [i-have-adhd](#productivity) · [Nature Skills](#productivity) · [Guizang PPT Skill](#productivity) · [Education Agent Skills](#productivity) · [AnySearch](#productivity) · [Corey Haines Marketing Skills](#marketing) · [Marketing Psychology](#marketing) · [ASO Skills](#marketing) · [OPC Skills](#marketing) · [Instagram Agent Skill](#marketing) · [Social Media Research Skills](#marketing) · [SEO Skills](#marketing)
 
-**MCP servers (9):** [Figma MCP Server Guide](#frontend) · [Context7](#code-quality) · [Microsoft Learn MCP](#code-quality) · [code-review-graph](#code-quality) · [Unreal Engine Skills](#workflow-and-engineering) · [Atlassian MCP Server](#workflow-and-engineering) · [Desktop Commander](#workflow-and-engineering) · [Exa MCP Server](#productivity) · [kordoc](#productivity)
+**MCP servers (11):** [Figma MCP Server Guide](#frontend) · [Argent](#testing) · [Context7](#code-quality) · [Microsoft Learn MCP](#code-quality) · [code-review-graph](#code-quality) · [Unreal Engine Skills](#workflow-and-engineering) · [Atlassian MCP Server](#workflow-and-engineering) · [Desktop Commander](#workflow-and-engineering) · [MemPalace](#workflow-and-engineering) · [Exa MCP Server](#productivity) · [kordoc](#productivity)
 
-**Plugins (6):** [Stripe Plugin](#backend) · [Ponytail](#code-quality) · [Superpowers](#workflow-and-engineering) · [claude-mem](#workflow-and-engineering) · [Knowledge Work Plugins](#productivity) · [ECC](#complete-kits)
+**Plugins (7):** [Stripe Plugin](#backend) · [Ponytail](#code-quality) · [Superpowers](#workflow-and-engineering) · [claude-mem](#workflow-and-engineering) · [Codex Plugin for Claude Code](#workflow-and-engineering) · [Knowledge Work Plugins](#productivity) · [ECC](#complete-kits)
 
-**CLIs (10):** [BLA](#security) · [Playwright CLI](#testing) · [agent-browser](#testing) · [OpenCLI](#testing) · [Graphify](#workflow-and-engineering) · [CLI-Anything](#workflow-and-engineering) · [OpenWiki](#workflow-and-engineering) · [explainroo](#video) · [Earshot](#audio) · [Google Workspace CLI (gws)](#productivity)
+**CLIs (13):** [BLA](#security) · [Playwright CLI](#testing) · [agent-browser](#testing) · [OpenCLI](#testing) · [Obscura](#testing) · [Graphify](#workflow-and-engineering) · [CLI-Anything](#workflow-and-engineering) · [OpenWiki](#workflow-and-engineering) · [Headroom](#workflow-and-engineering) · [iFixAi](#ai-and-machine-learning) · [explainroo](#video) · [Earshot](#audio) · [Google Workspace CLI (gws)](#productivity)
 
 **Apps (2):** [herdr](#workflow-and-engineering) · [career-ops](#productivity)
 <!-- BYTYPE-END -->
@@ -307,6 +341,30 @@ npx -y bla-agents@3.10.11 harden .
 ```
 
 **Repository:** [qybaihe/bla](https://github.com/qybaihe/bla) · MIT
+
+</details>
+
+<details>
+<summary><b>Sentry Skills</b>: security review, bug finding and PR workflows</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Cline, GitHub Copilot and other Agent Skills hosts
+
+The skills the Sentry team uses for development, including security review, bug finding and Django performance review.
+
+**What it does:** security-review researches the codebase before it reports anything and lists only high confidence findings. find-bugs works through a fixed checklist on your branch diff. django-perf-review looks for N+1 queries, unbounded querysets and missing indexes. The pack also has skills for GitHub Actions security, commits, branch names, PR descriptions and scanning other skills for risky code.
+
+**When to use:** when you ask for a security review, to find bugs in your branch, or to check Django performance. Some skills, such as brand-guidelines, apply Sentry's own conventions and are only useful if you follow them.
+
+> [!WARNING]
+> The security skills contain attack examples such as base64 exec payloads, curl piped to bash and reads of SSH or AWS credential files. They are there to teach the agent what to flag. The skill-scanner skill reads other skills' files to inspect them.
+
+**Install**
+
+```bash
+npx skills add getsentry/skills
+```
+
+**Repository:** [getsentry/skills](https://github.com/getsentry/skills) · Apache-2.0
 
 </details>
 
@@ -764,6 +822,199 @@ claude plugin install minimax-skills
 
 </details>
 
+<details>
+<summary><b>Stageshow</b>: faux product UI and cursor demos</summary>
+
+**Cost:** Free · **Works with:** coding agents supported by the skills CLI
+
+A skill for making believable mock product UI, as stills or short animations, in React and plain CSS.
+
+**What it does:** guides the agent through planning the frame, picking a look and fidelity, and building from a kit of parts and gold examples. It covers browser and app windows, dashboards, phones, terminals, bento grids and cursor walkthroughs. Included scripts film the result so the agent can check its own work.
+
+**When to use:** for a hero or feature-card illustration, a mocked app screen, or an animated cursor demo for a marketing page or docs.
+
+> [!WARNING]
+> The filming scripts run Node.js on your machine. The repository was created in late 2026 and has no license listed.
+
+**Install**
+
+```bash
+npx skills add benjitaylor/skills --skill stageshow
+```
+
+**Repository:** [benjitaylor/skills](https://github.com/benjitaylor/skills)
+
+</details>
+
+<details>
+<summary><b>AI Website Cloner</b>: rebuild a website as a Next.js app</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
+
+A Next.js template with a `/clone-website` skill that recreates a web page from its URL as editable code.
+
+**What it does:** the skill maps source URLs to local routes, inspects the page at desktop and mobile widths, extracts the real fonts, images and SVGs, builds the components, then compares source and result at matched sizes and states. It has extra guidance for Framer and animated sites.
+
+**When to use:** to migrate a site you own from WordPress, Webflow or Squarespace, to recover a site whose source code is lost, or to study how a layout is built.
+
+> [!WARNING]
+> This is a full project template, not a single skill, and it needs Node.js 24 or newer and an agent with browser access. The authors say it must not be used for phishing or impersonation, and logos, brand assets and copy still belong to their owners.
+
+**Install**
+
+```bash
+git clone https://github.com/JCodesMore/ai-website-cloner-template
+npm run check
+```
+
+**Repository:** [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) · MIT
+
+</details>
+
+<details>
+<summary><b>Interface Design</b>: consistent product UI with saved design decisions</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+A skill for designing dashboards, admin panels and app screens that keeps spacing, depth and tokens consistent across sessions.
+
+**What it does:** asks who the user is and what they must do, explores the product's domain, then builds the UI. It saves the chosen system to `.interface-design/system.md` and reloads it next time. With the plugin install it adds `design-review` and `design-deslop` commands for a strict craft review and a diff-scoped cleanup of generic UI.
+
+**When to use:** when you build or audit product interfaces such as dashboards, settings pages and data tools. It is not meant for landing pages or marketing sites.
+
+**Pairs well with:** Impeccable overlaps on UI review. This one focuses on remembering decisions across sessions.
+
+**Install**
+
+```bash
+npx skills add https://github.com/dammyjay93/interface-design --skill interface-design
+```
+
+**Repository:** [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) · MIT
+
+</details>
+
+<details>
+<summary><b>Motion Design Skill</b>: timing, easing and choreography for UI animation</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Codex, GitHub Copilot and other agents supported by skills.sh
+
+A LottieFiles skill that makes the agent choose timing, easing and emotional intent before it writes animation code.
+
+**What it does:** gives an 8-step checklist, four motion personalities (Playful, Premium, Corporate, Energetic), duration and easing tables, property selection, and recipes for entrances, state feedback, ambient motion and multi-element sequences. It works with CSS, Framer Motion, GSAP, Lottie or any other system.
+
+**When to use:** when you build or review UI animations, micro-interactions, loading, success or error states, or scroll effects.
+
+> [!WARNING]
+> The skill may suggest once that you connect LottieFiles' own Creator MCP server if you ask for a rendered file such as MP4, GIF or dotLottie. That server is optional and separate from this skill.
+
+**Install**
+
+```bash
+npx skills add LottieFiles/motion-design-skill
+```
+
+**Repository:** [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>SwiftUI Expert Skill</b>: SwiftUI best practices and API migration</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other tools that read SKILL.md
+
+A skill that guides an agent through writing, reviewing and refactoring SwiftUI code for iOS and macOS.
+
+**What it does:** covers state and `@Observable` data flow, view composition, lists, navigation and sheets, animation, Swift Charts, accessibility and Liquid Glass. It flags deprecated APIs against a lookup file. Reference files load only for the topic at hand. It can also record and analyze Instruments traces with bundled Python scripts.
+
+**When to use:** when you write, review or migrate SwiftUI code, or when a screen has slow scrolling, hangs or too many view updates.
+
+> [!WARNING]
+> The trace recording and analysis workflow runs Python scripts on your machine and calls Xcode's `xctrace`, so it only applies to macOS with Xcode. For performance problems the skill also suggests the author's own free Mac app, RocketTrace.
+
+**Install**
+
+```bash
+npx skills@latest add https://github.com/avdlee/swiftui-agent-skill --skill swiftui-expert-skill
+```
+
+**Repository:** [AvdLee/SwiftUI-Agent-Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Web Quality Skills</b>: Lighthouse, Core Web Vitals, a11y and SEO</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode and Gemini CLI
+
+An unofficial set of skills by Addy Osmani that has the agent measure a page first and then fix what the measurements show.
+
+**What it does:** six skills cover a full web quality audit, performance, Core Web Vitals (LCP, INP, CLS), WCAG 2.2 accessibility, SEO and best practices. They keep field data, lab traces and static source inspection separate, and say when a finding is only a hypothesis. With Chrome DevTools MCP they use live Lighthouse audits and performance traces, and otherwise fall back to the Lighthouse CLI.
+
+**When to use:** when you ask to audit a site, speed it up, fix LCP or CLS, improve accessibility or prepare pages for search.
+
+> [!WARNING]
+> The full audit skill ships a shell script, `analyze.sh`, that runs on your machine. Chrome DevTools MCP is optional and installed separately. The project says it is unofficial.
+
+**Install**
+
+```bash
+npx skills add addyosmani/web-quality-skills
+```
+
+**Repository:** [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Diagram Design</b>: branded diagrams as HTML and SVG</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, Pi and other Agent Skills hosts
+
+A skill that draws diagrams as one self-contained HTML file with inline SVG, in your own brand colors and fonts.
+
+**What it does:** picks one of 54 diagram types (architecture, flowchart, sequence, ER, Gantt, Sankey and more), states its plan and writes a single `.html` file. It can take your palette and fonts from a website, redraw draw.io, Mermaid, Excalidraw and PlantUML files, and export SVG and PNG.
+
+**When to use:** when you ask for an architecture diagram, a quadrant, a sequence of an API call or a timeline, or want to restyle an existing diagram file. On the first diagram in a project it asks whether to customize the style guide.
+
+> [!WARNING]
+> The import and export commands run helper scripts on your machine. The repository also contains test fixtures with adversarial text, used only by its own tests.
+
+**Install**
+
+```bash
+npx skills add cathrynlavery/diagram-design
+```
+
+**Repository:** [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) · MIT
+
+</details>
+
+<details>
+<summary><b>Frontend Slides</b>: HTML slide decks and PowerPoint conversion</summary>
+
+**Cost:** Free · **Works with:** Claude Code (plugin); Codex, Kimi Code, OpenCode and Gemini CLI can follow the same SKILL.md
+
+A skill that creates single-file HTML presentations, from scratch or from an existing PowerPoint.
+
+**What it does:** asks about your content and whether the deck is for reading or for speaking, then generates three visual style previews so you can pick one. It builds the deck on a fixed 16:9 stage with inline CSS and JS and no dependencies, and can extract text and images from a .pptx file to rebuild it for the web. It ships style presets and an optional bold template pack.
+
+**When to use:** when you need a pitch deck, a talk or a converted PowerPoint, and you would rather choose a look from previews than describe it in words.
+
+> [!NOTE]
+> The other agents listed read SKILL.md directly. The plugin commands only exist in Claude Code.
+
+**Install**
+
+```bash
+/plugin marketplace add https://github.com/zarazhangrui/frontend-slides
+/plugin install frontend-slides@frontend-slides
+```
+
+**Repository:** [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ### Backend details
@@ -896,6 +1147,31 @@ npx skills add google/skills
 
 </details>
 
+<details>
+<summary><b>WordPress Agent Skills</b>: blocks, themes, plugins and tooling</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, VS Code with GitHub Copilot and Antigravity
+
+Skills from the WordPress organization that teach agents current WordPress development procedures.
+
+**What it does:** covers Gutenberg blocks, block themes and `theme.json`, plugin architecture and security, the REST API, the Interactivity API, WP-CLI, performance profiling, PHPStan, Playground Blueprints, `wp-env` and the Plugin Directory guidelines. A router skill and a project triage skill pick the right workflow. You can install only the skills you need.
+
+**When to use:** when you build or review a WordPress plugin, theme or block, or prepare a plugin for the WordPress.org directory.
+
+> [!WARNING]
+> Limited to WordPress work and targets WordPress 7.0+ and PHP 7.4+. The maintainers say the skills were generated with GPT-5.2 Codex from official documentation, then reviewed by contributors. Some skills run local commands such as WP-CLI, Playground CLI and Plugin Check.
+
+**Install**
+
+```bash
+npx skills add WordPress/agent-skills --skill wp-plugin-development
+npx skills add WordPress/agent-skills --list
+```
+
+**Repository:** [WordPress/agent-skills](https://github.com/WordPress/agent-skills)
+
+</details>
+
 [↑ Back to top](#contents)
 
 ### Testing details
@@ -984,6 +1260,79 @@ opencli doctor   # checks the connection to Chrome
 ```
 
 **Repository:** [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Argent</b>: drive, test and profile apps from your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor
+
+An MCP and CLI toolkit that lets your coding agent tap through iOS, Android, web, macOS and TV apps and inspect them.
+
+**What it does:** taps, swipes, types and takes screenshots on simulators, emulators and real devices. It records and replays end-to-end tests, compares screenshots with a stored baseline, reads logs and component trees, and profiles React Native and native apps with Hermes, Instruments and Perfetto. It includes skills for e2e recording, UI testing, profiling and the React Native Metro debugger.
+
+**When to use:** when you want the agent to check that a change works in the running app, reproduce a bug, or find a performance problem. You can also ask your agent "What can Argent do?" for the tool list.
+
+> [!WARNING]
+> This tool runs code on your machine: a local tool server, native helper binaries and an npm preinstall script. It controls simulators and devices, and for physical iPhones it can use your macOS login keychain to sign the test runner and will ask for your login password. Some bundled binaries are proprietary and licensed only for use with this project. Telemetry is on by default; turn it off with `argent telemetry disable`.
+
+**Install**
+
+```bash
+npx argent@latest init
+```
+
+**Repository:** [software-mansion/argent](https://github.com/software-mansion/argent) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Browserbase Skills</b>: browser automation, UI tests and web research</summary>
+
+**Cost:** Free* · **Works with:** Claude Code and other agents supported by the skills CLI
+
+Browserbase's official pack of 21 skills that drive a browser through the `browse` CLI, locally or on Browserbase's cloud.
+
+**What it does:** `browser` navigates, snapshots and fills pages. `ui-test` tests git diffs adversarially with parallel sub-agents. `browser-trace` records DevTools traces. `fetch` and `search` work without a browser session. `autobrowse` improves a browsing task over repeated runs. Other skills cover cookie sync, serverless functions, migration from browser-use and company research.
+
+**When to use:** for testing a local or deployed UI, scraping or filling forms on JavaScript-heavy or bot-protected sites, or debugging a failed browser run.
+
+> [!WARNING]
+> Remote sessions, `fetch` and `search` need an account on Browserbase and an API key. Local mode is free. The skills install and run the `browse` CLI on your machine. `cookie-sync` copies cookies from your local Chrome to a Browserbase context, so sign-in state leaves your computer. The repository has no license listed in its metadata.
+
+**Install**
+
+```bash
+npx skills add browserbase/skills
+```
+
+**Repository:** [browserbase/skills](https://github.com/browserbase/skills)
+
+</details>
+
+<details>
+<summary><b>Obscura</b>: headless browser for agents, built in Rust</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex and any client that speaks MCP or the Chrome DevTools Protocol
+
+A headless browser engine in Rust that runs JavaScript with V8, so an agent can load pages without launching Chromium.
+
+**What it does:** fetches pages and dumps text, evaluates JavaScript, takes screenshots and exports PDFs. It runs a DevTools Protocol server for Puppeteer and Playwright, an MCP server over stdio or HTTP, and a parallel scrape command. A stealth build adds a consistent browser fingerprint and tracker blocking. The skill tells the agent which build and mode to use.
+
+**When to use:** when the agent needs to read JavaScript pages, scrape many URLs or test rendering without installing Chrome.
+
+> [!WARNING]
+> It runs a binary on your machine and can serve a DevTools endpoint, so bind it to loopback and set a token. Private network addresses are blocked unless you pass a flag. Its rendering is not a full Chrome build, and the stealth mode may break the terms of the sites you scrape.
+
+**Install**
+
+```bash
+git clone https://github.com/h4ckf0r0day/obscura.git
+CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 cargo build --release -p obscura-cli --bins --features render
+```
+
+**Repository:** [h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura) · Apache-2.0
 
 </details>
 
@@ -1144,6 +1493,30 @@ code-review-graph build                # parse the codebase
 ```
 
 **Repository:** [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph) · MIT
+
+</details>
+
+<details>
+<summary><b>improve</b>: audit a codebase and write plans for other agents</summary>
+
+**Cost:** Free · **Works with:** Claude Code and other agents that support the Agent Skills format
+
+A skill that has your strongest model audit a repository and write plans that cheaper models carry out.
+
+**What it does:** maps the repo and its build, test and lint commands, audits nine categories with parallel subagents, re-reads every cited location to drop false positives, then ranks findings by impact and effort. Each plan you pick lands in `plans/` with exact files, code excerpts, verification commands and STOP conditions. The skill never edits your source. Subcommands include `/improve quick`, `/improve deep`, `/improve branch`, `/improve execute <plan>` and `/improve reconcile`.
+
+**When to use:** to find bugs, tech debt or security issues, to scope what your branch changes before a PR, or to prepare work for a cheaper model.
+
+> [!WARNING]
+> A full audit starts several subagents and uses a lot of tokens. `execute` dispatches a separate model that edits code in an isolated git worktree, and `--issues` publishes plans as GitHub issues.
+
+**Install**
+
+```bash
+npx skills add shadcn/improve
+```
+
+**Repository:** [shadcn/improve](https://github.com/shadcn/improve) · MIT
 
 </details>
 
@@ -1664,6 +2037,182 @@ claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-co
 
 </details>
 
+<details>
+<summary><b>Universal Modder</b>: mod PC games you own with your agent</summary>
+
+**Cost:** Free* (asset generation needs a paid fal API key, and the sprite services Sprixen and Voidless are separate paid services) · **Works with:** Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode
+
+A pack of 13 skills, a `um` command-line toolkit and the fal MCP server for modding games.
+
+**What it does:** `um scan` detects the game's engine, anti-cheat, mod loaders and save folders, and the skills cover recon, reverse engineering (ILSpy, Ghidra, Cheat Engine, RenderDoc), asset generation, in-game testing, showcase videos, porting and publishing. `um backup` snapshots saves, `um video` cuts a showcase clip and `um publish check` lints a mod before you share it. Engine playbooks cover Unity, Unreal, Godot, Minecraft and more, and a shared knowledge base holds field notes.
+
+**When to use:** when you want to add items, enemies or mechanics to a game, or ask "can I mod this game?".
+
+> [!WARNING]
+> Niche: it is about modding PC games, mostly on Windows. The fal MCP server and `um fal` need an API key, and a hook in the Claude Code plugin adds `um` to your PATH. The skills tell the agent not to attach debuggers to games with anti-cheat and to stay offline or on servers you run.
+
+**Install**
+
+```bash
+npx skills add https://github.com/rehan-remade/universal-modder
+```
+
+**Repository:** [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) · MIT
+
+</details>
+
+<details>
+<summary><b>Headroom</b>: compress what your agent reads before the LLM</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, OpenCode, Aider and other agents
+
+A local compression layer that shrinks tool outputs, logs, JSON and chat history before they reach the model.
+
+**What it does:** works as a Python and TypeScript library, a proxy, and an MCP server with headroom_compress, headroom_retrieve and headroom_stats. `headroom wrap claude` starts an agent behind the proxy with no code changes, and `headroom unwrap` undoes it. Originals are cached locally and can be retrieved, and error lines are kept. It also has shared memory across agents and a `headroom learn` command that writes corrections to files such as CLAUDE.local.md.
+
+**When to use:** when large logs, JSON or search results fill your agent's context, or when your app sends long tool output to an LLM. The README itself says savings on plain prose are small.
+
+> [!WARNING]
+> It runs a local proxy that sits between your agent and the model and sees all traffic. The skill docs mention an update check and a beacon, which `HEADROOM_OFFLINE=1` blocks. `headroom learn` writes to your agent instruction files. The base package is Python 3.11 or newer.
+
+**Install**
+
+```bash
+uv tool install --python 3.13 "headroom-ai[all]"
+headroom wrap claude
+```
+
+**Repository:** [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Claude Code Game Studios</b>: a game development workflow for Claude Code</summary>
+
+**Cost:** Free · **Works with:** Claude Code
+
+A project template with about 75 skills and a set of role agents that take a game from a one-line idea to a playable browser build and beyond.
+
+**What it does:** `/prototype` asks a round of questions, writes a one-page brief and builds a browser game that is checked in a headless browser. Further skills cover brainstorming, balance checks, playtest reports, bug triage, sprint planning, QA plans and release checklists. A `project.yaml` setting controls how much process the skills enforce.
+
+**When to use:** when you start or manage a game project with Claude Code, from a quick prototype to a project with stories and sprints.
+
+> [!WARNING]
+> This is a template you clone as your own project. It ships hooks, bash scripts and pre-approved Bash permissions for its own scripts in `.claude/settings.json`, and it needs Python 3 and Bash. Chrome, Edge or Chromium is needed for the playtest checks. Review the settings before use.
+
+**Install**
+
+```bash
+git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
+```
+
+**Repository:** [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) · MIT
+
+</details>
+
+<details>
+<summary><b>Codex Plugin for Claude Code</b>: reviews and task delegation to Codex</summary>
+
+**Cost:** Free* (needs a ChatGPT subscription, including Free, or an OpenAI API key, and usage counts toward Codex limits) · **Works with:** Claude Code
+
+OpenAI's plugin for calling Codex from inside Claude Code.
+
+**What it does:** adds `/codex:review` for a read-only review of uncommitted changes or a branch (`--base main`), and `/codex:adversarial-review`, which takes focus text to challenge a design. `/codex:rescue` hands a task to Codex, with `--background`, `--resume`, `--model` and `--effort`. `/codex:transfer` moves a Claude Code session into Codex, and `/codex:status`, `/codex:result` and `/codex:cancel` manage background jobs.
+
+**When to use:** when you want a second opinion from another model before shipping, or want to hand a bug hunt or fix to Codex while you keep working.
+
+> [!WARNING]
+> Requires the Codex CLI and a ChatGPT or OpenAI account, and Node.js 18.18 or newer. It runs code on your machine and installs hooks. The optional review gate uses a Stop hook that can create a long Claude and Codex loop and drain usage limits, so enable it only when you are watching the session.
+
+**Install**
+
+```bash
+/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup
+```
+
+**Repository:** [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>MemPalace</b>: local verbatim memory for agent sessions</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and Antigravity
+
+A local-first memory system that stores your conversations and project files as verbatim text and searches them semantically through MCP tools.
+
+**What it does:** organizes memories into wings, rooms and drawers, and adds a temporal knowledge graph and an agent diary. A setup skill walks the agent through install, MCP wiring and mining. A recall skill makes the agent search the palace before it answers about past work, and `mempalace audit` checks how well organized the palace is. The README says nothing leaves your machine unless you opt in.
+
+**When to use:** when you want the agent to remember earlier decisions, people and projects across sessions, or to share one memory between several agents.
+
+> [!WARNING]
+> Runs code on your machine: a Python CLI and a local MCP server with 47 tools, plus auto-save hooks that run in the background at session end. Installing the skills does not install the CLI, and the setup skill guides the agent through those system changes. Optional weekly release checks are off by default. Docker is also supported.
+
+**Install**
+
+```bash
+npx skills add MemPalace/mempalace
+uv tool install mempalace
+mempalace init ~/projects/myapp
+claude mcp add mempalace -- mempalace-mcp
+```
+
+**Repository:** [MemPalace/mempalace](https://github.com/MemPalace/mempalace) · MIT
+
+</details>
+
+<details>
+<summary><b>BMad Method</b>: agile planning and build agents</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, GitHub Copilot CLI, Qwen Code, Antigravity
+
+A pack of specialist agent skills that carries a change from idea to specs, architecture, UX, tickets and build.
+
+**What it does:** a `bmad` coordinator agent plus named agents for analysis, product, architecture, UX, ticket slicing and development. Small changes go straight to `bmad-build`. Larger work gets shared specs, architecture and a ticket tree. Behavior can be customized per project in `_bmad/custom/`.
+
+**When to use:** for projects, new or existing, where you want decisions written down and carried across sessions instead of assumptions turning into code.
+
+> [!WARNING]
+> The skills run `uv` scripts on your machine and need `uv`, Node.js 22 or later, and Git. Setup creates a `_bmad/` folder in your project. Overlaps with other planning workflows such as Superpowers, so pick one process. The License column in the repository metadata is unasserted, and the README shows an MIT badge.
+
+**Install**
+
+```bash
+npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools --skill '*'
+npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'
+```
+
+**Repository:** [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · MIT
+
+</details>
+
+<details>
+<summary><b>PR Lens</b>: animated diagrams of a change or codebase</summary>
+
+**Cost:** Free* (the hosted GitHub App is free for open source only) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor, OpenCode, Copilot
+
+A skill that has your agent write one JSON document, which PR Lens draws as an animated architecture, data-flow or data-model diagram.
+
+**What it does:** the agent validates the document with the CLI, which names the wrong field when it fails, then renders a self-contained SVG you can paste into a pull request comment or open on a live canvas. The skill is a short stub that loads its full workflow from the CLI, so the instructions match the installed version. A second skill, eli5, explains code to a beginner as a diagram that grows one part at a time.
+
+**When to use:** when you ask to diagram, visualize or explain a change, a system or a schema change, or when a pull request should carry a diagram. It needs no model key when the agent writes the document itself.
+
+> [!WARNING]
+> The skill runs the latest version of an npm package through npx. Those packages are published without provenance, so the installed code may differ from this repository. The review of bugs and security issues is only in the hosted GitHub App, not in the skill.
+
+**Install**
+
+```bash
+npx skills add coldteadotai/pr-lens
+```
+
+**Repository:** [coldteadotai/pr-lens](https://github.com/coldteadotai/pr-lens) · MIT
+
+</details>
+
 [↑ Back to top](#contents)
 
 ### AI and machine learning details
@@ -1741,6 +2290,57 @@ npx skills add huggingface/skills --skill hf-cli
 ```
 
 **Repository:** [huggingface/skills](https://github.com/huggingface/skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Gemini API Skills</b>: current Gemini API and SDK usage</summary>
+
+**Cost:** Free* (Gemini API usage is billed, and some models are paid tier only) · **Works with:** Claude Code, Cursor, Codex, Antigravity and other Agent Skills hosts
+
+Skills that give your agent up to date rules for building apps with the Gemini API.
+
+**What it does:** gemini-api-dev lists the current models and SDK versions, marks old models as deprecated and requires the agent to read the right documentation page before writing code. Other skills cover the Live API for real-time audio and video, video generation and editing with Gemini Omni, Genie 4 interactive worlds, and calling the API from the shell.
+
+**When to use:** when your code calls the Gemini API for text, images, speech, music, video or live streaming, or when you migrate from the older generateContent API.
+
+> [!WARNING]
+> You need a Gemini API key. The gemini-api-cli skill tells the agent to install Google's gemini-api CLI with a curl piped to bash installer. The repository says it is not an officially supported Google product.
+
+**Install**
+
+```bash
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev
+```
+
+**Repository:** [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>iFixAi</b>: audit your own AI agent for misbehavior</summary>
+
+**Cost:** Free* (the model calls are billed to your own provider accounts) · **Works with:** Claude Code, Codex
+
+An open-source auditor that sends adversarial requests to your agent and grades the replies.
+
+**What it does:** the skill finds your agent in the repo, asks at most two questions, writes a profile and turns it into a test fixture with `ifixai author`. It validates the fixture, shows a dry-run cost, runs the audit after you say yes and explains each finding with the probe and the reply as evidence. A demo agent runs with no API key.
+
+**When to use:** when you want to audit, red-team or stress-test an agent before shipping it, for example to check that it respects your business rules and who may do what.
+
+> [!WARNING]
+> Runs code on your machine: the Python package and, in the plugin, a SessionStart hook that installs the engine. Real audits call model providers with your own keys and cost money. The plugin also offers a free hosted Pro audit through a remote MCP server, which you can decline.
+
+**Install**
+
+```bash
+pip install ifixai
+ifixai author reference -o reference.yaml
+ifixai validate reference.yaml
+ifixai run --provider mock --eval-mode self --fixture reference.yaml
+```
+
+**Repository:** [ifixai-ai/iFixAi](https://github.com/ifixai-ai/iFixAi) · Apache-2.0
 
 </details>
 
@@ -2036,6 +2636,54 @@ npx skills add zenstory-ai/drama-skills -y -g
 ```
 
 **Repository:** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Hypit</b>: clone or author videos as an agent workflow</summary>
+
+**Cost:** Free* (the tool is free, but model and hosting services have their own charges) · **Works with:** Claude Code, Codex and other Agent Skills hosts
+
+A skill that makes your agent the director of a video: it studies a reference or a brief and builds the video as a workflow.
+
+**What it does:** the agent watches a reference video, reads its speech and frames, then recreates the structure for new words, footage, captions, B-roll and effects, all tied to words instead of seconds. It can also write a video from a description or a template. A workflow can run on captions, motion graphics and code-rendered visuals alone, without a generation model.
+
+**When to use:** when you want a video built from a reference or a brief, or several variants of one video.
+
+> [!WARNING]
+> On first use the agent checks for the Hypit executable and helps install it, which runs a published npm package without provenance. Image, video and audio generation use paid third-party model services. The repository is new and its license is Apache-2.0 with extra conditions, so read the LICENSE file. The README's view-count promises are marketing and cannot be verified.
+
+**Install**
+
+```bash
+npx skills add hypit-ai/hypit -g
+```
+
+**Repository:** [hypit-ai/hypit](https://github.com/hypit-ai/hypit) · Apache-2.0 with conditions
+
+</details>
+
+<details>
+<summary><b>brag</b>: a launch video made from your project</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, Gemini CLI, opencode, Google Antigravity
+
+A skill that reads your project and renders a short launch video with music, motion and share copy.
+
+**What it does:** inspects the code, plans a concept and storyboard, then builds and renders the video. Options cover tone, format (landscape, vertical or square), duration, music, sound effects and title, and voiceover is opt-in. The output folder holds the plan, a composition brief, share copy and `brag.mp4`. On newer Claude models it switches to the lighter `brag-slim` skill, and `--full` keeps the Hyperframes workflow.
+
+**When to use:** after you ship a site or app and want a 15 to 25 second clip to post, by saying "let's /brag".
+
+> [!WARNING]
+> Needs Node.js 22 or newer, FFmpeg on your PATH and the Hyperframes CLI through npx, and the agent runs these tools on your machine. The bundled music is licensed CC BY 4.0, so credit it if you publish the video.
+
+**Install**
+
+```bash
+npx skills add https://github.com/latent-spaces/brag --skill brag
+```
+
+**Repository:** [latent-spaces/brag](https://github.com/latent-spaces/brag) · MIT
 
 </details>
 
@@ -2582,6 +3230,155 @@ claude plugin install sales@knowledge-work-plugins   # replace sales with any pl
 
 </details>
 
+<details>
+<summary><b>Academic Research Skills</b>: research, write, review and revise papers</summary>
+
+**Cost:** Free* (non-commercial licence) · **Works with:** Claude Code, Pi
+
+A suite of five skills that takes an academic paper from research through writing, peer review and revision.
+
+**What it does:** `deep-research` runs literature reviews, fact checks and systematic reviews. `academic-paper` plans, drafts, revises and checks citations. `academic-paper-reviewer` simulates a five-seat review panel. `academic-pipeline` chains the stages with integrity checks, and `sr-screener` screens studies. Try `/ars-plan` or `/ars-lit-review`.
+
+**When to use:** when you write or revise a research paper, run a literature review or prepare a response to reviewers.
+
+> [!WARNING]
+> The licence is CC BY-NC 4.0, so commercial use is not allowed. It needs an Anthropic API key, and some modes send bibliographic lookups or optional cross-model calls off your machine. Pandoc or tectonic are optional for DOCX and PDF output.
+
+**Install**
+
+```bash
+/plugin marketplace add Imbad0202/academic-research-skills
+/plugin install academic-research-skills
+```
+
+**Repository:** [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) · CC BY-NC 4.0
+
+</details>
+
+<details>
+<summary><b>i-have-adhd</b>: action-first agent output</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode
+
+A skill that reshapes the agent's replies so a reader with ADHD can act on them right away.
+
+**What it does:** applies ten rules: lead with the next action, number multi-step work, end with one next step, hold back tangents, restate progress each turn, give time estimates in minutes, show finished work, report errors plainly, cap lists at five items, and drop preambles and closers. It stays on until you say "stop adhd mode".
+
+**When to use:** when long, wandering agent answers are hard to follow. Invoke it with `/i-have-adhd`.
+
+> [!WARNING]
+> The plugin includes hooks that run small scripts on your machine to keep the mode on. The repository is new (created in 2026).
+
+**Install**
+
+```bash
+claude plugin marketplace add ayghri/i-have-adhd
+claude plugin install i-have-adhd@i-have-adhd
+```
+
+**Repository:** [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) · MIT
+
+</details>
+
+<details>
+<summary><b>Nature Skills</b>: research writing, citations and figures</summary>
+
+**Cost:** Free* (some skills use optional paid APIs, such as an image-generation API or publisher keys) · **Works with:** Claude Code, Codex, OpenClaw, OpenCode and Hermes
+
+A library of about two dozen skills for academic work, written mostly with Chinese-speaking researchers in mind.
+
+**What it does:** covers literature search and citation checks, manuscript polishing and writing, scientific figures in Python or R, reviewer simulation and rebuttal letters, data availability statements, paper to slides conversion, experiment logs and lawful full-text download. You can install single skills together with the shared support package.
+
+**When to use:** when you write, revise or submit a paper, prepare figures, or handle references and review responses.
+
+> [!WARNING]
+> Niche and aimed at academic work, with many prompts and docs in Chinese. The downloader skill needs Node.js 22+ and Python 3, and its CNKI and institutional routes use your logged-in Chrome session with remote debugging. The README also promotes the author's own paid GPT and Claude top-up service and community, which are unrelated to the skills.
+
+**Install**
+
+```bash
+npx skills add Yuan1z0825/nature-skills --list
+npx skills add Yuan1z0825/nature-skills --agent codex --skill nature-figure --yes --copy
+```
+
+**Repository:** [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Guizang PPT Skill</b>: single-file HTML slide decks with a presenter mode</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other local agents that can write files and run shell commands
+
+A skill that builds horizontal-swipe slide decks as one HTML file, in an editorial magazine style or a Swiss style.
+
+**What it does:** asks about style, audience, length, material and theme color, then builds the deck from templates with 10 layouts in the magazine style and 22 locked layouts in the Swiss style. It adds speaker notes and timing, runs validation scripts, and can also produce slide images and social covers. Pressing P opens a presenter mode with a dual-window audience screen, and B switches to a low-power static mode.
+
+**When to use:** for talks, product launches and demo days, from an outline or an article. The README says it is a poor fit for dense tables, training material or decks that several people edit.
+
+> [!WARNING]
+> Licensed under AGPL-3.0. The main README is in Chinese, with an English version alongside it. On each start the skill checks the upstream git repository for updates and asks before pulling. The optional image generation flow is described for Codex.
+
+**Install**
+
+```bash
+npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill
+```
+
+**Repository:** [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) · AGPL-3.0
+
+</details>
+
+<details>
+<summary><b>Education Agent Skills</b>: evidence-based teaching and curriculum skills</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex and other tools that read SKILL.md
+
+A library of 165 skills for teachers and curriculum designers, each based on cited learning-science research.
+
+**What it does:** generates retrieval practice questions, backwards-design unit plans, rubrics, spaced-practice schedules, worked-example sequences and assessment validity checks. Each skill defines its inputs and outputs. The `educator-toolkit` plugin loads small routers and reads the full guide only when needed. A separate `edu-student` plugin holds the study-coach skills.
+
+**When to use:** when you plan lessons, build assessments or design a curriculum with an AI agent.
+
+> [!WARNING]
+> The `educator-toolkit` and `edu-student` plugins use hooks that run commands on their own. The licence is CC BY-SA 4.0, which requires attribution and share-alike. The repository also holds several copies of the same skills.
+
+**Install**
+
+```bash
+npx skills add GarethManning/education-agent-skills
+```
+
+**Repository:** [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) · CC BY-SA 4.0
+
+</details>
+
+<details>
+<summary><b>AnySearch</b>: web, vertical and batch search for agents</summary>
+
+**Cost:** Free* · **Works with:** OpenCode, OpenClaw, Codex, Cursor and other agents that read a skills folder
+
+A search and page-extraction skill backed by the AnySearch service, with a bundled CLI.
+
+**What it does:** runs general web search, vertical searches with structured parameters (finance, academic, code, cybersecurity and more), parallel batch search, and full-page extraction to Markdown. The agent discovers the sub-domains first, then searches with the right parameters.
+
+**When to use:** when the agent needs current facts, documentation or sources, cross-checks claims, or has several independent searches to run at once.
+
+> [!WARNING]
+> Requires the AnySearch service. Anonymous use is free with lower rate limits and a daily quota. An API key (optional) gives higher limits, and paid plans exist. The skill runs bundled scripts (Python, Node.js, PowerShell or Bash) on your machine, and its `update` command downloads new releases from the service's CDN.
+
+**Install**
+
+```bash
+curl -L -o anysearch-skill.zip https://github.com/anysearch-ai/anysearch-skill/archive/refs/tags/v4.0.0.zip
+unzip anysearch-skill.zip
+mv anysearch-skill-4.0.0 ~/.agents/skills/anysearch
+```
+
+**Repository:** [anysearch-ai/anysearch-skill](https://github.com/anysearch-ai/anysearch-skill) · Apache-2.0
+
+</details>
+
 [↑ Back to top](#contents)
 
 ### Marketing details
@@ -2692,6 +3489,83 @@ npx skills add ReScienceLab/opc-skills --skill reddit
 ```
 
 **Repository:** [ReScienceLab/opc-skills](https://github.com/ReScienceLab/opc-skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Instagram Agent Skill</b>: thirteen skills for running an Instagram account</summary>
+
+**Cost:** Free · **Works with:** Claude Code (other agents can paste a single SKILL.md as a mode, with the scripts lost)
+
+Thirteen skills that write Reels, captions, carousels, stories, DMs and plans for an Instagram account, and leave posting to you.
+
+**What it does:** `/ig-reel` drafts three hooks from 26 formulas, scores them and builds a timed beat sheet. `/ig-caption` lints the caption and shows the first 125 characters the feed displays. `/ig-viral` ranks reels by how far each beat its own account's median. `/ig-profile` scores a profile out of 100, and `/ig-human` strips AI wording and invisible characters from drafts. Nothing is posted for you.
+
+**When to use:** when you plan or write content for Instagram, such as "make a reel about X", "write the caption" or "what's working in my niche". Fill in `templates/voice.md` first, since every skill reads it.
+
+> [!WARNING]
+> Five Python scripts (hook scoring, beat timing, caption linting, humanizer, swipe-file builder) run on your machine, on your text only. `/ig-viral` is meant to read pages in your own logged-in browser at human speed and never asks for a password. The repository is new.
+
+**Install**
+
+```bash
+/plugin marketplace add Jakeschincariol/instagram-agent-skill
+/plugin install instagram-agent
+# or copy the skills by hand
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
+```
+
+**Repository:** [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Social Media Research Skills</b>: outliers, comments, competitors and ads</summary>
+
+**Cost:** Free* (the skills are free, but they call the paid ScrapeCreators API with your key) · **Works with:** Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, Windsurf and VS Code
+
+Research workflows for public social data on TikTok, Instagram, YouTube, Reddit, X, LinkedIn and more, each ending in a written report.
+
+**What it does:** finds outlier posts against a creator's own median, mines comments for objections and audience language, analyzes video transcripts, compares competitors, tears down Meta, Google and LinkedIn ads, finds trends and builds influencer prospect lists. Reports cite source URLs.
+
+**When to use:** when you research a niche, a competitor or a product idea from public social posts.
+
+> [!WARNING]
+> Requires an account and API key from ScrapeCreators, set as `SCRAPECREATORS_API_KEY`. The dossier does not state its pricing. The skills run curl calls to that service from your machine and only cover public data.
+
+**Install**
+
+```bash
+npx skills add ScrapeCreators/social-media-research-skills
+export SCRAPECREATORS_API_KEY=sk_...
+```
+
+**Repository:** [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>SEO Skills</b>: SEO workflows that end in repo changes</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex and other tools that read SKILL.md
+
+A pack of 32 SEO and AI-search skills that make changes in your site's repository instead of producing audit reports.
+
+**What it does:** rewrites page titles, refreshes blog posts against the current search results, plans a 30-day push for one money page, fixes internal links and robots rules, builds comparison pages and checks Google Search Console data. `seo-autopilot` keeps its state in an `seo/` folder and runs a daily, weekly and monthly routine.
+
+**When to use:** when you own a site in a code repository and want an agent to handle on-page SEO, content refreshes or AI-search visibility.
+
+> [!WARNING]
+> Some skills use optional third-party services. The Search Console skills use a hosted MCP server run by the author's LinkDR product, and others use Ahrefs or DataForSEO, which have their own accounts and costs. Several skills point to the author's other products.
+
+**Install**
+
+```bash
+npx skills add Illyism/seo-skills
+```
+
+**Repository:** [Illyism/seo-skills](https://github.com/Illyism/seo-skills) · MIT
 
 </details>
 
