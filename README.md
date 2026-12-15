@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins and command-line tools for coding agents s
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**69 entries** · list last changed on 2026-12-15<!-- STATS-END -->
+<!-- STATS-START -->**68 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -815,7 +815,6 @@ Microsoft's official MCP server that gives your agent current Microsoft document
 | [Atlassian MCP Server](https://github.com/atlassian/atlassian-mcp-server) | Jira and Confluence inside your agent | Free* |
 | [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Ready-made CLIs so agents can drive desktop apps | Free |
 | [herdr](https://github.com/herdrdev/herdr) | Run and watch parallel agents in one terminal | Free |
-| [pstack (Claude Code port)](https://github.com/michael-denyer/pstack-claude) | Plan, delegate and verify with subagents | Free |
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
@@ -1251,31 +1250,6 @@ cargo build --release
 ```
 
 **Repository:** [herdrdev/herdr](https://github.com/herdrdev/herdr) · Apache-2.0
-
-</details>
-
-<details>
-<summary><b>pstack (Claude Code port)</b>: workflows for planning, delegating and verifying</summary>
-
-**Cost:** Free · **Works with:** Claude Code, Codex, Pi, GitHub Copilot, OpenCode, Antigravity and others
-
-A port of Lauren Tan's Cursor skill stack, translated for Claude Code and other agents.
-
-**What it does:** `poteto-mode` picks a playbook for the task. For a bug it reproduces the failure, investigates with `how` and `why`, delegates the fix and reruns the failing case. Other skills include `arena` (parallel candidates), `swarm`, `blast-radius`, `interrogate` and `unslop`.
-
-**When to use:** when you want a structured, verified workflow for bugs, features and refactors, with subagents.
-
-> [!WARNING]
-> Adds a session-start hook that runs a script and routes tasks to `poteto-mode`. It overlaps with Superpowers and, through `unslop`, with Humanizer. It is a port of another project and the pack is large, with about 70 skills.
-
-**Install**
-
-```bash
-/plugin marketplace add michael-denyer/pstack-claude
-/plugin install pstack@pstack-claude
-```
-
-**Repository:** [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) · MIT
 
 </details>
 
