@@ -29,6 +29,9 @@ UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slid
 | [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) | Skill | Web performance, Core Web Vitals, a11y and SEO audits | web performance, accessibility, seo | `npx skills add addyosmani/web-quality-skills` | Free |
 | [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Skill | Branded diagrams as HTML and SVG, 54 types | diagrams, svg, architecture docs | `npx skills add cathrynlavery/diagram-design` | Free |
 | [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) | Skill | HTML slide decks, with PowerPoint conversion | slide decks, html, pptx conversion | `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` | Free |
+| [Google DESIGN.md](https://github.com/google-labs-code/design.md) | CLI | Lint and diff DESIGN.md design-system files | design tokens, wcag contrast, ui | `npx @google/design.md lint DESIGN.md` | Free |
+| [Swift Concurrency Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) | Skill | Swift 6 concurrency diagnosis and migration | swift, ios, concurrency, swift 6 | `npx skills@latest add https://github.com/avdlee/swift-concurrency-agent-skill --skill swift-concurrency` | Free |
+| [BAMA](https://github.com/daveebbelaar/bama) | Skill | Build native Mac apps from idea to Dock with SwiftUI | swiftui, macos, native app design | `npx skills@latest add daveebbelaar/bama` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -676,6 +679,75 @@ A skill that creates single-file HTML presentations, from scratch or from an exi
 ```
 
 **Repository:** [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) · MIT
+
+</details>
+
+<details>
+<summary><b>Google DESIGN.md</b>: lint and diff design-system files for agents</summary>
+
+**Cost:** Free · **Works with:** Coding agents in general (the CLI prints JSON)
+
+A format for describing a visual identity to coding agents, plus a CLI that checks it.
+
+**What it does:** a DESIGN.md file combines design tokens (colors, typography, spacing, components) with prose that explains the design. The `lint` command validates the file against the spec, catches broken token references and checks WCAG contrast ratios. The `diff` command compares two versions and reports token changes and regressions. Both return structured JSON.
+
+**When to use:** when you want an agent to build UI from a persistent design system, or when you need to check that a design file is valid and accessible before the agent uses it.
+
+> [!WARNING]
+> Runs a command-line program from npm on your machine. The npm package is published without provenance, and the format is still marked alpha.
+
+**Install**
+
+```bash
+npx @google/design.md lint DESIGN.md
+```
+
+**Repository:** [google-labs-code/design.md](https://github.com/google-labs-code/design.md) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Swift Concurrency Skill</b>: swift 6 concurrency fixes and migration</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other agents that read skills
+
+A skill that helps your agent diagnose Swift concurrency problems and move a codebase to Swift 6.
+
+**What it does:** it first reads Package.swift or the Xcode project to find the language mode, strict concurrency level and default isolation. It then maps each compiler or linter diagnostic to the smallest safe fix, with reference files for actors, Sendable, tasks, Core Data, testing and migration. It warns against blanket @MainActor and unchecked escape hatches.
+
+**When to use:** when you hit data race or isolation errors, flaky async tests or Swift 6 warnings, or want to turn callback code into async/await.
+
+**Install**
+
+```bash
+npx skills@latest add https://github.com/avdlee/swift-concurrency-agent-skill --skill swift-concurrency
+```
+
+**Repository:** [AvdLee/Swift-Concurrency-Agent-Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) · MIT
+
+</details>
+
+<details>
+<summary><b>BAMA</b>: build native Mac apps with Swift and SwiftUI</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI, Copilot and others
+
+21 skills that take a native macOS app from idea to a built, tested app.
+
+**What it does:** covers the full path: research, screenshotting an existing app to clone its screens, user stories, a project scaffold, Swift and SwiftUI code, Mac design rules, app icons, performance work, build checks and tests. Each skill lists checks to confirm a step is done. Type `/bama` and it picks the next skill for your project.
+
+**When to use:** when you want to build or rebuild a Mac app, or to review a SwiftUI app against Mac design rules.
+
+> [!WARNING]
+> Limited to macOS: the README lists macOS 26+ and Swift 6.2 as requirements. The clone skill uses computer use, which needs a Pro or Max plan plus Accessibility and Screen Recording permissions. Skills run build scripts and take screenshots on your machine.
+
+**Install**
+
+```bash
+npx skills@latest add daveebbelaar/bama
+```
+
+**Repository:** [daveebbelaar/bama](https://github.com/daveebbelaar/bama) · MIT
 
 </details>
 

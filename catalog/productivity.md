@@ -21,6 +21,7 @@ Writing, notes, office documents, research, learning and Google Workspace.
 | [Guizang PPT Skill](https://github.com/op7418/guizang-ppt-skill) | Skill | HTML slide decks with a presenter mode | slide decks, html, talks | `npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill` | Free |
 | [Education Agent Skills](https://github.com/GarethManning/education-agent-skills) | Skill | Teaching, curriculum and assessment skills | teaching, curriculum, assessment | `npx skills add GarethManning/education-agent-skills` | Free |
 | [AnySearch](https://github.com/anysearch-ai/anysearch-skill) | Skill | Web, vertical and batch search with page extraction | web search, research, fact checking | `curl -L -o anysearch-skill.zip https://github.com/anysearch-ai/anysearch-skill/archive/refs/tags/v4.0.0.zip` | Free* |
+| [Oh Story](https://github.com/zenstory-ai/oh-story-claudecode) | Skill | Web novel writing: scan, outline, draft, de-AI, covers | web novels, fiction writing, chinese | `npx skills add zenstory-ai/oh-story-claudecode -y -g` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -485,6 +486,30 @@ mv anysearch-skill-4.0.0 ~/.agents/skills/anysearch
 ```
 
 **Repository:** [anysearch-ai/anysearch-skill](https://github.com/anysearch-ai/anysearch-skill) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Oh Story</b>: skills for writing web novels, from chart scan to cover</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex CLI, Google Antigravity, OpenCode, ZCode, OpenClaw, Reasonix
+
+A pack of 14 skills that covers writing long and short web novels, in Chinese, inside your coding agent.
+
+**What it does:** scans bestseller charts, breaks down hit novels, builds outlines and chapter plans, writes chapters, and tracks foreshadowing and character state in files so you can resume in a new session. It also removes AI-sounding prose, reviews drafts, imports an existing book, prepares platform listing text and makes cover prompts or images. It targets Chinese platforms such as Qidian, Fanqie and Jinjiang.
+
+**When to use:** when you write or continue a web novel with an agent. Start with the story skill, which routes your request, and run story-setup once in the writing project.
+
+> [!WARNING]
+> Niche: the skills and the platforms they cover are Chinese-language and web-novel specific. The pack runs Node.js 18+ scripts and, after story-setup, installs hooks and subagents that run commands on your machine and check chapter text as you write. The browser-cdp skill starts Chrome in debug mode, copies cookies and login data from your Chrome profile to reuse your logins, and may end running Chrome processes after you agree. Cover images through the API fallback need your own image API key, which is a paid service. Version updates are installed only after you agree.
+
+**Install**
+
+```bash
+npx skills add zenstory-ai/oh-story-claudecode -y -g
+```
+
+**Repository:** [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) · MIT
 
 </details>
 

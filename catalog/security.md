@@ -7,6 +7,7 @@ Security audits, security review and release hardening.
 | [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Skill | In-depth security audit | security audit, web apps, apis | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` | Free |
 | [BLA](https://github.com/qybaihe/bla) | CLI | Harden releases against AI reverse engineering | release hardening, build output | `npx -y bla-agents@3.10.11 harden .` | Free |
 | [Sentry Skills](https://github.com/getsentry/skills) | Skill | Sentry's security review, bug finding and PR skills | security review, django, pr workflow | `npx skills add getsentry/skills` | Free |
+| [SkillSpector](https://github.com/NVIDIA/SkillSpector) | CLI | Scans agent skills for malicious patterns before install | skill vetting, supply chain, prompt injection | `python -m pip install --upgrade skillspector` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -84,6 +85,30 @@ npx skills add getsentry/skills
 ```
 
 **Repository:** [getsentry/skills](https://github.com/getsentry/skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>SkillSpector</b>: scan agent skills for security risks before installing</summary>
+
+**Cost:** Free* (static scans are free; the optional LLM analysis uses a model provider you configure and pay for) · **Works with:** scans skills and MCP skills for Claude Code, Codex CLI and Gemini CLI; also ships a skill and OpenCode and Pi extensions
+
+NVIDIA's command-line scanner that checks an agent skill for malicious or risky behavior before you install it.
+
+**What it does:** it scans a Git repo, URL, zip, folder or single file against 71 patterns, including prompt injection, data exfiltration, privilege escalation, supply-chain risks and MCP tool poisoning. It gives a 0 to 100 risk score and reports in terminal, JSON, Markdown or SARIF, and supports a baseline file to suppress known findings. The bundled skill-inspector skill pairs the scan with a manual source review.
+
+**When to use:** before installing a skill from a repository you do not know, or to gate skill installs in CI.
+
+> [!WARNING]
+> Runs a Python 3.12 or newer program on your machine and reads the files you point it at. Its source contains detection patterns for things like curl piped to bash and AWS credential paths, which is why a scan of its own code flags them. LLM analysis is optional and sends skill content to the provider you configure, so the skill keeps it off with the no-llm flag unless you ask for it.
+
+**Install**
+
+```bash
+python -m pip install --upgrade skillspector
+```
+
+**Repository:** [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) · Apache-2.0
 
 </details>
 

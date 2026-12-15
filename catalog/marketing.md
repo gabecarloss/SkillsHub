@@ -11,6 +11,8 @@ Marketing copy, SEO, app store optimization and social media.
 | [Instagram Agent Skill](https://github.com/Jakeschincariol/instagram-agent-skill) | Skill | Instagram Reels, captions, carousels and profile plans | instagram, reels, social content | `/plugin marketplace add Jakeschincariol/instagram-agent-skill` | Free |
 | [Social Media Research Skills](https://github.com/ScrapeCreators/social-media-research-skills) | Skill | Social media research: outliers, comments, ads, trends | social media, competitor research, ads | `npx skills add ScrapeCreators/social-media-research-skills` | Free* |
 | [SEO Skills](https://github.com/Illyism/seo-skills) | Skill | SEO and AI-search workflows that change your repo | seo, search console, blog, geo | `npx skills add Illyism/seo-skills` | Free* |
+| [Founder Skill](https://github.com/Jakeschincariol/founder-skill) | Skill | Validate a business idea: buyers, pricing, margins, launch | startups, pricing, unit economics, launch | `/plugin marketplace add Jakeschincariol/founder-skill` | Free |
+| [Digital Marketing Pro](https://github.com/indranilbanerjee/digital-marketing-pro) | Plugin | 164 marketing skills: strategy, SEO, ads, content | marketing, seo, paid ads, agencies | `claude plugin install digital-marketing-pro --marketplace indranilbanerjee/neels-plugins` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -201,6 +203,55 @@ npx skills add Illyism/seo-skills
 ```
 
 **Repository:** [Illyism/seo-skills](https://github.com/Illyism/seo-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Founder Skill</b>: test a business idea before you launch it</summary>
+
+**Cost:** Free · **Works with:** Claude Code (a single SKILL.md can also be pasted into any chat)
+
+Eleven skills that take a business idea through a board review, competitor map, simulated buyer panel, pricing, unit economics, marketing and a launch plan.
+
+**What it does:** each skill reads what the previous one wrote into a founder folder in your project. The consumer panel runs sub-agents as simulated buyers, small Python tools compute a price range and break-even and year-one numbers, and the planner compiles a verdict from those numbers.
+
+**When to use:** when you are deciding whether a product or business idea is worth building, or need pricing, margins and a launch plan before spending money.
+
+> [!WARNING]
+> Runs Python scripts on your machine (Python 3.8 or newer, nothing to pip install). A full buyer panel is 100 sub-agent calls, so try the quick mode first. Simulated buyers tend to be agreeable, so treat the buy rate as an upper bound. Not financial or legal advice. New repository.
+
+**Install**
+
+```bash
+/plugin marketplace add Jakeschincariol/founder-skill
+/plugin install founder-skill@founder-skill
+```
+
+**Repository:** [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Digital Marketing Pro</b>: marketing plugin with 164 skills for SEO, ads and content</summary>
+
+**Cost:** Free* (live ad-platform connectors need your own accounts there) · **Works with:** Claude Code, Codex, Cursor and others
+
+An open-source marketing plugin with 164 skills and 24 specialist agents, built around a saved profile for each brand.
+
+**What it does:** `/digital-marketing-pro:brand-setup` saves a brand's voice, audience, jurisdictions and competitors, and the other skills read it. Commands include `campaign-plan`, `seo-audit`, `content-engine`, `competitor-analysis`, `landing-page-audit` and a pre-publish `check` for claims, brand voice and compliance. `engagement` runs a full 12-part strategy flow for one brand.
+
+**When to use:** for agencies or in-house teams that plan campaigns, audit SEO and landing pages, or draft content for one or several brands.
+
+> [!WARNING]
+> Runs Python scripts (3.10 or newer) and a hook on your machine, and stores brand data under `~/.claude-marketing`. Live writes sent by the plugin need a typed yes and a single-use approval, but writes through connected MCP servers only rely on your host's permission prompt. The README badge says MIT while the repository metadata lists AGPL-3.0, so check the license before using it.
+
+**Install**
+
+```bash
+claude plugin install digital-marketing-pro --marketplace indranilbanerjee/neels-plugins
+```
+
+**Repository:** [indranilbanerjee/digital-marketing-pro](https://github.com/indranilbanerjee/digital-marketing-pro) · AGPL-3.0
 
 </details>
 
