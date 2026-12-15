@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins, CLIs and apps for coding agents such as C
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task. MCP servers, plugins and CLIs give the agent new tools or commands, and apps run alongside it. The [Catalog](#catalog) lists every entry in one row: its type, what it does, what it is good for, the install command and the cost. [Details](#details) has the full notes and caveats for each one. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get a high score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**86 entries** · list last changed on 2026-12-15<!-- STATS-END -->
+<!-- STATS-START -->**85 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -117,7 +117,6 @@ One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the
 | [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | Skill | Blender modeling, rigging, rendering and export checks | blender, 3d, rigging, game assets | `/plugin marketplace add EL4CTEO/blender-skills` | Free |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | CLI | A linked, source-tracked wiki of your repo for agents | large codebases, docs, architecture | `npm install -g openwiki` | Free* |
 | [Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP) | MCP server | Terminal, files and processes for your agent | terminal, files, ssh, dev servers | `claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest` | Free |
-| [Anthony Fu Skills](https://github.com/antfu/skills) | Skill | PR, review and dependency workflows plus Vue stack docs | vue, vite, pnpm, pr review | `pnpx skills add antfu/skills --skill='*'` | Free |
 
 ### AI and machine learning
 
@@ -245,7 +244,7 @@ Some skills solve the same problem. Running two at once duplicates instructions 
 ## By type
 
 <!-- BYTYPE-START -->
-**Skills (59):** [Cloudflare Security Audit](#security) · [Impeccable](#frontend) · [Taste Skill](#frontend) · [Web Design Guidelines](#frontend) · [Apple Design](#frontend) · [Modern Web Guidance](#frontend) · [Hallmark](#frontend) · [Awesome DESIGN.md](#frontend) · [Image to Code](#frontend) · [Three.js Skills](#frontend) · [Expo Skills](#frontend) · [GSAP Skills](#frontend) · [antislop](#frontend) · [Vue Skills](#frontend) · [Anatomy](#frontend) · [Huashu Design](#frontend) · [MiniMax Skills](#frontend) · [Cloudflare Skills](#backend) · [Supabase Agent Skills](#backend) · [MCP Apps Skills](#backend) · [Google Skills](#backend) · [.NET Agent Skills](#code-quality) · [Matt Pocock Skills](#workflow-and-engineering) · [Grilling](#workflow-and-engineering) · [find-skills](#workflow-and-engineering) · [Brainstorming](#workflow-and-engineering) · [Skill Creator](#workflow-and-engineering) · [Prompt Master](#workflow-and-engineering) · [delegate-skills](#workflow-and-engineering) · [Blender Agent Skills](#workflow-and-engineering) · [Anthony Fu Skills](#workflow-and-engineering) · [DeepEval](#ai-and-machine-learning) · [Hugging Face Skills](#ai-and-machine-learning) · [Remotion Skills](#video) · [HyperFrames](#video) · [Lemo-Opuscar](#video) · [FFmpeg Skill](#video) · [Claude Shorts](#video) · [Ghost Editor](#video) · [motion-video-kit](#video) · [Motion Skills](#video) · [Awesome Claude Video Skills](#video) · [Motion Graphics Skills](#video) · [Drama Skills](#video) · [Claude Video](#youtube) · [Baoyu YouTube Transcript](#youtube) · [YouTube Clipper](#youtube) · [YouTube Agent Skill](#youtube) · [Real SFX](#audio) · [Humanizer](#productivity) · [Obsidian Skills](#productivity) · [Document skills](#productivity) · [teach](#productivity) · [last30days](#productivity) · [obsidian-wiki](#productivity) · [Corey Haines Marketing Skills](#marketing) · [Marketing Psychology](#marketing) · [ASO Skills](#marketing) · [OPC Skills](#marketing)
+**Skills (58):** [Cloudflare Security Audit](#security) · [Impeccable](#frontend) · [Taste Skill](#frontend) · [Web Design Guidelines](#frontend) · [Apple Design](#frontend) · [Modern Web Guidance](#frontend) · [Hallmark](#frontend) · [Awesome DESIGN.md](#frontend) · [Image to Code](#frontend) · [Three.js Skills](#frontend) · [Expo Skills](#frontend) · [GSAP Skills](#frontend) · [antislop](#frontend) · [Vue Skills](#frontend) · [Anatomy](#frontend) · [Huashu Design](#frontend) · [MiniMax Skills](#frontend) · [Cloudflare Skills](#backend) · [Supabase Agent Skills](#backend) · [MCP Apps Skills](#backend) · [Google Skills](#backend) · [.NET Agent Skills](#code-quality) · [Matt Pocock Skills](#workflow-and-engineering) · [Grilling](#workflow-and-engineering) · [find-skills](#workflow-and-engineering) · [Brainstorming](#workflow-and-engineering) · [Skill Creator](#workflow-and-engineering) · [Prompt Master](#workflow-and-engineering) · [delegate-skills](#workflow-and-engineering) · [Blender Agent Skills](#workflow-and-engineering) · [DeepEval](#ai-and-machine-learning) · [Hugging Face Skills](#ai-and-machine-learning) · [Remotion Skills](#video) · [HyperFrames](#video) · [Lemo-Opuscar](#video) · [FFmpeg Skill](#video) · [Claude Shorts](#video) · [Ghost Editor](#video) · [motion-video-kit](#video) · [Motion Skills](#video) · [Awesome Claude Video Skills](#video) · [Motion Graphics Skills](#video) · [Drama Skills](#video) · [Claude Video](#youtube) · [Baoyu YouTube Transcript](#youtube) · [YouTube Clipper](#youtube) · [YouTube Agent Skill](#youtube) · [Real SFX](#audio) · [Humanizer](#productivity) · [Obsidian Skills](#productivity) · [Document skills](#productivity) · [teach](#productivity) · [last30days](#productivity) · [obsidian-wiki](#productivity) · [Corey Haines Marketing Skills](#marketing) · [Marketing Psychology](#marketing) · [ASO Skills](#marketing) · [OPC Skills](#marketing)
 
 **MCP servers (9):** [Figma MCP Server Guide](#frontend) · [Context7](#code-quality) · [Microsoft Learn MCP](#code-quality) · [code-review-graph](#code-quality) · [Unreal Engine Skills](#workflow-and-engineering) · [Atlassian MCP Server](#workflow-and-engineering) · [Desktop Commander](#workflow-and-engineering) · [Exa MCP Server](#productivity) · [kordoc](#productivity)
 
@@ -1662,30 +1661,6 @@ claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-co
 ```
 
 **Repository:** [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) · MIT
-
-</details>
-
-<details>
-<summary><b>Anthony Fu Skills</b>: PR, review and dependency workflows plus Vue ecosystem docs</summary>
-
-**Cost:** Free · **Works with:** agents that support Agent Skills, installed with the skills CLI
-
-Anthony Fu's skills for opening and reviewing PRs, triaging issues and upgrading dependencies, plus documentation skills for the Vue ecosystem.
-
-**What it does:** `antfu-create-pr` writes a Conventional Commits title and an evidence-based body, and attaches before and after screenshots for UI changes. `antfu-review` reviews PRs in isolated worktrees, `antfu-issue-triage` finds duplicates and fixed issues, `antfu-simplify` trims a change down to what is proven needed, and `antfu-upgrade-deps` migrates major versions with taze. The docs skills cover Vue, Nuxt, Pinia, Vite, VitePress, Vitest, UnoCSS, Nitro and pnpm, generated from each project's official documentation.
-
-**When to use:** when you want a consistent PR and review process, or when an agent works in a JavaScript or TypeScript project on this stack. `antfu-query` overlaps with Grilling.
-
-> [!WARNING]
-> The `antfu` skill is opinionated: it expects pnpm, his ESLint config and a `ci` script before every commit. Several skills run `gh` and git commands that push branches, open or close PRs and add labels. `antfu-repo-security` audits GitHub repository and organization settings.
-
-**Install**
-
-```bash
-pnpx skills add antfu/skills --skill='*'
-```
-
-**Repository:** [antfu/skills](https://github.com/antfu/skills) · MIT
 
 </details>
 
