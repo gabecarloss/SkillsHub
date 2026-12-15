@@ -1,19 +1,19 @@
 # SkillsHub
 
-The best skills, MCP servers, plugins and command-line tools for coding agents such as Claude Code, Codex and Cursor, in one place and updated every week. Every entry meets the same bar for adoption, quality and security.
+The best skills, MCP servers, plugins, CLIs and apps for coding agents such as Claude Code, Codex and Cursor, in one place and updated every week. Every entry meets the same bar for adoption, quality and security.
 
-A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. MCP servers, plugins and CLIs give the agent new tools or commands; they run code on your machine, so each entry says what it runs. Entries are grouped by category, and each one gives the install command, the cost and the known caveats. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
+A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task. MCP servers, plugins and CLIs give the agent new tools or commands, and apps run alongside it. The [Catalog](#catalog) lists every entry in one row: its type, what it does, what it is good for, the install command and the cost. [Details](#details) has the full notes and caveats for each one. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get a high score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
 <!-- STATS-START -->**86 entries** · list last changed on 2026-12-15<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
 
+> [!TIP]
+> **For AI agents:** to suggest tools for a project, read the [Catalog](#catalog), one row per entry. Match the project's stack and current tasks against the **Good for** column, recommend only the few entries that clearly fit, give the command from the **Install** column, and do not recommend two entries listed together in [Pick one, not both](#pick-one-not-both). Each entry's notes and caveats are under [Details](#details).
+
 ## Contents
 
-- [Quick start](#quick-start)
-- [Find a skill by goal](#find-a-skill-by-goal)
-- [Pick one, not both](#pick-one-not-both)
 - [Catalog](#catalog)
    - [🔒 Security](#security)
    - [🎨 Frontend](#frontend)
@@ -28,18 +28,169 @@ A **skill** is a package of instructions, sometimes with scripts, that teaches a
    - [📝 Productivity](#productivity)
    - [📣 Marketing](#marketing)
    - [📦 Complete kits](#complete-kits)
+- [Find by goal](#find-by-goal)
+- [Pick one, not both](#pick-one-not-both)
+- [By type](#by-type)
+- [Details](#details)
 - [Installing skills](#installing-skills)
 - [How entries are chosen](#how-entries-are-chosen)
 
-## Quick start
+## Catalog
 
-1. **Find a skill.** If you know the task, start with [Find a skill by goal](#find-a-skill-by-goal). To browse by area, open the [Catalog](#catalog).
-2. **Read the entry.** Expand the entry below its category table. The cost says whether anything is paid, and the notes say what can go wrong.
-3. **Install with the command in the entry.** First time? See [Installing skills](#installing-skills).
-4. **Avoid installing two skills that do the same job.** Check [Pick one, not both](#pick-one-not-both).
+One row per entry. **Type** is Skill, MCP server, Plugin, CLI or App. `*` in the Cost column means optional paid parts or restrictions, explained under [Details](#details).
 
+### Security
 
-## Find a skill by goal
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Skill | In-depth security audit | security audit, web apps, apis | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` | Free |
+| [BLA](https://github.com/qybaihe/bla) | CLI | Harden releases against AI reverse engineering | release hardening, build output | `npx -y bla-agents@3.10.11 harden .` | Free |
+
+### Frontend
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Skill | Review and refine UI design | ui design, css, ui review | `npx skills add pbakaus/impeccable` | Free |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Skill | Premium UI that does not look AI-made | landing pages, ui design, react | `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"` | Free |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Skill | Review UI against best practices | ui review, accessibility, forms | `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` | Free |
+| [Apple Design](https://github.com/emilkowalski/skills) | Skill | Fluid, Apple-style interfaces and animations on the web | css, web animation, gestures | `npx skills add https://github.com/emilkowalski/skills --skill apple-design` | Free |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Skill | Current native web APIs, with per-browser support | html, css, javascript, web apis | `/plugin marketplace add GoogleChrome/modern-web-guidance` | Free |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Skill | Generate UI that does not look AI-made | ui design, landing pages, themes | `npx skills add nutlope/hallmark` | Free |
+| [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Skill | Ready-made design systems for the agent to follow | design systems, ui, landing pages | — | Free |
+| [Image to Code](https://github.com/Leonxlnx/taste-skill) | Skill | Generates a design image first, then the code | landing pages, frontend, image gen | `npx skills add https://github.com/Leonxlnx/taste-skill --skill image-to-code` | Free* |
+| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Skill | Correct 3D code | three.js, 3d, shaders, webgl | — | Free |
+| [Expo Skills](https://github.com/expo/skills) | Skill | Expo and React Native apps, from code to EAS | expo, react native, eas, mobile | `npx skills@latest add expo/skills --skill '*'` | Free* |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | Skill | Correct GSAP animations, ScrollTrigger and React cleanup | gsap, animation, react, vue | `npx skills add https://github.com/greensock/gsap-skills` | Free |
+| [antislop](https://github.com/miqdadbadjuber/anti-slop) | Skill | Removes generic AI patterns from UI, copy and code | ui, copywriting, code comments | `npx skills add miqdadbadjuber/anti-slop` | Free |
+| [Vue Skills](https://github.com/vuejs-ai/skills) | Skill | Vue 3, Router, Pinia and testing best practices | vue, nuxt, pinia, vitest | `npx skills add vuejs-ai/skills` | Free |
+| [Figma MCP Server Guide](https://github.com/figma/mcp-server-guide) | MCP server | Figma designs to code and back, with skills and MCP | figma, design to code, design systems | `claude plugin install figma@claude-plugins-official` | Free* |
+| [Anatomy](https://github.com/wheresryan22/anatomy) | Skill | Interactive isometric figures that explain ideas | diagrams, svg, docs illustrations | `npx skills add wheresryan22/anatomy -g` | Free |
+| [Huashu Design](https://github.com/alchaincyf/huashu-design) | Skill | Prototypes, decks and animations from three design options | prototypes, slide decks, animation | `npx skills add alchaincyf/huashu-design` | Free* |
+| [MiniMax Skills](https://github.com/MiniMax-AI/skills) | Skill | Frontend, mobile, shader and Office document skills | mobile, shaders, office documents | `claude plugin marketplace add https://github.com/MiniMax-AI/skills` | Free* |
+
+### Backend
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Cloudflare Skills](https://github.com/cloudflare/skills) | Skill | Build and run apps on Cloudflare (Workers and more) | cloudflare, workers, durable objects | `npx skills add https://github.com/cloudflare/skills` | Free* |
+| [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Skill | Auth, RLS and Postgres on Supabase without the usual traps | postgres, supabase, auth, rls | `npx skills add supabase/agent-skills` | Free |
+| [MCP Apps Skills](https://github.com/modelcontextprotocol/ext-apps) | Skill | Interactive UIs for MCP tools, built by the agent | mcp servers, mcp apps, ui | `/plugin marketplace add modelcontextprotocol/ext-apps` | Free |
+| [Stripe Plugin](https://github.com/stripe/ai) | Plugin | Stripe payments, billing and Connect with current best practices | stripe, payments, subscriptions | `claude plugin install stripe@claude-plugins-official` | Free* |
+| [Google Skills](https://github.com/google/skills) | Skill | Official skills for Google Cloud and Google products | google cloud, gcloud, bigquery, gke | `npx skills add google/skills` | Free* |
+
+### Testing
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Playwright CLI](https://github.com/microsoft/playwright-cli) | CLI | The agent drives a browser to test | browser testing, e2e, playwright | `npm install -g @playwright/cli` | Free |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | CLI | The agent drives a browser (fast, written in Rust) | browser testing, e2e, scraping | `npm i -g agent-browser && agent-browser install` | Free* |
+| [OpenCLI](https://github.com/jackwener/OpenCLI) | CLI | Drive your logged-in Chrome and 170+ sites from the agent | browser automation, chrome, scraping | `npm install -g @jackwener/opencli` | Free |
+
+### Code quality
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Plugin | Less unnecessary code | any project, less code, code review | `/plugin marketplace add DietrichGebert/ponytail` | Free |
+| [Context7](https://github.com/upstash/context7) | MCP server | Current library docs, no invented APIs | library docs, any stack, apis | `npx ctx7 setup --claude` | Free |
+| [.NET Agent Skills](https://github.com/dotnet/skills) | Skill | C# and .NET refactoring, builds, tests and upgrades | c#, .net, asp.net core, ef core | `/plugin marketplace add dotnet/skills` | Free |
+| [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | MCP server | Official Microsoft docs and code samples for the agent | azure, .net, microsoft docs | `/plugin install microsoft-docs@claude-plugins-official` | Free |
+| [code-review-graph](https://github.com/tirth8205/code-review-graph) | MCP server | Local code graph for reviews and impact analysis | code review, large codebases, refactor | `uv tool install code-review-graph` | Free |
+
+### Workflow and engineering
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | Skill | TDD, diagnosis, PRD | any project, tdd, debugging, prd | `npx skills@latest add mattpocock/skills` | Free |
+| [Grilling](https://github.com/mattpocock/skills) | Skill | The agent questions you before coding | any project, planning, adr | `npx skills@latest add mattpocock/skills --skill=grill-with-docs --skill=grilling --skill=domain-modeling` | Free |
+| [find-skills](https://github.com/vercel-labs/skills) | Skill | The agent finds and installs skills for you | any project, skill discovery | `npx skills add vercel-labs/skills --skill find-skills` | Free |
+| [Superpowers](https://github.com/obra/superpowers) | Plugin | A complete engineering process | any project, tdd, planning, review | `/plugin install superpowers@claude-plugins-official` | Free |
+| [Brainstorming](https://github.com/obra/superpowers) | Skill | A design you approve before any code | any project, planning, specs | `npx skills add https://github.com/obra/superpowers --skill brainstorming --skill writing-plans` | Free |
+| [Skill Creator](https://github.com/anthropics/claude-plugins-official) | Skill | Create, test and improve your own skills | agent skills, evals, authoring | `/plugin install skill-creator@claude-plugins-official` | Free |
+| [Prompt Master](https://github.com/nidhinjs/prompt-master) | Skill | Turns loose ideas into a ready prompt for any AI tool | prompting, any ai tool | `git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master` | Free |
+| [Graphify](https://github.com/safishamsi/graphify) | CLI | A map of the codebase | large codebases, architecture map | `uv tool install graphifyy` | Free* |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Plugin | Memory across agent sessions | any project, session memory | `/plugin marketplace add thedotmack/claude-mem` | Free* |
+| [Unreal Engine Skills](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | MCP server | Drive Unreal Editor from the agent via MCP | unreal engine, game dev, blueprints | `/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official` | Free |
+| [delegate-skills](https://github.com/amElnagdy/delegate-skills) | Skill | Hand tasks to another agent CLI, review, then commit | multi-agent, codex, delegation | `npx skills add amElnagdy/delegate-skills` | Free* |
+| [Atlassian MCP Server](https://github.com/atlassian/atlassian-mcp-server) | MCP server | Jira and Confluence inside your agent | jira, confluence, project tracking | `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp` | Free* |
+| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | CLI | Ready-made CLIs so agents can drive desktop apps | desktop apps, blender, gimp, office | `npx skills add HKUDS/CLI-Anything --skill cli-hub-meta-skill -g -y` | Free |
+| [herdr](https://github.com/herdrdev/herdr) | App | Run and watch parallel agents in one terminal | parallel agents, terminal, ssh | `git clone https://github.com/herdrdev/herdr` | Free |
+| [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | Skill | Blender modeling, rigging, rendering and export checks | blender, 3d, rigging, game assets | `/plugin marketplace add EL4CTEO/blender-skills` | Free |
+| [OpenWiki](https://github.com/langchain-ai/openwiki) | CLI | A linked, source-tracked wiki of your repo for agents | large codebases, docs, architecture | `npm install -g openwiki` | Free* |
+| [Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP) | MCP server | Terminal, files and processes for your agent | terminal, files, ssh, dev servers | `claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest` | Free |
+| [Anthony Fu Skills](https://github.com/antfu/skills) | Skill | PR, review and dependency workflows plus Vue stack docs | vue, vite, pnpm, pr review | `pnpx skills add antfu/skills --skill='*'` | Free |
+
+### AI and machine learning
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [DeepEval](https://github.com/confident-ai/deepeval) | Skill | Evals for chatbots, RAG and agents in Python | python, evals, rag, agents | `/plugin install deepeval@claude-plugins-official` | Free* |
+| [Hugging Face Skills](https://github.com/huggingface/skills) | Skill | Models, datasets, Spaces and training on Hugging Face | hugging face, ml training, datasets | `/plugin marketplace add huggingface/skills` | Free* |
+
+### Video
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Remotion Skills](https://github.com/remotion-dev/skills) | Skill | Video with React | video, react, remotion | `npx skills add remotion-dev/skills` | Free* |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | Skill | Video with HTML | video, html, gsap | `npx skills add heygen-com/hyperframes` | Free* |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Skill | Short films made only with code, in dozens of styles | video, short films, canvas, webgl | `claude plugin marketplace add lemomo-ai/lemo-opuscar` | Free |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Skill | Local editing with FFmpeg | video editing, ffmpeg, captions | `npx ffmpeg-skill` | Free |
+| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Skill | Clips from long videos | video clips, shorts, podcasts | `git clone https://github.com/AgriciDaniel/claude-shorts.git` | Free* |
+| [explainroo](https://github.com/vincentsch/explainroo) | CLI | Narrated explainer videos | explainer videos, tutorials, demos | — | Free* |
+| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Skill | Talking-head reels (Mac) | video, reels, talking head, mac | `git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor` | Free* |
+| [motion-video-kit](https://github.com/echris6/motion-video-kit) | Skill | Commercials for businesses | video ads, gsap, three.js | `git clone https://github.com/echris6/motion-video-kit.git` | Free* |
+| [Motion Skills](https://github.com/iart-ai/motion-skills) | Skill | Packs by type of video | video, reels, ads, data animation | `npx skills add iart-ai/data-animation-skills` | Free* |
+| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Skill | Index of video skills | video skills, discovery | — | Free |
+| [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills) | Skill | Launch videos, charts and Reels built in code | motion graphics, video, charts | `npx skills add charlie947/motion-graphics-skills` | Free |
+| [Drama Skills](https://github.com/zenstory-ai/drama-skills) | Skill | AI short dramas from idea to final cut | video, short dramas, scripts | `npx skills add zenstory-ai/drama-skills -y -g` | Free* |
+
+### YouTube
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Claude Video](https://github.com/bradautomates/claude-video) | Skill | The agent watches any video: frames and transcript | video analysis, youtube, transcripts | `/plugin marketplace add bradautomates/claude-video` | Free* |
+| [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Skill | Transcript in full sentences, with chapters and speakers | youtube, transcripts, summaries | `npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript` | Free |
+| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Skill | Captioned clips from long videos | youtube, clips, subtitles | `npx skills add https://github.com/op7418/Youtube-clipper-skill` | Free |
+| [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Skill | Script, title, retention and more for your channel | youtube, scripts, titles, retention | `git clone https://github.com/Jakeschincariol/youtube-agent-skill.git` | Free |
+
+### Audio
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Earshot](https://github.com/Leonxlnx/earshot) | CLI | Sound effects from text | sound effects, games, video, ui | `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"` | Free |
+| [Real SFX](https://github.com/Leonxlnx/earshot) | Skill | Realistic soundtracks | video soundtracks, audio mixing | — | Free |
+
+### Productivity
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Humanizer](https://github.com/blader/humanizer) | Skill | Removes the "AI feel" from text | writing, copy editing, docs | `/plugin marketplace add blader/humanizer` | Free |
+| [Obsidian Skills](https://github.com/kepano/obsidian-skills) | Skill | The agent reads and writes in your Obsidian vault | obsidian, notes, markdown | `claude plugin marketplace add obsidianmd/obsidian-skills` | Free |
+| [Document skills](https://github.com/anthropics/skills) | Skill | Read and create real PDF, Word, PowerPoint and Excel files | pdf, docx, pptx, xlsx | `/plugin marketplace add anthropics/skills` | Free |
+| [teach](https://github.com/mattpocock/skills) | Skill | The agent teaches you a topic over several sessions | learning, tutoring, any topic | `npx skills@latest add mattpocock/skills --skill=teach` | Free |
+| [last30days](https://github.com/mvanhorn/last30days-skill) | Skill | What people said about a topic in the last 30 days | research, trends, social media | `/plugin marketplace add mvanhorn/last30days-skill` | Free* |
+| [Exa MCP Server](https://github.com/exa-labs/exa-mcp-server) | MCP server | Web search and page fetching for agents | web search, research, current facts | `claude plugin install exa@claude-plugins-official` | Free* |
+| [obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) | Skill | A cited, linked Obsidian wiki the agent maintains | obsidian, knowledge base, memory | `/plugin marketplace add Ar9av/obsidian-wiki` | Free |
+| [Google Workspace CLI (gws)](https://github.com/googleworkspace/cli) | CLI | Gmail, Drive, Calendar and Sheets from the terminal | gmail, google drive, calendar, sheets | `npm install -g @googleworkspace/cli` | Free |
+| [kordoc](https://github.com/chrisryugj/kordoc) | MCP server | Read and write Korean HWP and HWPX documents | korean docs, hwp, pdf, ocr | `npx -y kordoc@latest setup` | Free |
+| [career-ops](https://github.com/career-ops-hq/career-ops) | App | Scans job boards, scores listings, tailors your CV | job search, cv, cover letters | `npx @santifer/career-ops init` | Free |
+| [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) | Plugin | Role-based plugins for engineering, data, design and more | engineering, data, design, sales | `claude plugin marketplace add anthropics/knowledge-work-plugins` | Free* |
+
+### Marketing
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | Skill | A pack of dozens of marketing skills | marketing, saas, seo, copywriting | `npx skills add coreyhaines31/marketingskills` | Free |
+| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Skill | Psychology and biases applied to marketing | marketing, copywriting, pricing | `npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology` | Free |
+| [ASO Skills](https://github.com/appeeky/aso-skills) | Skill | ASO audits, keywords and store metadata | mobile apps, aso, app store | `npx skills add appeeky/aso-skills` | Free* |
+| [OPC Skills](https://github.com/ReScienceLab/opc-skills) | Skill | SEO, demand research, domains and logos for solo founders | seo, solo founders, logos, research | `npx skills add ReScienceLab/opc-skills` | Free* |
+
+### Complete kits
+
+| Name | Type | What it does | Good for | Install | Cost |
+|---|---|---|---|---|---|
+| [ECC](https://github.com/affaan-m/ECC) | Plugin | A complete agent system | any project, full agent setup | `/plugin marketplace add https://github.com/affaan-m/ECC` | Free |
+
+## Find by goal
 
 | I want to… | Use |
 |---|---|
@@ -91,16 +242,25 @@ Some skills solve the same problem. Running two at once duplicates instructions 
 | **Base for video** | Remotion · HyperFrames | **Remotion**: React, but companies above a certain size pay for a license. **HyperFrames**: HTML, no charge for companies. |
 | **Clips for Shorts** | Claude Shorts · YouTube Clipper | **Claude Shorts**: scores the segments and works better for Portuguese-language content. **YouTube Clipper**: more widely used, but its instructions are in Chinese and its bilingual subtitles are Chinese–English. |
 
-## Catalog
+## By type
 
-Each category has an overview table and one expandable entry per skill. `*` in the Cost column means optional paid parts or restrictions, explained in the entry.
+<!-- BYTYPE-START -->
+**Skills (59):** [Cloudflare Security Audit](#security) · [Impeccable](#frontend) · [Taste Skill](#frontend) · [Web Design Guidelines](#frontend) · [Apple Design](#frontend) · [Modern Web Guidance](#frontend) · [Hallmark](#frontend) · [Awesome DESIGN.md](#frontend) · [Image to Code](#frontend) · [Three.js Skills](#frontend) · [Expo Skills](#frontend) · [GSAP Skills](#frontend) · [antislop](#frontend) · [Vue Skills](#frontend) · [Anatomy](#frontend) · [Huashu Design](#frontend) · [MiniMax Skills](#frontend) · [Cloudflare Skills](#backend) · [Supabase Agent Skills](#backend) · [MCP Apps Skills](#backend) · [Google Skills](#backend) · [.NET Agent Skills](#code-quality) · [Matt Pocock Skills](#workflow-and-engineering) · [Grilling](#workflow-and-engineering) · [find-skills](#workflow-and-engineering) · [Brainstorming](#workflow-and-engineering) · [Skill Creator](#workflow-and-engineering) · [Prompt Master](#workflow-and-engineering) · [delegate-skills](#workflow-and-engineering) · [Blender Agent Skills](#workflow-and-engineering) · [Anthony Fu Skills](#workflow-and-engineering) · [DeepEval](#ai-and-machine-learning) · [Hugging Face Skills](#ai-and-machine-learning) · [Remotion Skills](#video) · [HyperFrames](#video) · [Lemo-Opuscar](#video) · [FFmpeg Skill](#video) · [Claude Shorts](#video) · [Ghost Editor](#video) · [motion-video-kit](#video) · [Motion Skills](#video) · [Awesome Claude Video Skills](#video) · [Motion Graphics Skills](#video) · [Drama Skills](#video) · [Claude Video](#youtube) · [Baoyu YouTube Transcript](#youtube) · [YouTube Clipper](#youtube) · [YouTube Agent Skill](#youtube) · [Real SFX](#audio) · [Humanizer](#productivity) · [Obsidian Skills](#productivity) · [Document skills](#productivity) · [teach](#productivity) · [last30days](#productivity) · [obsidian-wiki](#productivity) · [Corey Haines Marketing Skills](#marketing) · [Marketing Psychology](#marketing) · [ASO Skills](#marketing) · [OPC Skills](#marketing)
 
-## Security
+**MCP servers (9):** [Figma MCP Server Guide](#frontend) · [Context7](#code-quality) · [Microsoft Learn MCP](#code-quality) · [code-review-graph](#code-quality) · [Unreal Engine Skills](#workflow-and-engineering) · [Atlassian MCP Server](#workflow-and-engineering) · [Desktop Commander](#workflow-and-engineering) · [Exa MCP Server](#productivity) · [kordoc](#productivity)
 
-| Name | What it does | Cost |
-|---|---|---|
-| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | In-depth security audit | Free |
-| [BLA](https://github.com/qybaihe/bla) | Harden releases against AI reverse engineering | Free |
+**Plugins (6):** [Stripe Plugin](#backend) · [Ponytail](#code-quality) · [Superpowers](#workflow-and-engineering) · [claude-mem](#workflow-and-engineering) · [Knowledge Work Plugins](#productivity) · [ECC](#complete-kits)
+
+**CLIs (10):** [BLA](#security) · [Playwright CLI](#testing) · [agent-browser](#testing) · [OpenCLI](#testing) · [Graphify](#workflow-and-engineering) · [CLI-Anything](#workflow-and-engineering) · [OpenWiki](#workflow-and-engineering) · [explainroo](#video) · [Earshot](#audio) · [Google Workspace CLI (gws)](#productivity)
+
+**Apps (2):** [herdr](#workflow-and-engineering) · [career-ops](#productivity)
+<!-- BYTYPE-END -->
+
+## Details
+
+The full notes for each entry, by category, in the same order as the Catalog.
+
+### Security details
 
 <details>
 <summary><b>Cloudflare Security Audit</b>: in-depth security audit</summary>
@@ -153,27 +313,7 @@ npx -y bla-agents@3.10.11 harden .
 
 [↑ Back to top](#contents)
 
-## Frontend
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Impeccable](https://github.com/pbakaus/impeccable) | Review and refine UI design | Free |
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Premium UI that does not look AI-made | Free |
-| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Review UI against best practices | Free |
-| [Apple Design](https://github.com/emilkowalski/skills) | Fluid, Apple-style interfaces and animations on the web | Free |
-| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Current native web APIs, with per-browser support | Free |
-| [Hallmark](https://github.com/Nutlope/hallmark) | Generate UI that does not look AI-made | Free |
-| [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Ready-made design systems for the agent to follow | Free |
-| [Image to Code](https://github.com/Leonxlnx/taste-skill) | Generates a design image first, then the code | Free* |
-| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free |
-| [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* |
-| [GSAP Skills](https://github.com/greensock/gsap-skills) | Correct GSAP animations, ScrollTrigger and React cleanup | Free |
-| [antislop](https://github.com/miqdadbadjuber/anti-slop) | Removes generic AI patterns from UI, copy and code | Free |
-| [Vue Skills](https://github.com/vuejs-ai/skills) | Vue 3, Router, Pinia and testing best practices | Free |
-| [Figma MCP Server Guide](https://github.com/figma/mcp-server-guide) | Figma designs to code and back, with skills and MCP | Free* |
-| [Anatomy](https://github.com/wheresryan22/anatomy) | Interactive isometric figures that explain ideas | Free |
-| [Huashu Design](https://github.com/alchaincyf/huashu-design) | Prototypes, decks and animations from three design options | Free* |
-| [MiniMax Skills](https://github.com/MiniMax-AI/skills) | Frontend, mobile, shader and Office document skills | Free* |
+### Frontend details
 
 <details>
 <summary><b>Impeccable</b>: review and refine UI design</summary>
@@ -627,15 +767,7 @@ claude plugin install minimax-skills
 
 [↑ Back to top](#contents)
 
-## Backend
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Cloudflare Skills](https://github.com/cloudflare/skills) | Build and run apps on Cloudflare (Workers and more) | Free* |
-| [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Auth, RLS and Postgres on Supabase without the usual traps | Free |
-| [MCP Apps Skills](https://github.com/modelcontextprotocol/ext-apps) | Interactive UIs for MCP tools, built by the agent | Free |
-| [Stripe Plugin](https://github.com/stripe/ai) | Stripe payments, billing and Connect with current best practices | Free* |
-| [Google Skills](https://github.com/google/skills) | Official skills for Google Cloud and Google products | Free* |
+### Backend details
 
 <details>
 <summary><b>Cloudflare Skills</b>: build and run apps on Cloudflare</summary>
@@ -767,13 +899,7 @@ npx skills add google/skills
 
 [↑ Back to top](#contents)
 
-## Testing
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Playwright CLI](https://github.com/microsoft/playwright-cli) | The agent drives a browser to test | Free |
-| [agent-browser](https://github.com/vercel-labs/agent-browser) | The agent drives a browser (fast, written in Rust) | Free* |
-| [OpenCLI](https://github.com/jackwener/OpenCLI) | Drive your logged-in Chrome and 170+ sites from the agent | Free |
+### Testing details
 
 > [!TIP]
 > **agent-browser** and **Playwright CLI** do almost the same job. Pick one.
@@ -864,15 +990,7 @@ opencli doctor   # checks the connection to Chrome
 
 [↑ Back to top](#contents)
 
-## Code quality
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Less unnecessary code | Free |
-| [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free |
-| [.NET Agent Skills](https://github.com/dotnet/skills) | C# and .NET refactoring, builds, tests and upgrades | Free |
-| [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | Official Microsoft docs and code samples for the agent | Free |
-| [code-review-graph](https://github.com/tirth8205/code-review-graph) | Local code graph for reviews and impact analysis | Free |
+### Code quality details
 
 <details>
 <summary><b>Ponytail</b>: less unnecessary code</summary>
@@ -1032,28 +1150,7 @@ code-review-graph build                # parse the codebase
 
 [↑ Back to top](#contents)
 
-## Workflow and engineering
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Matt Pocock Skills](https://github.com/mattpocock/skills) | TDD, diagnosis, PRD | Free |
-| [Grilling](https://github.com/mattpocock/skills) | The agent questions you before coding | Free |
-| [find-skills](https://github.com/vercel-labs/skills) | The agent finds and installs skills for you | Free |
-| [Superpowers](https://github.com/obra/superpowers) | A complete engineering process | Free |
-| [Brainstorming](https://github.com/obra/superpowers) | A design you approve before any code | Free |
-| [Skill Creator](https://github.com/anthropics/claude-plugins-official) | Create, test and improve your own skills | Free |
-| [Prompt Master](https://github.com/nidhinjs/prompt-master) | Turns loose ideas into a ready prompt for any AI tool | Free |
-| [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* |
-| [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* |
-| [Unreal Engine Skills](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | Drive Unreal Editor from the agent via MCP | Free |
-| [delegate-skills](https://github.com/amElnagdy/delegate-skills) | Hand tasks to another agent CLI, review, then commit | Free* |
-| [Atlassian MCP Server](https://github.com/atlassian/atlassian-mcp-server) | Jira and Confluence inside your agent | Free* |
-| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Ready-made CLIs so agents can drive desktop apps | Free |
-| [herdr](https://github.com/herdrdev/herdr) | Run and watch parallel agents in one terminal | Free |
-| [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | Blender modeling, rigging, rendering and export checks | Free |
-| [OpenWiki](https://github.com/langchain-ai/openwiki) | A linked, source-tracked wiki of your repo for agents | Free* |
-| [Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Terminal, files and processes for your agent | Free |
-| [Anthony Fu Skills](https://github.com/antfu/skills) | PR, review and dependency workflows plus Vue stack docs | Free |
+### Workflow and engineering details
 
 <details>
 <summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
@@ -1594,12 +1691,7 @@ pnpx skills add antfu/skills --skill='*'
 
 [↑ Back to top](#contents)
 
-## AI and machine learning
-
-| Name | What it does | Cost |
-|---|---|---|
-| [DeepEval](https://github.com/confident-ai/deepeval) | Evals for chatbots, RAG and agents in Python | Free* |
-| [Hugging Face Skills](https://github.com/huggingface/skills) | Models, datasets, Spaces and training on Hugging Face | Free* |
+### AI and machine learning details
 
 <details>
 <summary><b>DeepEval</b>: evals for chatbots, RAG and agents</summary>
@@ -1679,22 +1771,7 @@ npx skills add huggingface/skills --skill hf-cli
 
 [↑ Back to top](#contents)
 
-## Video
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Remotion Skills](https://github.com/remotion-dev/skills) | Video with React | Free* |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | Video with HTML | Free* |
-| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Short films made only with code, in dozens of styles | Free |
-| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Local editing with FFmpeg | Free |
-| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Clips from long videos | Free* |
-| [explainroo](https://github.com/vincentsch/explainroo) | Narrated explainer videos | Free* |
-| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Talking-head reels (Mac) | Free* |
-| [motion-video-kit](https://github.com/echris6/motion-video-kit) | Commercials for businesses | Free* |
-| [Motion Skills](https://github.com/iart-ai/motion-skills) | Packs by type of video | Free* |
-| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Index of video skills | Free |
-| [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills) | Launch videos, charts and Reels built in code | Free |
-| [Drama Skills](https://github.com/zenstory-ai/drama-skills) | AI short dramas from idea to final cut | Free* |
+### Video details
 
 > [!TIP]
 > For video made with code, pick a base, **Remotion** or **HyperFrames**, and try the other skills on top of it.
@@ -1989,14 +2066,7 @@ npx skills add zenstory-ai/drama-skills -y -g
 
 [↑ Back to top](#contents)
 
-## YouTube
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Claude Video](https://github.com/bradautomates/claude-video) | The agent watches any video: frames and transcript | Free* |
-| [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Transcript in full sentences, with chapters and speakers | Free |
-| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Captioned clips from long videos | Free |
-| [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Script, title, retention and more for your channel | Free |
+### YouTube details
 
 > [!TIP]
 > - **Understanding videos:** use **Baoyu YouTube Transcript** when only the speech matters, because it is cheaper. Use **Claude Video** when the visuals matter (editing, thumbnail, what is on screen).
@@ -2176,12 +2246,7 @@ Then open a new Claude Code session.
 
 [↑ Back to top](#contents)
 
-## Audio
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Earshot](https://github.com/Leonxlnx/earshot) | Sound effects from text | Free |
-| [Real SFX](https://github.com/Leonxlnx/earshot) | Realistic soundtracks | Free |
+### Audio details
 
 <details>
 <summary><b>Earshot</b>: sound effects from text</summary>
@@ -2229,21 +2294,7 @@ Realistic soundtracks for videos made with code, built from real licensed record
 
 [↑ Back to top](#contents)
 
-## Productivity
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Humanizer](https://github.com/blader/humanizer) | Removes the "AI feel" from text | Free |
-| [Obsidian Skills](https://github.com/kepano/obsidian-skills) | The agent reads and writes in your Obsidian vault | Free |
-| [Document skills](https://github.com/anthropics/skills) | Read and create real PDF, Word, PowerPoint and Excel files | Free |
-| [teach](https://github.com/mattpocock/skills) | The agent teaches you a topic over several sessions | Free |
-| [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* |
-| [Exa MCP Server](https://github.com/exa-labs/exa-mcp-server) | Web search and page fetching for agents | Free* |
-| [obsidian-wiki](https://github.com/Ar9av/obsidian-wiki) | A cited, linked Obsidian wiki the agent maintains | Free |
-| [Google Workspace CLI (gws)](https://github.com/googleworkspace/cli) | Gmail, Drive, Calendar and Sheets from the terminal | Free |
-| [kordoc](https://github.com/chrisryugj/kordoc) | Read and write Korean HWP and HWPX documents | Free |
-| [career-ops](https://github.com/career-ops-hq/career-ops) | Scans job boards, scores listings, tailors your CV | Free |
-| [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) | Role-based plugins for engineering, data, design and more | Free* |
+### Productivity details
 
 <details>
 <summary><b>Humanizer</b>: removes the "AI feel" from text</summary>
@@ -2558,14 +2609,7 @@ claude plugin install sales@knowledge-work-plugins   # replace sales with any pl
 
 [↑ Back to top](#contents)
 
-## Marketing
-
-| Name | What it does | Cost |
-|---|---|---|
-| [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free |
-| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free |
-| [ASO Skills](https://github.com/appeeky/aso-skills) | ASO audits, keywords and store metadata | Free* |
-| [OPC Skills](https://github.com/ReScienceLab/opc-skills) | SEO, demand research, domains and logos for solo founders | Free* |
+### Marketing details
 
 <details>
 <summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
@@ -2678,11 +2722,7 @@ npx skills add ReScienceLab/opc-skills --skill reddit
 
 [↑ Back to top](#contents)
 
-## Complete kits
-
-| Name | What it does | Cost |
-|---|---|---|
-| [ECC](https://github.com/affaan-m/ECC) | A complete agent system | Free |
+### Complete kits details
 
 <details>
 <summary><b>ECC (Everything Claude Code)</b>: a complete agent system</summary>
@@ -2734,6 +2774,8 @@ Each entry has the right command for that skill. Commands come in three formats:
 > [!WARNING]
 > A skill can run commands on your computer. Install only from the repository named in the entry and read its warnings first.
 
+[↑ Back to top](#contents)
+
 ## How entries are chosen
 
 Every entry passes the same bar:
@@ -2742,7 +2784,7 @@ Every entry passes the same bar:
 - **Age and activity:** more than three weeks old, with activity in the last 6 months.
 - **Originality:** copies of better-known repositories are left out.
 - **Security:** a static scan of the code for signs of malware.
-- **Quality:** an AI review with a fixed rubric: a concrete problem, specific instructions, documented installation, no duplicate of an entry already listed, and no empty marketing. Only the top score on every criterion passes.
+- **Quality:** an AI review with a fixed rubric: a concrete problem, specific instructions, documented installation, no duplicate of an entry already listed, and no empty marketing. Only entries with a high score and no failed criterion pass.
 
 New entries arrive as pull requests. Nothing is merged automatically.
 
