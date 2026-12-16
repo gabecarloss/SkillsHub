@@ -13,6 +13,7 @@ Cloud platforms, databases, payments, MCP servers and WordPress.
 | [Salesforce Skills](https://github.com/forcedotcom/sf-skills) | Skill | Official Salesforce skills for Apex, LWC, Flow and Agentforce | salesforce, apex, lwc, agentforce | `npx skills add forcedotcom/sf-skills` | Free* |
 | [Power Platform Skills](https://github.com/microsoft/power-platform-skills) | Plugin | Build Power Apps, Pages and Automate solutions | power platform, power apps, dataverse | `/plugin marketplace add microsoft/power-platform-skills` | Free* |
 | [Grafana MCP Server](https://github.com/grafana/mcp-grafana) | MCP server | Grafana dashboards, datasources and queries from the agent | grafana, dashboards, observability | `brew install mcp-grafana` | Free |
+| [Supabase MCP Server](https://github.com/supabase/mcp) | MCP server | Manage Supabase tables, config and queries from the agent | postgres, supabase, database | `claude mcp add --transport http supabase https://mcp.supabase.com/mcp` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -243,6 +244,30 @@ brew install mcp-grafana
 ```
 
 **Repository:** [grafana/mcp-grafana](https://github.com/grafana/mcp-grafana) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Supabase MCP Server</b>: manage Supabase projects from your agent</summary>
+
+**Cost:** Free* (needs a Supabase account; Supabase plan limits apply) · **Works with:** Claude, Cursor, Windsurf and other MCP clients
+
+Supabase's official MCP server connects your agent to your Supabase projects.
+
+**What it does:** lets the agent manage tables, fetch project config and query data. The full tool list is in Supabase's docs. You can restrict it to feature groups, scope it to one project and make it read only through URL options. A local Supabase CLI setup or a self-hosted instance exposes a smaller set of tools.
+
+**When to use:** when you want the agent to inspect or change a Supabase database directly instead of you pasting schemas and results into the chat.
+
+> [!WARNING]
+> Requires a Supabase account and a login in your MCP client. The server can read and change your project's data and schema, so read Supabase's security guidance first, and prefer the read only and project scoped options on anything important.
+
+**Install**
+
+```bash
+claude mcp add --transport http supabase https://mcp.supabase.com/mcp
+```
+
+**Repository:** [supabase/mcp](https://github.com/supabase/mcp) · Apache-2.0
 
 </details>
 

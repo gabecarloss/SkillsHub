@@ -4,7 +4,7 @@ The best skills, MCP servers, plugins, CLIs and apps for coding agents such as C
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task. MCP servers, plugins and CLIs give the agent new tools or commands, and apps run alongside it. The catalog is split into [areas](#areas), one file each. Every area file starts with a table, one row per entry: its type, what it does, what it is good for, the install command and the cost. The full notes and caveats for each entry come after the table. New entries must be installable and show real adoption: installs on skills.sh, downloads of their own npm or PyPI package, or wide use on GitHub. They must also pass a static malware scan and get a high score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
-<!-- STATS-START -->**164 entries** · list last changed on 2026-12-15<!-- STATS-END -->
+<!-- STATS-START -->**173 entries** · list last changed on 2026-12-16<!-- STATS-END -->
 
 > [!WARNING]
 > Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
@@ -33,16 +33,16 @@ One file per area, with a table of its entries first and the full notes after it
 | Area | What it covers | Entries | Types | Read in one fetch |
 |---|---|---|---|---|
 | [🔒 Security](catalog/security.md) | Security audits, security review and release hardening. | 6 | 3 Skills · 3 CLIs | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/security.md) |
-| [🎨 Frontend](catalog/frontend.md) | UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slide decks. | 37 | 34 Skills · 1 MCP server · 1 Plugin · 1 CLI | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/frontend.md) |
-| [🗄️ Backend](catalog/backend.md) | Cloud platforms, databases, payments, MCP servers and WordPress. | 9 | 6 Skills · 1 MCP server · 2 Plugins | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/backend.md) |
+| [🎨 Frontend](catalog/frontend.md) | UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slide decks. | 39 | 36 Skills · 1 MCP server · 1 Plugin · 1 CLI | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/frontend.md) |
+| [🗄️ Backend](catalog/backend.md) | Cloud platforms, databases, payments, MCP servers and WordPress. | 10 | 6 Skills · 2 MCP servers · 2 Plugins | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/backend.md) |
 | [🧪 Testing](catalog/testing.md) | Browser testing and automation, end-to-end tests on web and mobile, and scraping. | 9 | 1 Skill · 2 MCP servers · 6 CLIs | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/testing.md) |
 | [🧹 Code quality](catalog/code-quality.md) | Leaner code, current library docs, code review and .NET. | 7 | 3 Skills · 3 MCP servers · 1 Plugin | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/code-quality.md) |
-| [⚙️ Workflow and engineering](catalog/workflow-and-engineering.md) | Engineering process, planning, session memory, skill authoring, multi-agent work, large codebases and game development. | 33 | 19 Skills · 4 MCP servers · 4 Plugins · 5 CLIs · 1 App | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/workflow-and-engineering.md) |
+| [⚙️ Workflow and engineering](catalog/workflow-and-engineering.md) | Engineering process, planning, session memory, skill authoring, multi-agent work, large codebases and game development. | 37 | 21 Skills · 5 MCP servers · 4 Plugins · 5 CLIs · 2 Apps | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/workflow-and-engineering.md) |
 | [🤖 AI and machine learning](catalog/ai-and-machine-learning.md) | Evals, model training, the Gemini API and agent testing. | 5 | 4 Skills · 1 CLI | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/ai-and-machine-learning.md) |
-| [🎬 Video](catalog/video.md) | Video made with code, editing, clips for Shorts, motion graphics and video ads. | 19 | 18 Skills · 1 CLI | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/video.md) |
+| [🎬 Video](catalog/video.md) | Video made with code, editing, clips for Shorts, motion graphics and video ads. | 20 | 19 Skills · 1 CLI | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/video.md) |
 | [📺 YouTube](catalog/youtube.md) | Transcripts, video analysis, clips and channel scripts. | 5 | 5 Skills | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/youtube.md) |
 | [🔊 Audio](catalog/audio.md) | Sound effects, soundtracks and audio mixing. | 2 | 1 Skill · 1 CLI | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/audio.md) |
-| [📝 Productivity](catalog/productivity.md) | Writing, notes, office documents, research, learning and Google Workspace. | 21 | 14 Skills · 4 MCP servers · 1 Plugin · 1 CLI · 1 App | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/productivity.md) |
+| [📝 Productivity](catalog/productivity.md) | Writing, notes, office documents, research, learning and Google Workspace. | 22 | 14 Skills · 5 MCP servers · 1 Plugin · 1 CLI · 1 App | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/productivity.md) |
 | [📣 Marketing](catalog/marketing.md) | Marketing copy, SEO, app store optimization and social media. | 10 | 8 Skills · 2 Plugins | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/marketing.md) |
 | [📦 Complete kits](catalog/complete-kits.md) | Full agent setups that bundle skills, subagents, hooks and memory. | 1 | 1 Plugin | [raw](https://raw.githubusercontent.com/gabecarloss/SkillsHub/main/catalog/complete-kits.md) |
 <!-- AREAS-END -->

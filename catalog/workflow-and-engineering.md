@@ -37,6 +37,10 @@ Engineering process, planning, session memory, skill authoring, multi-agent work
 | [Khazix Skills](https://github.com/KKKKhazix/khazix-skills) | Skill | Doc and memory cleanup, goal briefs, multi-model review | any project, docs cleanup, goals, code review | `/plugin marketplace add KKKKhazix/khazix-skills` | Free |
 | [n8n Skills](https://github.com/czlonkowski/n8n-skills) | Skill | 14 skills for building n8n workflows with n8n-mcp | n8n, workflow automation, mcp | `/plugin marketplace add czlonkowski/n8n-skills` | Free |
 | [Context Mode](https://github.com/mksglu/context-mode) | Plugin | Sandbox and search that keep tool output out of context | token cost, logs, long sessions | `/plugin marketplace add mksglu/context-mode` | Free* |
+| [Pinky](https://github.com/DIYgod/pinky) | App | Agents operate your real phone, with approvals | mobile, ios, android, phone tasks | `brew install --cask diygod/tap/pinky` | Free* |
+| [kicad-happy](https://github.com/aklofas/kicad-happy) | Skill | KiCad schematic and PCB review, EMC, SPICE, BOM | kicad, pcb design, electronics | `/plugin marketplace add aklofas/kicad-happy` | Free* |
+| [MATLAB MCP Server](https://github.com/matlab/matlab-mcp-server) | MCP server | Run and check MATLAB code from your agent | matlab, numerical computing, simulation | `go install github.com/matlab/matlab-mcp-server/cmd/matlab-mcp-server@latest` | Free* |
+| [Darwin Skill](https://github.com/alchaincyf/darwin-skill) | Skill | Score and evolve your skills with blind A/B runs | agent skills, evals, skill tuning | `npx skills add alchaincyf/darwin-skill` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -951,6 +955,110 @@ A local plugin that runs tool work in a sandbox and returns only the part the ag
 ```
 
 **Repository:** [mksglu/context-mode](https://github.com/mksglu/context-mode) · Elastic-2.0
+
+</details>
+
+<details>
+<summary><b>Pinky</b>: let agents operate your real phone, with approvals</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Claude Desktop, Codex, Cursor and any agent that can use MCP servers
+
+A desktop app that exposes your iPhone or Android phone to an agent over MCP, while you watch, approve risky steps and take over.
+
+**What it does:** gives the agent phone tools such as phone_connect, phone_tap, phone_type, phone_swipe, phone_observe and phone_release. Approvals are enforced by Pinky's gateway, so the agent cannot approve itself. Payments wait for your click by default, banking and password-manager apps are hidden from agents, and every run is recorded with screenshots and a screen recording on your computer. It also runs tasks by itself with a model you choose, including in its app on the phone.
+
+**When to use:** when a task has to happen on a phone, such as reordering from an app, reading a list across screens or testing an app on real hardware, and you want to see each step and approve the risky ones.
+
+> [!WARNING]
+> This app runs on your computer and controls a real phone, so it can act in your apps. Android needs a companion app on the phone, and iPhone setup depends on the iOS version. The Windows installer is not signed yet. Pinky sends anonymous usage statistics and crash reports unless you turn them off in Settings or set DO_NOT_TRACK=1. The model service you pick for Pinky's own tasks has its own fees. The repository was created in November 2026, so it is new.
+
+**Install**
+
+```bash
+brew install --cask diygod/tap/pinky
+```
+
+Or download the installer for your system from the repository's latest release.
+
+**Repository:** [DIYgod/pinky](https://github.com/DIYgod/pinky) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>kicad-happy</b>: KiCad design review, EMC, SPICE and BOM sourcing skills</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex, GitHub Copilot CLI, Google Antigravity, opencode
+
+A set of skills that lets your agent review KiCad schematics and PCB layouts and prepare boards for fabrication.
+
+**What it does:** parses schematics, PCBs and Gerbers into structured data, finds subcircuits and power trees, and runs EMC pre-compliance checks and SPICE simulations. It also extracts specs from datasheet PDFs, searches DigiKey, Mouser, LCSC and element14 for parts, manages the BOM, and covers JLCPCB and PCBWay ordering rules.
+
+**When to use:** when you ask it to review a KiCad project, check a board before fab, debug a schematic, source parts or export a BOM. The skill triggers on .kicad_sch, .kicad_pcb and similar files.
+
+> [!WARNING]
+> Runs Python scripts on your machine. The distributor skills use API keys for services such as DigiKey and download datasheets from the network. SPICE runs need a simulator such as ngspice installed. EMC findings marked heuristic are screening, not a compliance result.
+
+**Install**
+
+```bash
+/plugin marketplace add aklofas/kicad-happy
+/plugin install kicad-happy@kicad-happy
+```
+
+**Repository:** [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) · MIT
+
+</details>
+
+<details>
+<summary><b>MATLAB MCP Server</b>: run and check MATLAB code from your agent</summary>
+
+**Cost:** Free* (needs a MATLAB license) · **Works with:** Claude Code, Claude Desktop, GitHub Copilot in VS Code, Codex
+
+The official MCP server from MathWorks that lets an AI agent drive a local MATLAB installation.
+
+**What it does:** starts and quits MATLAB, writes and runs MATLAB code, and checks your MATLAB code for style and correctness. You can set options such as the initial working folder through server arguments.
+
+**When to use:** when your project uses MATLAB and you want the agent to run and verify code instead of guessing.
+
+> [!WARNING]
+> Runs a local program that executes MATLAB code on your machine. It needs MATLAB R2021a or later installed and on your PATH, which is licensed separately by MathWorks. Per the README, use is only permitted under the MathWorks Software License Agreement, and one server must not be shared by multiple users. The README also has a Data Collection section, so read it first.
+
+**Install**
+
+```bash
+go install github.com/matlab/matlab-mcp-server/cmd/matlab-mcp-server@latest
+claude mcp add --transport stdio matlab -- /fullpath/to/matlab-mcp-server-binary
+```
+
+Prebuilt binaries for Windows, Linux and macOS are also available from the repository's GitHub Releases.
+
+**Repository:** [matlab/matlab-mcp-server](https://github.com/matlab/matlab-mcp-server)
+
+</details>
+
+<details>
+<summary><b>Darwin Skill</b>: test and evolve your own skills</summary>
+
+**Cost:** Free · **Works with:** Claude Code and other agents that support skills
+
+A skill that scores your SKILL.md files and improves them only when real runs show a gain.
+
+**What it does:** runs a free health check over your skills, then runs each skill against a bare-model baseline and has independent judges blind-compare the outputs. A script decides keep or revert using fixed rules, ties go to the shorter version, and a held-out test set guards against tuning to the tests. Changes are made on a git branch and rolled back with git revert.
+
+**When to use:** when you ask to optimize a skill, score it or run a skill health check, for example after a model upgrade or when you have many skills and want to know which help.
+
+**Pairs well with:** Skill Creator. Use that to create a skill and this one to evolve it.
+
+> [!WARNING]
+> Spawns several sub-agents per test and edits your skill files, so it uses extra tokens. It pauses for your approval at the test set, the baseline and the final diff. The health check costs almost nothing. It also runs the bundled scripts/darwin.py on your machine.
+
+**Install**
+
+```bash
+npx skills add alchaincyf/darwin-skill
+```
+
+**Repository:** [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill) · MIT
 
 </details>
 

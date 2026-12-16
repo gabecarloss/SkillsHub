@@ -23,6 +23,7 @@ Video made with code, editing, clips for Shorts, motion graphics and video ads.
 | [MiniMax H3 Prompt Writing](https://github.com/MiniMax-AI/MiniMax-H3) | Skill | Structured prompts for MiniMax H3 video generation | minimax h3, video prompts, keyframes | `npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing` | Free* |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Skill | Editable product promo videos from real pages in Remotion | remotion, product promos, beat sync, sfx | `npx skills add Vincentwei1021/video-shotcraft` | Free |
 | [Huashu Motion](https://github.com/alchaincyf/huashu-motion) | Skill | Launch films you edit by pointing at frames | launch video, motion graphics, gsap | `npx skills add alchaincyf/huashu-motion` | Free |
+| [Popost](https://github.com/PopostAI/popost) | Skill | Remake viral videos and image posts from a link | social video, carousels, ffmpeg | `npm install -g popost && popost install` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -491,6 +492,30 @@ npx skills add alchaincyf/huashu-motion
 ```
 
 **Repository:** [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) · MIT
+
+</details>
+
+<details>
+<summary><b>Popost</b>: remake viral videos and image posts from a link</summary>
+
+**Cost:** Free* · **Works with:** Codex, Claude Code and other agents that support skills and command-line tools
+
+A skill with an npm installer that rebuilds a viral video or image post from a social link as an editable project.
+
+**What it does:** reads a link from TikTok, Instagram, YouTube, X, Xiaohongshu, Douyin and other platforms, or local media, and analyzes its style, structure and hook. It then produces a new video or carousel with your content, using one of 200+ templates or the reference as a starting point. The output opens in an editable canvas, so you can keep changing a post without regenerating it.
+
+**When to use:** when you want to adapt a short-form video or carousel to your own topic or product. Send your agent a reference link and a short brief.
+
+> [!WARNING]
+> It installs a global npm package and the standard install updates itself in the background (turn this off with POPOST_NO_AUTO_UPDATE=1). It needs Node.js 20.19 or later, and video work also needs FFmpeg and Chrome or Chromium. Popost is free, but image, video and speech generation use hosted models or your own API keys, and your agent has its own fees. The license is not a standard SPDX license, so read the LICENSE file before commercial use. The repository was created in November 2026, so it is new.
+
+**Install**
+
+```bash
+npm install -g popost && popost install
+```
+
+**Repository:** [PopostAI/popost](https://github.com/PopostAI/popost)
 
 </details>
 

@@ -25,6 +25,7 @@ Writing, notes, office documents, research, learning and Google Workspace.
 | [Kami](https://github.com/tw93/Kami) | Skill | Typeset PDFs, slides and cards with ready templates | pdf, resumes, slide decks, cjk | `npx skills add tw93/kami -a claude-code codex cursor -g -y` | Free |
 | [Excel MCP Server](https://github.com/haris-musa/excel-mcp-server) | MCP server | Create and edit Excel files with charts and PivotTables | excel, xlsx, pivot tables, charts | `claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks` | Free |
 | [Bright Data MCP](https://github.com/brightdata/brightdata-mcp) | MCP server | Web search, scraping and browser tools for agents | web scraping, research, search | `claude mcp add --transport http brightdata "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"` | Free* |
+| [Tavily MCP](https://github.com/tavily-ai/tavily-mcp) | MCP server | Web search, extract, map and crawl for the agent | web search, research, crawling | `claude mcp add --transport http tavily https://mcp.tavily.com/mcp` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -585,6 +586,30 @@ claude mcp add --transport http brightdata "https://mcp.brightdata.com/mcp?token
 ```
 
 **Repository:** [brightdata/brightdata-mcp](https://github.com/brightdata/brightdata-mcp) · MIT
+
+</details>
+
+<details>
+<summary><b>Tavily MCP</b>: web search, extract, map and crawl</summary>
+
+**Cost:** Free* (needs a Tavily API key or account; Tavily's plan limits apply) · **Works with:** Claude Code, Cursor and other MCP clients
+
+An MCP server that gives the agent live web search plus page extraction, site mapping and crawling.
+
+**What it does:** exposes search, extract, map and crawl tools. Search defaults, such as image results, result count and search depth, can be set through the DEFAULT_PARAMETERS setting. You can connect through Tavily's hosted server with an API key or OAuth, or run the npm package locally.
+
+**When to use:** when the agent needs current web results, or needs to read and explore whole sites instead of single pages.
+
+> [!WARNING]
+> Requires a Tavily account and API key. The hosted server receives your queries and URLs. If you run the npm package locally, it runs on your machine. Putting the key in the connection URL stores it in your client config.
+
+**Install**
+
+```bash
+claude mcp add --transport http tavily https://mcp.tavily.com/mcp
+```
+
+**Repository:** [tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp) · MIT
 
 </details>
 

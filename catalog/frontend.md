@@ -41,6 +41,8 @@ UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slid
 | [Three.js Game Skills](https://github.com/majidmanzarpour/threejs-game-skills) | Skill | Build, polish and test Three.js browser games | three.js, browser games, vfx, qa | `npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y` | Free* |
 | [UX/UI Agent Skills](https://github.com/plugin87/ux-ui-agent-skills) | Plugin | Design-system skills with accessibility and token gates | design systems, a11y, ui review | `/plugin marketplace add plugin87/ux-ui-agent-skills` | Free |
 | [Superdesign](https://github.com/superdesigndev/superdesign-skill) | Skill | Design UI, slides and graphics on the Superdesign canvas | ui design, design systems, slide decks | `npx skills add superdesigndev/superdesign-skill` | Free* |
+| [Garden Skills](https://github.com/ConardLi/garden-skills) | Skill | Web design, diagram, video and article skills | web design, diagrams, video | `npx skills add ConardLi/garden-skills` | Free* |
+| [Gemini DemoLab](https://github.com/google-gemini/demolab) | Skill | Gemini frontend design, deep research and parallax sites | web design, ui, research, parallax | `npx skills add google-gemini/demolab --skill gemini-frontend-design` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -976,6 +978,57 @@ npx skills add superdesigndev/superdesign-skill
 ```
 
 **Repository:** [superdesigndev/superdesign-skill](https://github.com/superdesigndev/superdesign-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Garden Skills</b>: web design, diagrams, video and article skills</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Cursor, Codex and other AI coding agents
+
+A pack of eight skills by one author. It covers web design, diagrams, short code-rendered video, image generation, articles, sound and local knowledge retrieval.
+
+**What it does:** web-design-engineer builds pages, dashboards, slide decks and prototypes in HTML. figure-studio turns one structure file into an interactive HTML diagram, a print-ready figure, or an editable PPTX, draw.io or Excalidraw file. motion-showreel renders short videos to MP4 from code. beautiful-article turns a URL, PDF or Markdown file into a single-file HTML article. The pack also has gpt-image-2, sound-studio and kb-retriever.
+
+**When to use:** when you ask for a landing page or dashboard, an architecture diagram or paper figure, a code-rendered video, or a shareable article from source material. You can install one skill instead of the whole pack.
+
+> [!WARNING]
+> Some skills call outside services. gpt-image-2 needs an image API key (GPT Image 2 or an OpenAI-compatible endpoint), and motion-showreel can use Gemini or MiniMax text-to-speech. Those are the paid parts. Skills also run local scripts (Node 18 or later for figure-studio). The README includes an ad for a third-party model API service that is not needed to use the skills.
+
+**Install**
+
+```bash
+npx skills add ConardLi/garden-skills
+npx skills add ConardLi/garden-skills -s web-design-engineer
+```
+
+**Repository:** [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Gemini DemoLab</b>: frontend design, deep research and parallax skills</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, Antigravity
+
+Three skills from the Gemini team for designing web interfaces, running multi-agent research and building scroll-driven parallax sites.
+
+**What it does:** gemini-frontend-design gives rules for layout, color, typography, imagery and motion, such as at most two font families and three body font sizes. deep-research splits a topic into 3 to 5 sub-questions, runs parallel subagents and writes a cited report. nano-banana-parallax plans, generates and checks a 4K multi-plane parallax site, with Node scripts and Playwright contrast checks.
+
+**When to use:** when you build or redesign a website, need a broad researched report on a complex topic, or want an immersive scroll-driven microsite.
+
+> [!WARNING]
+> The performance numbers in the README come from the Gemini team's own evaluations. nano-banana-parallax relies on Gemini Nano Banana 3 image generation, which may need a Gemini account or API access and may cost money. It also runs Node scripts on your machine. The README says this is not an officially supported Google product.
+
+**Install**
+
+```bash
+npx skills add google-gemini/demolab --skill gemini-frontend-design
+npx skills add google-gemini/demolab --skill deep-research
+npx skills add google-gemini/demolab --skill nano-banana-parallax
+```
+
+**Repository:** [google-gemini/demolab](https://github.com/google-gemini/demolab) · Apache-2.0
 
 </details>
 
