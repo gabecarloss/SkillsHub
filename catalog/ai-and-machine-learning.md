@@ -8,6 +8,7 @@ Evals, model training, the Gemini API and agent testing.
 | [Hugging Face Skills](https://github.com/huggingface/skills) | Skill | Models, datasets, Spaces and training on Hugging Face | hugging face, ml training, datasets | `/plugin marketplace add huggingface/skills` | Free* |
 | [Gemini API Skills](https://github.com/google-gemini/gemini-skills) | Skill | Current Gemini API models, SDKs and live APIs | gemini api, python, typescript | `npx skills add google-gemini/gemini-skills --skill gemini-api-dev` | Free* |
 | [iFixAi](https://github.com/ifixai-ai/iFixAi) | CLI | Audits your own AI agent with adversarial probes | agent testing, red teaming, python | `pip install ifixai` | Free* |
+| [Agent Skills for Context Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) | Skill | Context compression, memory and evals for agent sessions | context engineering, agents, memory | `/plugin marketplace add muratcankoylan/Agent-Skills-for-Context-Engineering` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -139,6 +140,31 @@ ifixai run --provider mock --eval-mode self --fixture reference.yaml
 ```
 
 **Repository:** [ifixai-ai/iFixAi](https://github.com/ifixai-ai/iFixAi) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Agent Skills for Context Engineering</b>: manage context in long agent sessions</summary>
+
+**Cost:** Free · **Works with:** Claude Code, and any agent that supports Agent Skills
+
+A collection of about twenty skills on context management, memory, tool design and evaluation for agent systems.
+
+**What it does:** covers context compression with structured summaries, observation masking, KV-cache ordering, filesystem scratchpads and plan files, memory systems, multi-agent patterns and LLM-as-judge evaluation. Each skill lists when to activate it and when to hand off to a sibling skill.
+
+**When to use:** when long sessions lose track of files and decisions, when tool output bloats the window, or when you design agents, tools or evals of your own.
+
+> [!WARNING]
+> A large pack that installs all skills as one plugin. Much of the content is guidance for people building agent systems, so some skills will not apply to everyday coding.
+
+**Install**
+
+```bash
+/plugin marketplace add muratcankoylan/Agent-Skills-for-Context-Engineering
+/plugin install context-engineering@context-engineering-marketplace
+```
+
+**Repository:** [muratcankoylan/Agent-Skills-for-Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) · MIT
 
 </details>
 

@@ -10,6 +10,7 @@ Leaner code, current library docs, code review and .NET.
 | [Microsoft Learn MCP](https://github.com/MicrosoftDocs/mcp) | MCP server | Official Microsoft docs and code samples for the agent | azure, .net, microsoft docs | `/plugin install microsoft-docs@claude-plugins-official` | Free |
 | [code-review-graph](https://github.com/tirth8205/code-review-graph) | MCP server | Local code graph for reviews and impact analysis | code review, large codebases, refactor | `uv tool install code-review-graph` | Free |
 | [improve](https://github.com/shadcn/improve) | Skill | Audits a repo and writes plans for cheaper agents | any project, code audit, planning | `npx skills add shadcn/improve` | Free |
+| [Anti-Slop Oxlint](https://github.com/dmmulroy/anti-slop) | Skill | Installs strict Oxlint rules for TypeScript | typescript, oxlint, lint rules | `npx skills add dmmulroy/anti-slop --skill install-anti-slop` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -194,6 +195,30 @@ npx skills add shadcn/improve
 ```
 
 **Repository:** [shadcn/improve](https://github.com/shadcn/improve) · MIT
+
+</details>
+
+<details>
+<summary><b>Anti-Slop Oxlint</b>: lint rules against low-evidence TypeScript</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others that load skills
+
+A skill that copies a set of opinionated Oxlint rules into your repository and wires them into your lint config.
+
+**What it does:** installs the rules, matches your Oxlint version, merges the plugin into your config and enables every generic rule. Rules reject things like chained type assertions, unknown-typed parameters, module mocking and adjacent filter and map passes. It adds optional Effect rules when your repo uses Effect, and can update an existing install while keeping your changes.
+
+**When to use:** when you want agent-written TypeScript or JavaScript held to a stricter lint standard.
+
+> [!WARNING]
+> The rules are the author's personal taste, and the README recommends Cloudflare's oxlint-config first. The skill runs a Node script that copies files into your repo and installs dev dependencies. It is not related to the antislop skill listed elsewhere.
+
+**Install**
+
+```bash
+npx skills add dmmulroy/anti-slop --skill install-anti-slop
+```
+
+**Repository:** [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) · MIT
 
 </details>
 

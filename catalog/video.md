@@ -20,6 +20,9 @@ Video made with code, editing, clips for Shorts, motion graphics and video ads.
 | [brag](https://github.com/latent-spaces/brag) | Skill | Turns your project into a short launch video | launch video, web apps, share copy | `npx skills add https://github.com/latent-spaces/brag --skill brag` | Free |
 | [OpenMotion](https://github.com/nexu-io/openmotion) | Skill | Recreate a reference video as editable motion graphics | video recreation, mp4, brand kit | `npx skills add nexu-io/openmotion --skill openmotion` | Free* |
 | [Agent Video Toolkit](https://github.com/digitalsamba/agent-video-toolkit) | Skill | Script, voice, music and render videos with your agent | video, remotion, voiceover, music | `git clone https://github.com/digitalsamba/agent-video-toolkit.git` | Free* |
+| [MiniMax H3 Prompt Writing](https://github.com/MiniMax-AI/MiniMax-H3) | Skill | Structured prompts for MiniMax H3 video generation | minimax h3, video prompts, keyframes | `npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing` | Free* |
+| [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Skill | Editable product promo videos from real pages in Remotion | remotion, product promos, beat sync, sfx | `npx skills add Vincentwei1021/video-shotcraft` | Free |
+| [Huashu Motion](https://github.com/alchaincyf/huashu-motion) | Skill | Launch films you edit by pointing at frames | launch video, motion graphics, gsap | `npx skills add alchaincyf/huashu-motion` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -416,6 +419,78 @@ claude
 ```
 
 **Repository:** [digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) · MIT
+
+</details>
+
+<details>
+<summary><b>MiniMax H3 Prompt Writing</b>: prompts for MiniMax H3 video generation</summary>
+
+**Cost:** Free* (generating video with MiniMax H3 is a separate service) · **Works with:** Claude Code, Codex, Cursor and any agent that reads SKILL.md files
+
+A skill that rewrites video requests into the structured prompt formats the MiniMax H3 model expects.
+
+**What it does:** picks the input mode (text, first frame, first and last frame, last frame, or full reference), then follows the matching guide with the required field names, section order, reference labels and timing notation.
+
+**When to use:** when you write prompts for MiniMax H3 video generation, including keyframes and reference images, video or audio.
+
+> [!WARNING]
+> Useful only if you generate video with MiniMax H3, through its API or apps. The repository is mainly the model release; the other eight skills in it need the MiniMax Hub agent and are not portable. The repository has no license file.
+
+**Install**
+
+```bash
+npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing
+```
+
+**Repository:** [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3)
+
+</details>
+
+<details>
+<summary><b>video-shotcraft</b>: product promo videos built with Remotion</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+A skill that makes editable product promo videos from your own pages, using a library of shot recipes.
+
+**What it does:** captures real pages, picks shots from 124 recipe cards, storyboards the film, animates it in Remotion, syncs cuts to the beat, adds sound design, checks frames and delivers an MP4. It can also export a JianYing draft and add or replace sound effects in an existing video.
+
+**When to use:** when you say "make a promo for my product", or want a single motion effect from the shot library.
+
+> [!WARNING]
+> Runs local dev servers, a headless browser, Remotion and ffmpeg on your machine, and the optional Motion Workbench has its own npm install script. The README carries sponsor ads, and the scan flagged a key-like string in package-lock.json.
+
+**Install**
+
+```bash
+npx skills add Vincentwei1021/video-shotcraft
+```
+
+**Repository:** [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Huashu Motion</b>: launch films from your agent, edited by pointing</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, WorkBuddy, Grok Bot, Muse, Dots
+
+A skill and CLI that has your agent build a product launch film as HTML and GSAP code, with its own soundtrack.
+
+**What it does:** reads your product, shows three directions, writes the film, composes music locally and opens an editor in your browser. You click a frame, type the change, and the agent edits only that spot. It renders to MP4 and checks the result.
+
+**When to use:** when you want a launch video, explainer or motion-graphics overlay for a product and want to revise it frame by frame.
+
+> [!WARNING]
+> Runs a local CLI on your machine. It needs Node 22+, Chrome, Chromium or Edge, and FFmpeg. Optional sample packs and narration voices are downloaded on first use. Tested on macOS only so far, and Codex's sandbox blocks the local preview until you approve it.
+
+**Install**
+
+```bash
+npx skills add alchaincyf/huashu-motion
+```
+
+**Repository:** [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) · MIT
 
 </details>
 

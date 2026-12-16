@@ -32,6 +32,11 @@ Engineering process, planning, session memory, skill authoring, multi-agent work
 | [Task Observer](https://github.com/rebelytics/one-skill-to-rule-them-all) | Skill | Turns session corrections into reviewed skill updates | any project, skill improvement | `npx skills@1.8.1 add rebelytics/one-skill-to-rule-them-all --skill task-observer` | Free |
 | [Replica Skill](https://github.com/Jakeschincariol/replica-skill) | Skill | Clean-room app rebuild pipeline with tests and parity score | app cloning, saas, playwright, product research | `/plugin marketplace add Jakeschincariol/replica-skill` | Free |
 | [Thinking Skills](https://github.com/tjboudreaux/cc-thinking-skills) | Skill | 28 reasoning frameworks for decisions, debugging and risk | any project, decisions, debugging | `npx skills add tjboudreaux/cc-thinking-skills` | Free |
+| [Rust Anything](https://github.com/erkamyaman/rust-anything) | CLI | Port code to Rust and check it against the original | rust, migration, performance | `cargo install rust-anything` | Free |
+| [tstack](https://github.com/t3dotgg/tstack) | Skill | Skills to file, babysit, review and merge PRs | pull requests, code review, github | `git clone https://github.com/t3dotgg/tstack` | Free |
+| [Khazix Skills](https://github.com/KKKKhazix/khazix-skills) | Skill | Doc and memory cleanup, goal briefs, multi-model review | any project, docs cleanup, goals, code review | `/plugin marketplace add KKKKhazix/khazix-skills` | Free |
+| [n8n Skills](https://github.com/czlonkowski/n8n-skills) | Skill | 14 skills for building n8n workflows with n8n-mcp | n8n, workflow automation, mcp | `/plugin marketplace add czlonkowski/n8n-skills` | Free |
+| [Context Mode](https://github.com/mksglu/context-mode) | Plugin | Sandbox and search that keep tool output out of context | token cost, logs, long sessions | `/plugin marketplace add mksglu/context-mode` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -822,6 +827,130 @@ npx skills add tjboudreaux/cc-thinking-skills
 ```
 
 **Repository:** [tjboudreaux/cc-thinking-skills](https://github.com/tjboudreaux/cc-thinking-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Rust Anything</b>: port to Rust and check against the original</summary>
+
+**Cost:** Free, runs locally with no account or telemetry · **Works with:** Claude Code, Codex
+
+A CLI, skill and MCP server that record how your original program behaves and replay the same inputs against the Rust port.
+
+**What it does:** profiles hot functions, bridges one unit at a time, records the original's behavior, then runs `diff`, `bench` and `gate` on the port. It supports TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift. It can also start a new Rust CLI from a spec you approve.
+
+**When to use:** when you rewrite or port code to Rust, or want a slow function to run faster in Rust.
+
+> [!WARNING]
+> It is a CLI that runs on your machine and builds and executes code in your project, so use it in a project you trust. The repository is new (created in November 2026). A passing gate does not cover inputs that were never tested.
+
+**Install**
+
+```bash
+cargo install rust-anything
+rust-anything doctor
+```
+
+**Repository:** [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) · MIT
+
+</details>
+
+<details>
+<summary><b>tstack</b>: skills that take a change to a merged PR</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex
+
+Ten skills for filing, reviewing, babysitting and merging pull requests.
+
+**What it does:** `file-pr` writes a short PR that leads with the problem. `babysit-pr` watches CI and review bots and fixes real findings. `modernize` rebases an old PR and decides whether it should still exist. `takeover` finishes someone else's PR and keeps their credit. `council` and `sol-loop` loop reviews across models. `full-send` runs the whole path to a merge, and `full-stop` stops when the PR is ready.
+
+**When to use:** when you say "file a PR", "babysit", "modernize", "take over" or "full send".
+
+> [!WARNING]
+> `full-send` can merge PRs and force-push your branch without asking, so use it only when you mean it. The skills need an authenticated GitHub CLI and Python 3, and `council` and `sol-loop` need subagents on other providers' models. Some skills call others, so install all of them. The repository was created in October 2026.
+
+**Install**
+
+```bash
+git clone https://github.com/t3dotgg/tstack
+cp -R tstack/skills/* ~/.claude/skills/
+```
+
+**Repository:** [t3dotgg/tstack](https://github.com/t3dotgg/tstack) · MIT
+
+</details>
+
+<details>
+<summary><b>Khazix Skills</b>: doc cleanup, goal writing, multi-model help and research</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex and other agents that support Agent Skills
+
+A pack of seven skills from one maintainer, covering project knowledge cleanup, goal briefs, calling other agent CLIs, disk analysis, research reports and long-form writing.
+
+**What it does:** `neat-freak` aligns project docs, rule files and agent memory with the real code state after a work session. `leader` turns a vague idea into a goal brief for `/goal` mode. `agent-cast` calls other AI CLIs on your machine to plan, review or do work in a separate copy. `storage-analyzer` scans a disk and sorts cleanup candidates. `hv-analysis` writes a long research report. `khazix-writer` writes Chinese long-form articles in the author's style, and `aihot` fetches an AI news digest.
+
+**When to use:** after a coding session to tidy docs and memory, before a long autonomous run to write its goal, or when you want a second model to review your plan or diff.
+
+> [!WARNING]
+> `agent-cast` runs other agent command-line tools installed on your machine, and `storage-analyzer` scans your disk and can move files to the trash from a local web page. The skill text is mostly in Chinese, and `khazix-writer` is built for Chinese articles.
+
+**Install**
+
+```bash
+/plugin marketplace add KKKKhazix/khazix-skills
+/plugin install khazix-skills@khazix-skills
+```
+
+**Repository:** [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>n8n Skills</b>: 14 skills for building n8n workflows</summary>
+
+**Cost:** Free · **Works with:** Claude Code
+
+A plugin bundling 14 skills, a router skill and hooks that teach your agent to build n8n workflows with the n8n-mcp server.
+
+**What it does:** covers expression syntax, n8n-mcp tool usage, workflow patterns, validation errors, node configuration, Code nodes in JavaScript and Python, error handling, binary data, sub-workflows, AI agents and self-hosting. Hooks surface the right skill when the agent calls workflow tools.
+
+**When to use:** when you build or debug n8n workflows with an agent, for example a webhook to Slack flow or a failing validation.
+
+> [!WARNING]
+> Needs the n8n-mcp MCP server installed and configured first. The plugin installs hooks that run shell commands on your machine around workflow tool calls, and its mcp.json refers to a hosted n8n-mcp endpoint. Read the hook scripts before enabling.
+
+**Install**
+
+```bash
+/plugin marketplace add czlonkowski/n8n-skills
+```
+
+**Repository:** [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Context Mode</b>: keep tool output out of the context window</summary>
+
+**Cost:** Free* (the plugin is free; the separate hosted Context Mode Gateway needs its own account and subscription) · **Works with:** Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Pi, OMP and other agents
+
+A local plugin that runs tool work in a sandbox and returns only the part the agent asks for.
+
+**What it does:** executes commands and scripts in a local sandbox, indexes the full output in a SQLite FTS5 database under `~/.context-mode`, and answers searches over it. Code Mode lets the agent write a short script so only the script's output enters the context. It includes `ctx-stats`, `ctx-doctor` and `ctx-upgrade` commands, and the README reports zero telemetry.
+
+**When to use:** when long sessions fill up with logs, file reads, web pages or command output and the agent loses track.
+
+> [!WARNING]
+> Installs hooks and a local MCP server, and runs sandboxed code on your machine. The license is Elastic-2.0 (source-available, not OSI open source).
+
+**Install**
+
+```bash
+/plugin marketplace add mksglu/context-mode
+/plugin install context-mode@context-mode
+```
+
+**Repository:** [mksglu/context-mode](https://github.com/mksglu/context-mode) · Elastic-2.0
 
 </details>
 

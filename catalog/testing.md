@@ -11,6 +11,8 @@ Browser testing and automation, end-to-end tests on web and mobile, and scraping
 | [Browserbase Skills](https://github.com/browserbase/skills) | Skill | Browser automation, UI testing and web research skills | ui testing, browser automation, scraping | `npx skills add browserbase/skills` | Free* |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | CLI | Headless Rust browser with CLI, CDP and MCP modes | scraping, headless browser, cdp, mcp | `git clone https://github.com/h4ckf0r0day/obscura.git` | Free |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP server | Debug, profile and automate a live Chrome browser | web performance, browser debugging, a11y | `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp` | Free |
+| [agent-desktop](https://github.com/vercel-labs/agent-desktop) | CLI | Agent drives desktop apps via accessibility trees | desktop apps, gui automation, macos, windows | `npm install -g agent-desktop` | Free |
+| [agent-device](https://github.com/callstack/agent-device) | CLI | Agents drive and verify apps on mobile, web and TV | mobile, ios, android, app testing | `npm install -g agent-device@nightly-0.22` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -200,6 +202,55 @@ The Chrome team's MCP server, CLI and skills that let your agent control and ins
 ```
 
 **Repository:** [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) · BSD-3-Clause
+
+</details>
+
+<details>
+<summary><b>agent-desktop</b>: operate desktop apps through accessibility trees</summary>
+
+**Cost:** Free · **Works with:** any agent that can run shell commands, with a skill for agent harnesses
+
+A CLI from Vercel Labs that lets an agent see and operate desktop apps on macOS, Windows and Linux.
+
+**What it does:** reads an app's accessibility tree as JSON, with a ref for every element. The agent clicks, types or sets values on a ref, then takes a new snapshot to check the result. It runs headless by default and has no model inside.
+
+**When to use:** when a task needs a desktop GUI app, such as finding controls, filling fields, navigating menus, managing windows or launching apps.
+
+> [!WARNING]
+> This CLI runs on your machine and can control other apps. macOS needs the Accessibility permission, and Linux needs an AT-SPI accessibility bus. Snapshots, clipboard reads and screenshots can contain private desktop content, so keep them out of public logs. The npm package runs a script on install to set up its native binaries.
+
+**Install**
+
+```bash
+npm install -g agent-desktop
+npx skills add https://github.com/vercel-labs/agent-desktop --skill agent-desktop
+```
+
+**Repository:** [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>agent-device</b>: agents drive and verify apps on devices</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Windsurf, Cline, Goose
+
+A CLI with a built-in MCP server that lets your agent open, inspect and control apps on simulators, emulators and real devices.
+
+**What it does:** agents read accessibility snapshots, act through refs like `@e2`, wait for the UI to settle and save screenshots as evidence. It covers iOS, Android, HarmonyOS, tvOS, Android TV, web, macOS and Linux, and it coordinates device access across parallel worktrees.
+
+**When to use:** when the agent should check its own changes in the running app, for example to reproduce a bug or capture evidence.
+
+> [!WARNING]
+> Runs a CLI and a background daemon on your machine and controls devices and simulators. It needs Node.js 22.12 or newer (24 for web), plus the SDK for each target platform. The install tag is a nightly build.
+
+**Install**
+
+```bash
+npm install -g agent-device@nightly-0.22
+```
+
+**Repository:** [callstack/agent-device](https://github.com/callstack/agent-device) · MIT
 
 </details>
 

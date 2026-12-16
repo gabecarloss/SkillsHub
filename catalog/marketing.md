@@ -13,6 +13,7 @@ Marketing copy, SEO, app store optimization and social media.
 | [SEO Skills](https://github.com/Illyism/seo-skills) | Skill | SEO and AI-search workflows that change your repo | seo, search console, blog, geo | `npx skills add Illyism/seo-skills` | Free* |
 | [Founder Skill](https://github.com/Jakeschincariol/founder-skill) | Skill | Validate a business idea: buyers, pricing, margins, launch | startups, pricing, unit economics, launch | `/plugin marketplace add Jakeschincariol/founder-skill` | Free |
 | [Digital Marketing Pro](https://github.com/indranilbanerjee/digital-marketing-pro) | Plugin | 164 marketing skills: strategy, SEO, ads, content | marketing, seo, paid ads, agencies | `claude plugin install digital-marketing-pro --marketplace indranilbanerjee/neels-plugins` | Free* |
+| [OpenSEO](https://github.com/every-app/open-seo) | Plugin | SEO research and audits with real data through MCP | seo, keyword research, audits | `/plugin marketplace add every-app/open-seo` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -252,6 +253,30 @@ claude plugin install digital-marketing-pro --marketplace indranilbanerjee/neels
 ```
 
 **Repository:** [indranilbanerjee/digital-marketing-pro](https://github.com/indranilbanerjee/digital-marketing-pro) · AGPL-3.0
+
+</details>
+
+<details>
+<summary><b>OpenSEO</b>: SEO research and audits with real data</summary>
+
+**Cost:** Free* (data costs money, see the note) · **Works with:** Claude Code, Codex, Cursor and ChatGPT
+
+An open source alternative to Semrush and Ahrefs, with an MCP server and skills that give your agent SEO data.
+
+**What it does:** skills for keyword research and clustering, competitor analysis, link prospecting, local SEO, site audits and AI visibility. They call MCP tools such as `get_keyword_metrics`, `get_ranked_keywords` and `get_serp_results`, and deliver the result as a report.
+
+**When to use:** when you plan content, check competitors or audit a site and want data instead of generic advice.
+
+> [!WARNING]
+> Requires a DataForSEO API key when you self-host (you pay DataForSEO directly), or the hosted OpenSEO service at $10/month. The MCP server connects to the hosted OpenSEO server, and some skills trigger paid SERP calls.
+
+**Install**
+
+```bash
+/plugin marketplace add every-app/open-seo
+```
+
+**Repository:** [every-app/open-seo](https://github.com/every-app/open-seo) · MIT
 
 </details>
 
