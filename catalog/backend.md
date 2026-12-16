@@ -10,6 +10,8 @@ Cloud platforms, databases, payments, MCP servers and WordPress.
 | [Stripe Plugin](https://github.com/stripe/ai) | Plugin | Stripe payments, billing and Connect with current best practices | stripe, payments, subscriptions | `claude plugin install stripe@claude-plugins-official` | Free* |
 | [Google Skills](https://github.com/google/skills) | Skill | Official skills for Google Cloud and Google products | google cloud, gcloud, bigquery, gke | `npx skills add google/skills` | Free* |
 | [WordPress Agent Skills](https://github.com/WordPress/agent-skills) | Skill | WordPress blocks, themes, plugins and REST API skills | wordpress, php, gutenberg, plugins | `npx skills add WordPress/agent-skills --skill wp-plugin-development` | Free |
+| [Salesforce Skills](https://github.com/forcedotcom/sf-skills) | Skill | Official Salesforce skills for Apex, LWC, Flow and Agentforce | salesforce, apex, lwc, agentforce | `npx skills add forcedotcom/sf-skills` | Free* |
+| [Power Platform Skills](https://github.com/microsoft/power-platform-skills) | Plugin | Build Power Apps, Pages and Automate solutions | power platform, power apps, dataverse | `/plugin marketplace add microsoft/power-platform-skills` | Free* |
 | [Grafana MCP Server](https://github.com/grafana/mcp-grafana) | MCP server | Grafana dashboards, datasources and queries from the agent | grafana, dashboards, observability | `brew install mcp-grafana` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
@@ -168,6 +170,55 @@ npx skills add WordPress/agent-skills --list
 ```
 
 **Repository:** [WordPress/agent-skills](https://github.com/WordPress/agent-skills)
+
+</details>
+
+<details>
+<summary><b>Salesforce Skills</b>: official skills and plugins for the Salesforce platform</summary>
+
+**Cost:** Free* (needs a Salesforce org to deploy) · **Works with:** Claude Code, Codex, Cursor, OpenCode, Agentforce Vibes
+
+Salesforce's own library of skills and plugins for building and deploying apps on its platform.
+
+**What it does:** covers Agentforce agents, Lightning apps, Flow, Apex, SOQL, Lightning Web Components, React UI bundles, objects and fields, permission sets, DevOps Center and more. Skills give ordered steps and run checks, for example resolving the UI bundle directory before editing and running the deploy sequence in order. Deployment only happens when you ask for it.
+
+**When to use:** when you build or deploy on Salesforce and want the agent to follow Salesforce's own conventions.
+
+> [!WARNING]
+> Tied to Salesforce: most skills expect the `sf` CLI and an authenticated org. Some plugins add hooks that run Python scripts on your machine when the agent uses Bash or edits files, and skills can deploy to a live org when you ask. The README warns that skills and plugins may be renamed or removed between releases. The scan flagged only test payloads and false positives.
+
+**Install**
+
+```bash
+npx skills add forcedotcom/sf-skills
+```
+
+**Repository:** [forcedotcom/sf-skills](https://github.com/forcedotcom/sf-skills) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Power Platform Skills</b>: microsoft plugins for power apps, pages and automate</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, GitHub Copilot CLI, GitHub Copilot app
+
+Microsoft's plugin marketplace that teaches your agent to build and deploy on Power Platform.
+
+**What it does:** separate plugins for Power Pages sites, model-driven apps, canvas apps, code apps, Power Automate flows, PCF controls, MCP Apps and process intelligence. Skills such as `create-code-app`, `add-sharepoint` and `deploy` follow a fixed workflow: check prerequisites, plan, ask for approval, build and publish to your environment.
+
+**When to use:** when you ask for something like "Create a Power Pages site with React for a job board" or "Why did the last run of my approval flow fail?".
+
+> [!WARNING]
+> Free to install, but you need a Power Platform environment where you may create or change resources (Microsoft offers a free developer environment) and a Microsoft sign-in. The skills run commands on your machine, such as the Power Platform CLI, the Azure CLI and Node.js, and some plugins start local MCP servers. The agent asks before running commands or changing files. Use a developer environment, not one with live data. The README also offers a one-line installer that pipes a script to node; this entry uses the marketplace commands instead.
+
+**Install**
+
+```bash
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install power-pages@power-platform-skills
+```
+
+**Repository:** [microsoft/power-platform-skills](https://github.com/microsoft/power-platform-skills) · MIT
 
 </details>
 

@@ -28,6 +28,10 @@ Engineering process, planning, session memory, skill authoring, multi-agent work
 | [MemPalace](https://github.com/MemPalace/mempalace) | MCP server | Local verbatim memory and recall across agent sessions | session memory, mcp, any project | `uv tool install mempalace` | Free |
 | [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) | Skill | Agile planning, architecture, UX and build agents | any project, planning, agile | `npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'` | Free |
 | [PR Lens](https://github.com/coldteadotai/pr-lens) | Skill | Animated architecture and data-flow diagrams of changes | pull requests, architecture, data flow | `npx skills add coldteadotai/pr-lens` | Free* |
+| [Unity Skills](https://github.com/Unity-Technologies/skills) | Skill | Unity Editor skills: UI, audio, web builds, multiplayer, UGS | unity, game dev, c#, urp | `npx skills add Unity-Technologies/skills` | Free |
+| [Task Observer](https://github.com/rebelytics/one-skill-to-rule-them-all) | Skill | Turns session corrections into reviewed skill updates | any project, skill improvement | `npx skills@1.8.1 add rebelytics/one-skill-to-rule-them-all --skill task-observer` | Free |
+| [Replica Skill](https://github.com/Jakeschincariol/replica-skill) | Skill | Clean-room app rebuild pipeline with tests and parity score | app cloning, saas, playwright, product research | `/plugin marketplace add Jakeschincariol/replica-skill` | Free |
+| [Thinking Skills](https://github.com/tjboudreaux/cc-thinking-skills) | Skill | 28 reasoning frameworks for decisions, debugging and risk | any project, decisions, debugging | `npx skills add tjboudreaux/cc-thinking-skills` | Free |
 | [Rust Anything](https://github.com/erkamyaman/rust-anything) | CLI | Port code to Rust and check it against the original | rust, migration, performance | `cargo install rust-anything` | Free |
 | [tstack](https://github.com/t3dotgg/tstack) | Skill | Skills to file, babysit, review and merge PRs | pull requests, code review, github | `git clone https://github.com/t3dotgg/tstack` | Free |
 | [Khazix Skills](https://github.com/KKKKhazix/khazix-skills) | Skill | Doc and memory cleanup, goal briefs, multi-model review | any project, docs cleanup, goals, code review | `/plugin marketplace add KKKKhazix/khazix-skills` | Free |
@@ -726,6 +730,103 @@ npx skills add coldteadotai/pr-lens
 ```
 
 **Repository:** [coldteadotai/pr-lens](https://github.com/coldteadotai/pr-lens) · MIT
+
+</details>
+
+<details>
+<summary><b>Unity Skills</b>: Unity's own skills for editor, build and game services</summary>
+
+**Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor, Cline and other agents that read skills
+
+Unity's collection of skills for working in a Unity project, covering UI, physics, audio, URP, WebGL builds, multiplayer and Unity Gaming Services.
+
+**What it does:** each skill drives the open Unity Editor through the Unity CLI and points the agent at the docs for your project's Unity version. Skills ask for a baseline and a restore point before changes and stop at checkpoints for your approval. Examples include optimize-audio, optimize-web, build-multiplayer-game, build-live-game, migrate-birp-to-urp and implement-in-app-purchases.
+
+**When to use:** when you ask your agent to change or fix something in a Unity project, such as shrinking a web build, setting up in-app purchases or fixing blurry pixel art.
+
+> [!WARNING]
+> The skills run Unity CLI commands against your open Editor and project, and some use WebFetch for documentation. They work best with the Unity CLI installed, and the unity-cli skill mentions a shell install script for it. Claude Code and Codex users can install Unity's official plugin instead, which ships the same skills. Specific to Unity.
+
+**Install**
+
+```bash
+npx skills add Unity-Technologies/skills
+```
+
+**Repository:** [Unity-Technologies/skills](https://github.com/Unity-Technologies/skills)
+
+</details>
+
+<details>
+<summary><b>Task Observer</b>: turns session corrections into reviewed skill updates</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude apps (web, desktop, Cowork)
+
+A meta-skill that watches your work sessions and proposes small updates to your skills, each with its evidence and a written reason.
+
+**What it does:** it logs corrections, repeated workflows and gaps as observation files, then proposes edits to existing skills or flags repeating work as new skill candidates. Changes are staged and nothing touches a skill until you approve and install it. It also checks new skills against cross-cutting principles it has collected.
+
+**When to use:** when you keep correcting the same behavior across sessions and want those fixes to end up in your skills.
+
+> [!WARNING]
+> Installing the skill alone is not enough: add the activation block from the repository to your CLAUDE.md and, in Claude Code, a session-start hook that runs a command in every session. The skill writes observation files to a workspace folder and ships helper bash scripts. An optional, experimental plugin adds a turn-end hook.
+
+**Install**
+
+```bash
+npx skills@1.8.1 add rebelytics/one-skill-to-rule-them-all --skill task-observer
+```
+
+**Repository:** [rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all) · CC-BY-4.0
+
+</details>
+
+<details>
+<summary><b>Replica Skill</b>: rebuild an app clean-room, then fix what users hate</summary>
+
+**Cost:** Free · **Works with:** Claude Code (a single SKILL.md can also be pasted into any chat)
+
+Eleven skills that map an existing app, rebuild its features and flows in your own code, test the clone and plan a launch.
+
+**What it does:** it covers recon, architecture, design tokens, build, backend, Playwright tests, a parity score against the original, review mining for user complaints, rebranding, launch copy and deploy. Standard-library Python tools handle the layout diff, parity score, contrast check and review ranking, and none of them touch the network.
+
+**When to use:** when you want your own version of an app category, or want to find out what an app's users dislike before deciding to build a competitor.
+
+> [!WARNING]
+> Runs Python scripts on your machine (Python 3.8 or newer). The skills rebuild features and flows only, never the original's code, logo, copy or content, and they restrict research to public sources and your own account. Check the original product's terms and local law before shipping. New repository.
+
+**Install**
+
+```bash
+/plugin marketplace add Jakeschincariol/replica-skill
+/plugin install replica-skill@replica-skill
+```
+
+**Repository:** [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Thinking Skills</b>: 28 reasoning frameworks for decisions and debugging</summary>
+
+**Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Codex, Cursor and other Agent Skills tools
+
+A catalog of 28 skills that give an agent a fixed procedure for diagnosing problems, making decisions and managing risk.
+
+**What it does:** each skill lists when to use it and when not to, a numbered procedure, an output format and a verification step. Examples are scientific method for localizing bugs, pre-mortem for launch plans, reversibility for architecture decisions, theory of constraints for bottlenecks and red team for authorized security review. A router skill picks none, one or up to three frameworks for the problem.
+
+**When to use:** when a task needs a clear reasoning frame, such as a vague request, a costly decision or a hard-to-find bug.
+
+> [!NOTE]
+> The skills are manual-only, so the agent runs one only when you name it, for example: Use thinking-pre-mortem to stress-test this launch plan. The repository's own audit rates the measured gain as provisional.
+
+**Install**
+
+```bash
+npx skills add tjboudreaux/cc-thinking-skills
+```
+
+**Repository:** [tjboudreaux/cc-thinking-skills](https://github.com/tjboudreaux/cc-thinking-skills) · MIT
 
 </details>
 

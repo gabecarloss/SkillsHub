@@ -18,6 +18,8 @@ Video made with code, editing, clips for Shorts, motion graphics and video ads.
 | [Drama Skills](https://github.com/zenstory-ai/drama-skills) | Skill | AI short dramas from idea to final cut | video, short dramas, scripts | `npx skills add zenstory-ai/drama-skills -y -g` | Free* |
 | [Hypit](https://github.com/hypit-ai/hypit) | Skill | Clone or author videos as an agent workflow | video, short-form, captions, b-roll | `npx skills add hypit-ai/hypit -g` | Free* |
 | [brag](https://github.com/latent-spaces/brag) | Skill | Turns your project into a short launch video | launch video, web apps, share copy | `npx skills add https://github.com/latent-spaces/brag --skill brag` | Free |
+| [OpenMotion](https://github.com/nexu-io/openmotion) | Skill | Recreate a reference video as editable motion graphics | video recreation, mp4, brand kit | `npx skills add nexu-io/openmotion --skill openmotion` | Free* |
+| [Agent Video Toolkit](https://github.com/digitalsamba/agent-video-toolkit) | Skill | Script, voice, music and render videos with your agent | video, remotion, voiceover, music | `git clone https://github.com/digitalsamba/agent-video-toolkit.git` | Free* |
 | [MiniMax H3 Prompt Writing](https://github.com/MiniMax-AI/MiniMax-H3) | Skill | Structured prompts for MiniMax H3 video generation | minimax h3, video prompts, keyframes | `npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing` | Free* |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Skill | Editable product promo videos from real pages in Remotion | remotion, product promos, beat sync, sfx | `npx skills add Vincentwei1021/video-shotcraft` | Free |
 | [Huashu Motion](https://github.com/alchaincyf/huashu-motion) | Skill | Launch films you edit by pointing at frames | launch video, motion graphics, gsap | `npx skills add alchaincyf/huashu-motion` | Free |
@@ -364,6 +366,59 @@ npx skills add https://github.com/latent-spaces/brag --skill brag
 ```
 
 **Repository:** [latent-spaces/brag](https://github.com/latent-spaces/brag) · MIT
+
+</details>
+
+<details>
+<summary><b>OpenMotion</b>: recreate a reference video as editable motion graphics</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Codex, WorkBuddy and other agents
+
+An open-source agentic video studio that rebuilds a reference video with your own brand kit and exports an MP4.
+
+**What it does:** your agent breaks down the reference video, rebuilds its shots and transitions in HTML, and generates missing assets. Timing is editable in a Studio timeline, and Motion.md files describe shot order, timing and transitions. Companion skills cover production, media, templates and design.
+
+**When to use:** when you want to remake a video or social clip with your own brand and copy, or start a video from a template.
+
+> [!WARNING]
+> The skill connects your agent to a hosted MCP service through OAuth, so it needs a sign-in and sends project data to that service. Image, video, music and voice generation use your own provider API keys, which may cost money. Running from source also needs Node.js, Chrome or Chromium and FFmpeg. The repository owner is not a verified organization, and the repository bundles many third-party design skills in its library folder.
+
+**Install**
+
+```bash
+npx skills add nexu-io/openmotion --skill openmotion
+```
+
+Then ask your agent: Use OpenMotion to connect Cloud MCP, then help me make a video.
+
+**Repository:** [nexu-io/openmotion](https://github.com/nexu-io/openmotion) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Agent Video Toolkit</b>: script, voice, music and render videos</summary>
+
+**Cost:** Free* (cloud GPU usage on your own account) · **Works with:** Claude Code, Codex, OpenCode
+
+A toolkit that lets your agent script, voice, score and render a video.
+
+**What it does:** provides templates (sprint reviews, product demos, release notes, tutorials, vertical explainers), skills for Remotion, voice, music, image and video models and Blender, and tools for voiceover, music, captions and publishing. AI voice, image and music models run on your own cloud GPU account. Slash commands such as `/setup` and `/video` walk you through configuration and project creation.
+
+**When to use:** when you want finished videos made from a template or a sentence, such as product demos, release notes or Shorts.
+
+> [!WARNING]
+> Runs Python and Node tools on your machine and deploys models to your own cloud GPU account (Modal or RunPod), which you pay for. The README reports $0.33 for its 90-second sample video. Needs Node.js 22+, and uv is recommended. The README and setup command mention uv's curl-to-shell installer as an optional step, and the tools decode base64 results returned by the GPU endpoints.
+
+**Install**
+
+```bash
+git clone https://github.com/digitalsamba/agent-video-toolkit.git
+cd agent-video-toolkit
+uv sync
+claude
+```
+
+**Repository:** [digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) · MIT
 
 </details>
 

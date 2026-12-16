@@ -10,6 +10,7 @@ Browser testing and automation, end-to-end tests on web and mobile, and scraping
 | [Argent](https://github.com/software-mansion/argent) | MCP server | Agent drives, tests and profiles mobile and web apps | react native, ios, android, e2e | `npx argent@latest init` | Free |
 | [Browserbase Skills](https://github.com/browserbase/skills) | Skill | Browser automation, UI testing and web research skills | ui testing, browser automation, scraping | `npx skills add browserbase/skills` | Free* |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | CLI | Headless Rust browser with CLI, CDP and MCP modes | scraping, headless browser, cdp, mcp | `git clone https://github.com/h4ckf0r0day/obscura.git` | Free |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP server | Debug, profile and automate a live Chrome browser | web performance, browser debugging, a11y | `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp` | Free |
 | [agent-desktop](https://github.com/vercel-labs/agent-desktop) | CLI | Agent drives desktop apps via accessibility trees | desktop apps, gui automation, macos, windows | `npm install -g agent-desktop` | Free |
 | [agent-device](https://github.com/callstack/agent-device) | CLI | Agents drive and verify apps on mobile, web and TV | mobile, ios, android, app testing | `npm install -g agent-device@nightly-0.22` | Free |
 
@@ -176,6 +177,31 @@ CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 cargo build --release -p obscura-cli --bi
 ```
 
 **Repository:** [h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Chrome DevTools MCP</b>: debug and drive a live Chrome browser</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Copilot and VS Code, Gemini CLI, Cursor and other MCP clients
+
+The Chrome team's MCP server, CLI and skills that let your agent control and inspect a live Chrome browser.
+
+**What it does:** it records performance traces, reads network requests and console messages with source-mapped stack traces, takes screenshots and snapshots, and automates clicks and forms through Puppeteer. Bundled skills cover accessibility audits, cookie and session debugging, LCP optimization, memory leaks and the CLI.
+
+**When to use:** when the agent needs to debug a page, check performance or Core Web Vitals, inspect network calls, or test a flow in a real browser.
+
+> [!WARNING]
+> Runs code on your machine and exposes the browser's content to the agent, so avoid sharing sensitive data in the session. Google collects usage statistics by default (turn off with the no-usage-statistics flag), and performance tools may send trace URLs to the Chrome UX Report API. Officially supports Google Chrome and Chrome for Testing only. Needs Node.js.
+
+**Install**
+
+```bash
+/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins
+```
+
+**Repository:** [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) · BSD-3-Clause
 
 </details>
 
