@@ -11,6 +11,8 @@ Leaner code, current library docs, code review and .NET.
 | [code-review-graph](https://github.com/tirth8205/code-review-graph) | MCP server | Local code graph for reviews and impact analysis | code review, large codebases, refactor | `uv tool install code-review-graph` | Free |
 | [improve](https://github.com/shadcn/improve) | Skill | Audits a repo and writes plans for cheaper agents | any project, code audit, planning | `npx skills add shadcn/improve` | Free |
 | [Anti-Slop Oxlint](https://github.com/dmmulroy/anti-slop) | Skill | Installs strict Oxlint rules for TypeScript | typescript, oxlint, lint rules | `npx skills add dmmulroy/anti-slop --skill install-anti-slop` | Free |
+| [sem](https://github.com/Ataraxy-Labs/sem) | CLI | Entity-level diffs, callers and test impact for agents | any project, code review, refactor | `brew install sem-cli` | Free* |
+| [guard-skills](https://github.com/amElnagdy/guard-skills) | Skill | Guard skills for AI-written code, tests, docs, WordPress | code review, tests, docs, wordpress | `npx skills add amElnagdy/guard-skills` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -219,6 +221,52 @@ npx skills add dmmulroy/anti-slop --skill install-anti-slop
 ```
 
 **Repository:** [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) · MIT
+
+</details>
+
+<details>
+<summary><b>sem</b>: entity-level diffs, callers and impact for git repos</summary>
+
+**Cost:** Free* · **Works with:** Any agent that runs shell commands or speaks MCP
+
+A command-line tool that answers code questions by function, class and method instead of by line.
+
+**What it does:** parses code with tree-sitter and gives one verb per question: `sem find` and `sem grep` for where something is defined or called, `sem impact` for what a change touches and which tests to run, `sem check` to run the project's compiler, linter and tests, and `sem certify` for what a human should review in a commit range. Every verb takes `--json`, and `sem mcp` serves the same verbs as MCP tools.
+
+**When to use:** before a refactor, in code review, or when you want the agent to find callers and affected tests without grepping and reading whole files.
+
+> [!WARNING]
+> This tool runs on your machine. `sem check` executes the repository's own compiler, linter and test commands. The cloud-backed queries are opt-in per repo and need a sem account. The npm package runs a postinstall script that downloads the binary. The repository's own install.sh pipes curl to sh, so use brew or cargo as shown below. If GNU Parallel is installed, its `sem` binary can conflict, so run `sem --version` to check.
+
+**Install**
+
+```bash
+brew install sem-cli
+cargo install --locked sem-cli
+```
+
+**Repository:** [Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>guard-skills</b>: review passes for AI-written code, tests and docs</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode and other agents supported by the skills CLI
+
+Five review skills you run on your agent's output before you commit or merge it.
+
+**What it does:** `clean-code-guard` checks code for catch-all error swallowing, hallucinated APIs and premature abstraction. `test-guard` applies nine rules against mock abuse and duplicate tests. `docs-guard` verifies every symbol and code sample in docs against the source. `wp-guard` and `woo-guard` cover WordPress and WooCommerce escaping, nonces, HPOS and checkout rules.
+
+**When to use:** right after the agent writes or edits code, tests or docs, for example with "Use $test-guard on the tests you just wrote."
+
+**Install**
+
+```bash
+npx skills add amElnagdy/guard-skills
+```
+
+**Repository:** [amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills) · MIT
 
 </details>
 
