@@ -11,6 +11,7 @@ Security audits, security review and release hardening.
 | [Trail of Bits Skills](https://github.com/trailofbits/skills) | Skill | Trail of Bits security audit and testing plugins | security audit, smart contracts, c++, semgrep | `/plugin marketplace add trailofbits/skills` | Free |
 | [Snyk Agent Scan](https://github.com/snyk/agent-scan) | CLI | Scans agents, MCP servers and skills for threats | agent security, mcp servers, skills audit | `brew install snyk-agent-scan` | Free* |
 | [HackSkills](https://github.com/yaklang/hack-skills) | Skill | Pentest and bug bounty playbooks, from recon to exploits | pentesting, bug bounty, web security, ctf | `npx skills add yaklang/hack-skills` | Free |
+| [Zword](https://github.com/sai2fast/zword) | MCP server | Decompile binaries and firmware for the agent | reverse engineering, binaries, firmware | `cargo install --locked --path . --bin zword --bin zword-mcp` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -185,6 +186,33 @@ npx skills add yaklang/hack-skills
 ```
 
 **Repository:** [yaklang/hack-skills](https://github.com/yaklang/hack-skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Zword</b>: reverse engineering and decompiling for agents</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude Desktop, Cursor, Pi, OpenCode, Antigravity
+
+A Rust engine that lets your agent decompile executables, firmware and app packages to typed C pseudocode.
+
+**What it does:** exposes `zword-mcp`, an MCP server, and the `zword` command line. Tools cover finding functions, decompiling, callers and callees, cross-references, string, constant and instruction search, and whole-binary sweeps. Each answer says which parts were read from the file and which were inferred, and cites the original bytes. It reads files and never runs them.
+
+**When to use:** when you ask your agent what an executable, library, APK, IPSW or other binary does, or need the callers of a function in a compiled file.
+
+> [!WARNING]
+> New repository (created in December 2026). It runs a local MCP server and CLI on your machine, and `zword-mcp setup` edits the config of each supported client it finds (use `zword-mcp setup --print` for a dry run). Tools open files only under the import root you choose. Building from source needs a recent Rust toolchain. Prebuilt archives are on the repository's GitHub Releases page.
+
+**Install**
+
+```bash
+git clone https://github.com/sai2fast/zword
+cd zword
+cargo install --locked --path . --bin zword --bin zword-mcp
+zword-mcp setup
+```
+
+**Repository:** [sai2fast/zword](https://github.com/sai2fast/zword) · Apache-2.0
 
 </details>
 

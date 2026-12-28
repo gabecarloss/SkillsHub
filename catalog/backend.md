@@ -14,6 +14,7 @@ Cloud platforms, databases, payments, MCP servers and WordPress.
 | [Power Platform Skills](https://github.com/microsoft/power-platform-skills) | Plugin | Build Power Apps, Pages and Automate solutions | power platform, power apps, dataverse | `/plugin marketplace add microsoft/power-platform-skills` | Free* |
 | [Grafana MCP Server](https://github.com/grafana/mcp-grafana) | MCP server | Grafana dashboards, datasources and queries from the agent | grafana, dashboards, observability | `brew install mcp-grafana` | Free |
 | [Supabase MCP Server](https://github.com/supabase/mcp) | MCP server | Manage Supabase tables, config and queries from the agent | postgres, supabase, database | `claude mcp add --transport http supabase https://mcp.supabase.com/mcp` | Free* |
+| [Kubernetes MCP Server](https://github.com/containers/kubernetes-mcp-server) | MCP server | Kubernetes and OpenShift tools for your agent | kubernetes, openshift, helm, devops | `claude mcp add kubernetes -- npx -y kubernetes-mcp-server@latest` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -268,6 +269,30 @@ claude mcp add --transport http supabase https://mcp.supabase.com/mcp
 ```
 
 **Repository:** [supabase/mcp](https://github.com/supabase/mcp) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>Kubernetes MCP Server</b>: manage Kubernetes and OpenShift from your agent</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude Desktop, VS Code and other MCP clients
+
+A Go MCP server that talks directly to the Kubernetes API, so it needs no `kubectl` or `helm` on the machine.
+
+**What it does:** lists, gets, creates and deletes any Kubernetes or OpenShift resource, and covers pods (logs, top, exec, run), namespaces, events and OpenShift projects. Toolsets add Helm install, list and uninstall, plus Tekton pipeline and task operations. It supports several clusters from your kubeconfig, TOML config files and optional OpenTelemetry tracing.
+
+**When to use:** when you want the agent to inspect or troubleshoot a cluster, read pod logs or manage Helm releases.
+
+> [!WARNING]
+> Runs a local server that uses your kubeconfig, so it can act on your clusters: delete pods, exec into them and install Helm charts. The README's example config sets `read_only = true`, and the docs describe a dedicated read-only ServiceAccount for production.
+
+**Install**
+
+```bash
+claude mcp add kubernetes -- npx -y kubernetes-mcp-server@latest
+```
+
+**Repository:** [containers/kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server) · Apache-2.0
 
 </details>
 

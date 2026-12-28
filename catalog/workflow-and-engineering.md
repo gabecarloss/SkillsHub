@@ -45,6 +45,10 @@ Engineering process, planning, session memory, skill authoring, multi-agent work
 | [Unity MCP](https://github.com/IvanMurzak/Unity-MCP) | MCP server | Agent edits Unity scenes, assets, C# and tests via MCP | unity, game dev, c#, mcp | `npm install -g unity-mcp-cli` | Free |
 | [JS Mastery Skills](https://github.com/jsmastery-pro/skills) | Skill | Spec-driven workflow from scope to shipped code | any project, planning, specs | `npx skills@latest add jsmastery-pro/skills -a claude-code` | Free |
 | [Xcode Build Optimization](https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill) | Skill | Benchmark and speed up Xcode builds with approval gates | xcode, swift, build performance | `npx skills add https://github.com/avdlee/xcode-build-optimization-agent-skill` | Free |
+| [GitLab MCP Server](https://github.com/zereight/gitlab-mcp) | MCP server | GitLab MRs, issues and pipeline logs from the agent | gitlab, merge requests, ci pipelines | `npm install -g @zereight/mcp-gitlab` | Free |
+| [fastsh](https://github.com/QwinkleTee/fastsh) | MCP server | Fast Windows command runner and MCP server for agents | windows, shell, mcp, batch commands | — | Free |
+| [IWE](https://github.com/iwe-org/iwe) | CLI | Markdown notes as a graph your agent can query | markdown, notes, agent memory, mcp | `brew install iwe-org/iwe/iwe` | Free* |
+| [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) | App | Run and watch many coding agents from your phone | mobile, remote agents, ssh, multi-agent | — | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -1160,6 +1164,109 @@ npx skills add https://github.com/avdlee/xcode-build-optimization-agent-skill
 ```
 
 **Repository:** [AvdLee/Xcode-Build-Optimization-Agent-Skill](https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill) · MIT
+
+</details>
+
+<details>
+<summary><b>GitLab MCP Server</b>: GitLab merge requests, pipelines and issues for agents</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, VS Code, GitHub Copilot
+
+An MCP server that gives your agent GitLab projects, merge requests, issues, pipelines and wikis through the GitLab API.
+
+**What it does:** starts with 40 tools, and the agent can call `discover_tools` to turn on more categories (294 tools in total). Examples: `list_merge_request_changed_files` with batched `get_merge_request_file_diff` to review an MR, and `get_pipeline_job_output` with pagination to read job logs. It supports a personal access token or OAuth.
+
+**When to use:** when your team uses GitLab and you want the agent to review merge requests, read failed pipeline logs or manage issues without pasting URLs and diffs into chat.
+
+> [!WARNING]
+> Requires a GitLab account and a personal access token (or OAuth). It runs a local Node.js server on your machine. Set `GITLAB_API_URL` for a self-hosted GitLab. Do not set `GITLAB_TOOLSETS=all`, because it loads almost every tool and uses a large share of the context window.
+
+**Install**
+
+```bash
+npm install -g @zereight/mcp-gitlab
+read -rs GITLAB_PERSONAL_ACCESS_TOKEN && export GITLAB_PERSONAL_ACCESS_TOKEN
+claude mcp add gitlab --transport stdio --scope local --env GITLAB_PERSONAL_ACCESS_TOKEN="$GITLAB_PERSONAL_ACCESS_TOKEN" -- zereight-mcp-gitlab
+```
+
+**Repository:** [zereight/gitlab-mcp](https://github.com/zereight/gitlab-mcp) · MIT
+
+</details>
+
+<details>
+<summary><b>fastsh</b>: fast command runner and MCP server for Windows agents</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Claude Desktop, Cursor, Codex CLI, Windsurf, Copilot CLI, OpenCode and others (24 clients listed in the README)
+
+A standalone Windows executable that gives coding agents one long-running command runner over MCP.
+
+**What it does:** the agent sends commands to a program that is already running, so each tool call skips shell startup. It has 59 built-in commands (`rg`, `fd`, `awk`, `jq`, `sed`, `diff`, `outline`, `fetch` and more), runs several independent commands in one `run_batch` call, and closes orphaned child pipes after 150 ms instead of waiting out a 25 to 60 second timeout. `fetch` returns a compact structural map of a web page.
+
+**When to use:** when your agent runs on Windows 10 or 11 and spends noticeable time on shell startup, repeated searches or stalled commands.
+
+> [!WARNING]
+> Windows only, and a new repository (created in December 2026). The `install` command edits the config of the agents it finds: it adds the MCP server, writes usage rules and, unless you pass `--no-hooks`, adds PreToolUse hooks. It saves `.fastsh.bak` backups, and `fastsh uninstall` removes its changes. Binaries are not Authenticode-signed, so SmartScreen may prompt; check `SHA256SUMS.txt`. Run `install --dry-run` first.
+
+**Install**
+
+```bash
+gh release download --repo QwinkleTee/fastsh --pattern "fastsh-windows-x86_64.exe"
+.\fastsh-windows-x86_64.exe install --dry-run
+.\fastsh-windows-x86_64.exe install --with-rules
+```
+
+**Repository:** [QwinkleTee/fastsh](https://github.com/QwinkleTee/fastsh) · MIT
+
+</details>
+
+<details>
+<summary><b>IWE</b>: Markdown knowledge graph for you and your agents</summary>
+
+**Cost:** Free* · **Works with:** Claude Code, Claude Desktop, Codex, Gemini, Cursor and any MCP client
+
+A Rust CLI, MCP server and language server that turn a folder of Markdown notes into a graph.
+
+**What it does:** builds the hierarchy from ordinary Markdown links, with no database. `iwe find` and `iwe tree` search it, for example `iwe find --included-by project:0 --filter 'status: draft'`. Renaming a note updates every link to it. `iwe update` can check edits against a document schema and stop when the number of changed documents differs from what the agent expected.
+
+**When to use:** when decisions, specs and plans live in Markdown and you want the agent to find and update them across sessions.
+
+> [!WARNING]
+> The CLI and the `iwec` MCP server run on your machine against the folder you point them at. The optional iWe app and iwe.md online workspaces need an account; the CLI does not.
+
+**Install**
+
+```bash
+brew install iwe-org/iwe/iwe
+```
+
+Then run `iwe init` in your notes folder and add the `iwec` MCP server with `--workspace` set to that folder.
+
+**Repository:** [iwe-org/iwe](https://github.com/iwe-org/iwe) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>DSH Go</b>: one app for DeepSeek Harness and other coding agents</summary>
+
+**Cost:** Free · **Works with:** DeepSeek Harness, Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Qwen Code, Goose, Pi and custom ACP agents
+
+A community client for Android, iOS, HarmonyOS, Windows, macOS and Linux that runs and watches coding agents from one interface.
+
+**What it does:** chats with DSH on your phone or switches to other agents in the same UI, and connects to a computer over SSH, DSH Remote or the desktop LAN gateway. Agent Hive puts agents from several devices on one map, with a shared task board and one approval queue. It also ships companion, pet and Tavern modules, which Simple mode hides. Model requests go to the provider you configure.
+
+**When to use:** when you want to start, watch or approve agent runs from your phone or from several machines.
+
+> [!WARNING]
+> A new repository (created in October 2026) licensed AGPL-3.0. The app can connect to remote hosts over SSH and, on Android, control the phone, so grant permissions deliberately. The iOS and HarmonyOS builds are unsigned, the macOS build is not notarized, and desktop builds bundle Node 22. Anonymous aggregate stats can be turned off in Settings.
+
+**Install**
+
+```bash
+# Linux x64 shown; the Releases page also has Android, iOS, HarmonyOS, Windows and macOS builds
+gh release download --repo ccch1mneyyy/dsh-Go --pattern "dsh-go-linux-x64-*.AppImage"
+```
+
+**Repository:** [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) · AGPL-3.0
 
 </details>
 
