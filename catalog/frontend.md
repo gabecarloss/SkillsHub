@@ -43,6 +43,7 @@ UI design, CSS and animation, 3D, mobile apps, design systems, diagrams and slid
 | [Superdesign](https://github.com/superdesigndev/superdesign-skill) | Skill | Design UI, slides and graphics on the Superdesign canvas | ui design, design systems, slide decks | `npx skills add superdesigndev/superdesign-skill` | Free* |
 | [Garden Skills](https://github.com/ConardLi/garden-skills) | Skill | Web design, diagram, video and article skills | web design, diagrams, video | `npx skills add ConardLi/garden-skills` | Free* |
 | [Gemini DemoLab](https://github.com/google-gemini/demolab) | Skill | Gemini frontend design, deep research and parallax sites | web design, ui, research, parallax | `npx skills add google-gemini/demolab --skill gemini-frontend-design` | Free* |
+| [ibelick Skills](https://github.com/ibelick/skills) | Skill | UI cleanup, accessibility, motion and design extraction | ui, accessibility, css animation | `npx skills add ibelick/skills` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -1029,6 +1030,30 @@ npx skills add google-gemini/demolab --skill nano-banana-parallax
 ```
 
 **Repository:** [google-gemini/demolab](https://github.com/google-gemini/demolab) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>ibelick Skills</b>: UI cleanup, accessibility and motion skills</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other agents supported by the skills CLI
+
+A pack of 16 UI skills for cleaning up interfaces, fixing accessibility and animation jank, and extracting a design's taste.
+
+**What it does:** `baseline-ui` enforces rules on spacing, typography, animation and z-index. `fixing-accessibility`, `fixing-motion-performance` and `fixing-metadata` audit a file and report violations with fixes. `improve-ui` audits a surface and writes plans without touching source. `extract-taste`, `create-design-md` and the canvas skills turn a reference into code and design tokens.
+
+**When to use:** after the agent builds UI, with `/baseline-ui <file>` or `/fixing-accessibility <file>`, or when you want to copy the style of a site or image.
+
+> [!WARNING]
+> New repository, created in late 2026. Some skills (`extract-taste`, `find-references`, `session-reels`) run bundled Node scripts on your machine, and `session-reels` reads your past coding-agent sessions. Check the skill's SKILL.md before using those.
+
+**Install**
+
+```bash
+npx skills add ibelick/skills
+```
+
+**Repository:** [ibelick/skills](https://github.com/ibelick/skills) · MIT
 
 </details>
 

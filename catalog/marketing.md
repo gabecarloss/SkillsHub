@@ -14,6 +14,7 @@ Marketing copy, SEO, app store optimization and social media.
 | [Founder Skill](https://github.com/Jakeschincariol/founder-skill) | Skill | Validate a business idea: buyers, pricing, margins, launch | startups, pricing, unit economics, launch | `/plugin marketplace add Jakeschincariol/founder-skill` | Free |
 | [Digital Marketing Pro](https://github.com/indranilbanerjee/digital-marketing-pro) | Plugin | 164 marketing skills: strategy, SEO, ads, content | marketing, seo, paid ads, agencies | `claude plugin install digital-marketing-pro --marketplace indranilbanerjee/neels-plugins` | Free* |
 | [OpenSEO](https://github.com/every-app/open-seo) | Plugin | SEO research and audits with real data through MCP | seo, keyword research, audits | `/plugin marketplace add every-app/open-seo` | Free* |
+| [App Store Screenshots](https://github.com/ParthJadhav/app-store-screenshots) | Skill | Editor and export for App Store and Play screenshots | ios, android, app store, screenshots | `npx skills add ParthJadhav/app-store-screenshots` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -277,6 +278,30 @@ An open source alternative to Semrush and Ahrefs, with an MCP server and skills 
 ```
 
 **Repository:** [every-app/open-seo](https://github.com/every-app/open-seo) · MIT
+
+</details>
+
+<details>
+<summary><b>App Store Screenshots</b>: editor for store screenshots</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Cursor, Windsurf, OpenCode, Codex and other agents supported by the skills CLI
+
+A skill that sets up a Next.js editor for making App Store and Google Play marketing screenshots.
+
+**What it does:** copies a prebuilt editor into your project, asks about your app, screenshots, platforms, locales and style, then lets you edit copy and layout on a connected canvas with real device frames. It saves the deck to `app-store-screenshots.json` and exports PNG bundles at the sizes Apple and Google require.
+
+**When to use:** when you need store screenshots for an iOS, Mac or Android app and want to iterate on them in the browser.
+
+> [!WARNING]
+> The skill scaffolds a project, installs dependencies with your package manager and starts a local dev server. It works from your own app screenshots, which you must supply.
+
+**Install**
+
+```bash
+npx skills add ParthJadhav/app-store-screenshots
+```
+
+**Repository:** [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) · MIT
 
 </details>
 

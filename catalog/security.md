@@ -10,6 +10,7 @@ Security audits, security review and release hardening.
 | [SkillSpector](https://github.com/NVIDIA/SkillSpector) | CLI | Scans agent skills for malicious patterns before install | skill vetting, supply chain, prompt injection | `python -m pip install --upgrade skillspector` | Free* |
 | [Trail of Bits Skills](https://github.com/trailofbits/skills) | Skill | Trail of Bits security audit and testing plugins | security audit, smart contracts, c++, semgrep | `/plugin marketplace add trailofbits/skills` | Free |
 | [Snyk Agent Scan](https://github.com/snyk/agent-scan) | CLI | Scans agents, MCP servers and skills for threats | agent security, mcp servers, skills audit | `brew install snyk-agent-scan` | Free* |
+| [HackSkills](https://github.com/yaklang/hack-skills) | Skill | Pentest and bug bounty playbooks, from recon to exploits | pentesting, bug bounty, web security, ctf | `npx skills add yaklang/hack-skills` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -160,6 +161,30 @@ export SNYK_TOKEN=your-api-token-here
 ```
 
 **Repository:** [snyk/agent-scan](https://github.com/snyk/agent-scan) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>HackSkills</b>: offensive security playbooks for authorized testing</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and other Agent Skills clients
+
+A pack of about 100 security skills with one master skill that routes to the right topic.
+
+**What it does:** the `hack` skill first checks authorization, role, scope and what counts as success, then routes to topic skills such as SQL injection, SSRF, JWT and OAuth attacks, recon, Android and iOS testing, Active Directory, Kubernetes and container escapes. Each topic has commands and payload tables. A blue-team path covers alert triage and detection rules.
+
+**When to use:** for authorized bug bounty work, penetration tests, CTFs, code audits and security research.
+
+> [!WARNING]
+> The skills contain offensive payloads and commands. The master skill tells the agent to refuse without written authorization, but you are responsible for staying in scope. Some files quote attacks such as piping curl to a shell or reading SSH keys as examples to test for.
+
+**Install**
+
+```bash
+npx skills add yaklang/hack-skills
+```
+
+**Repository:** [yaklang/hack-skills](https://github.com/yaklang/hack-skills) · MIT
 
 </details>
 

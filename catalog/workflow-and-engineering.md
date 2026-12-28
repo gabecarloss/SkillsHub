@@ -41,6 +41,10 @@ Engineering process, planning, session memory, skill authoring, multi-agent work
 | [kicad-happy](https://github.com/aklofas/kicad-happy) | Skill | KiCad schematic and PCB review, EMC, SPICE, BOM | kicad, pcb design, electronics | `/plugin marketplace add aklofas/kicad-happy` | Free* |
 | [MATLAB MCP Server](https://github.com/matlab/matlab-mcp-server) | MCP server | Run and check MATLAB code from your agent | matlab, numerical computing, simulation | `go install github.com/matlab/matlab-mcp-server/cmd/matlab-mcp-server@latest` | Free* |
 | [Darwin Skill](https://github.com/alchaincyf/darwin-skill) | Skill | Score and evolve your skills with blind A/B runs | agent skills, evals, skill tuning | `npx skills add alchaincyf/darwin-skill` | Free |
+| [Azure DevOps MCP Server](https://github.com/microsoft/azure-devops-mcp) | MCP server | Azure DevOps work items, repos and pipelines from the agent | azure devops, work items, pipelines | `npx -y @azure-devops/mcp {organization}` | Free* |
+| [Unity MCP](https://github.com/IvanMurzak/Unity-MCP) | MCP server | Agent edits Unity scenes, assets, C# and tests via MCP | unity, game dev, c#, mcp | `npm install -g unity-mcp-cli` | Free |
+| [JS Mastery Skills](https://github.com/jsmastery-pro/skills) | Skill | Spec-driven workflow from scope to shipped code | any project, planning, specs | `npx skills@latest add jsmastery-pro/skills -a claude-code` | Free |
+| [Xcode Build Optimization](https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill) | Skill | Benchmark and speed up Xcode builds with approval gates | xcode, swift, build performance | `npx skills add https://github.com/avdlee/xcode-build-optimization-agent-skill` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -1059,6 +1063,103 @@ npx skills add alchaincyf/darwin-skill
 ```
 
 **Repository:** [alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill) · MIT
+
+</details>
+
+<details>
+<summary><b>Azure DevOps MCP Server</b>: Azure DevOps work items, repos and pipelines for your agent</summary>
+
+**Cost:** Free* (requires an Azure DevOps organization) · **Works with:** VS Code with GitHub Copilot, Visual Studio 2022, Codex, Claude Code, Cursor, OpenCode, Kilo Code
+
+Microsoft's MCP server that lets an agent work with Azure DevOps.
+
+**What it does:** exposes tools for projects, work items, repositories, pull requests, pipelines and builds, wikis, test plans, and advanced security. Prompts such as "List my work items for project 'Contoso'" or "Create a wiki page" map to those tools. The local server can load only the tool groups you need with the `-d` domains option.
+
+**When to use:** when your team tracks work in Azure DevOps and you want the agent to read or update it directly. The repository recommends Microsoft's hosted remote server for most setups and keeps this local stdio server for cases that need it.
+
+> [!WARNING]
+> Requires an Azure DevOps organization and a Microsoft account with access to it. The local server runs on your machine through npx and can change work items, wikis and repositories. The npm package is published without provenance.
+
+**Install**
+
+```bash
+npx -y @azure-devops/mcp {organization}
+```
+
+**Repository:** [microsoft/azure-devops-mcp](https://github.com/microsoft/azure-devops-mcp) · MIT
+
+</details>
+
+<details>
+<summary><b>Unity MCP</b>: AI agent tools for the Unity Editor</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, GitHub Copilot, Gemini and other MCP clients
+
+An MCP server, Unity package and CLI that connect your agent to the Unity Editor and to a running game.
+
+**What it does:** exposes tools to read and change scenes, prefabs and assets, run C# in the Editor, run tests, take screenshots and read the console. Any C# method can be turned into a tool. The `unity-mcp-cli` command installs the plugin into a project and configures your agent.
+
+**When to use:** for Unity projects where you want the agent to edit scenes and prefabs, fix failing EditMode tests, or inspect console errors.
+
+> [!WARNING]
+> Runs a local server and a Unity plugin on your machine, and its C# execution tool can run code in the Editor. The local server starts with auth `none` and listens only on 127.0.0.1, so switch to `token` if others use the machine. The Cloud connection option needs a browser sign-in. Requires Unity 2022.3 or newer and Node.js 22.14 or newer for the CLI.
+
+**Install**
+
+```bash
+npm install -g unity-mcp-cli
+unity-mcp-cli install-plugin ./MyUnityProject
+```
+
+**Repository:** [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) · Apache-2.0
+
+</details>
+
+<details>
+<summary><b>JS Mastery Skills</b>: a spec-driven workflow from scope to shipped code</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and other Agent Skills clients
+
+Nine skills, one per phase, that take a change from a rough idea to verified and documented code.
+
+**What it does:** `/scope` plans the work, `/audit` writes the AGENTS.md context files, `/architect` records a design decision as a spec, `/develop` builds from that spec, `/check` verifies the running app or reviews the diff on a second model, `/test` writes tests, `/document` writes PR text and changelogs, `/sync` keeps docs current, and `/debug` finds the root cause of a bug. State lives in files, so work continues across sessions.
+
+**When to use:** when you want a repeatable process for a new product or a feature in an existing codebase. You can run only the phases a change needs, for example `/debug` alone for a bug.
+
+> [!NOTE]
+> The skills write files into your repository (docs/specs, docs/scope, AGENTS.md), so review the diff after each run.
+
+**Install**
+
+```bash
+npx skills@latest add jsmastery-pro/skills -a claude-code
+```
+
+**Repository:** [jsmastery-pro/skills](https://github.com/jsmastery-pro/skills) · MIT
+
+</details>
+
+<details>
+<summary><b>Xcode Build Optimization</b>: benchmark and speed up Xcode builds</summary>
+
+**Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+
+Six skills that benchmark an Xcode project, find what slows its builds, and fix only the changes you approve.
+
+**What it does:** an orchestrator benchmarks clean and incremental builds, then runs specialist analyzers for compile hotspots, project settings and Swift Package Manager overhead. It writes a plan to `.build-benchmark/optimization-plan.md` with approval checkboxes. A fixer applies the checked items and re-benchmarks to verify the result.
+
+**When to use:** when Xcode builds feel slow, when a clean or incremental build time has regressed, or before tuning build settings and script phases.
+
+> [!WARNING]
+> Needs macOS with Xcode. The skills run `xcodebuild` and bundled Python scripts on your machine, and the fixer edits project files once you approve items. Install all six skills, because the orchestrator depends on the specialist ones.
+
+**Install**
+
+```bash
+npx skills add https://github.com/avdlee/xcode-build-optimization-agent-skill
+```
+
+**Repository:** [AvdLee/Xcode-Build-Optimization-Agent-Skill](https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill) · MIT
 
 </details>
 
