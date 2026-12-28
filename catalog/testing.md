@@ -13,6 +13,7 @@ Browser testing and automation, end-to-end tests on web and mobile, and scraping
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP server | Debug, profile and automate a live Chrome browser | web performance, browser debugging, a11y | `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp` | Free |
 | [agent-desktop](https://github.com/vercel-labs/agent-desktop) | CLI | Agent drives desktop apps via accessibility trees | desktop apps, gui automation, macos, windows | `npm install -g agent-desktop` | Free |
 | [agent-device](https://github.com/callstack/agent-device) | CLI | Agents drive and verify apps on mobile, web and TV | mobile, ios, android, app testing | `npm install -g agent-device@nightly-0.22` | Free |
+| [Lusor](https://github.com/lusor-ai/lusor) | Skill | Agents drive real iPhone and Android apps | mobile, android, ios, app testing | `npx skills add lusor-ai/lusor` | Free* |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -251,6 +252,30 @@ npm install -g agent-device@nightly-0.22
 ```
 
 **Repository:** [callstack/agent-device](https://github.com/callstack/agent-device) · MIT
+
+</details>
+
+<details>
+<summary><b>Lusor</b>: drive real iPhone and Android apps from your agent</summary>
+
+**Cost:** Free* (local CLI is free; Lusor Cloud Phones are $40/month per phone) · **Works with:** Claude, ChatGPT, Cursor, Codex, Grok, Hermes, OpenCode, Pi
+
+Skills, a plugin and a CLI that let an agent operate real mobile apps on your own phone or on a cloud phone.
+
+**What it does:** ships a skill pack for apps such as Airbnb, Gmail, Google Maps, Slack, Spotify, Uber and a web browser skill, plus a plugin with 19 `lusor_*` MCP tools and `/setup`, `/agent`, `/scrape`, `/map`, `/crawl` and `/interact` commands. Locally it works with Android over Wi-Fi, USB `adb` or an emulator, and with iPhone through a WebDriverAgent runner on a Mac with Xcode.
+
+**When to use:** when a task needs a real signed-in mobile app, such as reading app data, QA on a device or a repeatable phone flow.
+
+> [!WARNING]
+> Requires a Lusor account for cloud phones, the hosted MCP server and personal iPhone pairing; cloud phones are paid. The plugin connects to Lusor's hosted MCP service, so your phone content goes through it. The agent acts inside signed-in apps, so review what it is allowed to do. The README's AndroidWorld benchmark is the vendor's own, and a new repository (created in October 2026).
+
+**Install**
+
+```bash
+npx skills add lusor-ai/lusor
+```
+
+**Repository:** [lusor-ai/lusor](https://github.com/lusor-ai/lusor) · MIT
 
 </details>
 

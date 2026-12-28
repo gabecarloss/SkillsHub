@@ -26,6 +26,7 @@ Writing, notes, office documents, research, learning and Google Workspace.
 | [Excel MCP Server](https://github.com/haris-musa/excel-mcp-server) | MCP server | Create and edit Excel files with charts and PivotTables | excel, xlsx, pivot tables, charts | `claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks` | Free |
 | [Bright Data MCP](https://github.com/brightdata/brightdata-mcp) | MCP server | Web search, scraping and browser tools for agents | web scraping, research, search | `claude mcp add --transport http brightdata "https://mcp.brightdata.com/mcp?token=YOUR_API_TOKEN"` | Free* |
 | [Tavily MCP](https://github.com/tavily-ai/tavily-mcp) | MCP server | Web search, extract, map and crawl for the agent | web search, research, crawling | `claude mcp add --transport http tavily https://mcp.tavily.com/mcp` | Free* |
+| [MCP Server Chart](https://github.com/antvis/mcp-server-chart) | MCP server | Generate 25+ chart types from your agent | charts, data analysis, visualization | `npx -y @antv/mcp-server-chart` | Free |
 
 `*` in the Cost column means optional paid parts or restrictions, explained in the entry's notes below.
 
@@ -610,6 +611,32 @@ claude mcp add --transport http tavily https://mcp.tavily.com/mcp
 ```
 
 **Repository:** [tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp) · MIT
+
+</details>
+
+<details>
+<summary><b>MCP Server Chart</b>: generate charts from your agent with AntV</summary>
+
+**Cost:** Free · **Works with:** Claude, VS Code, Cline, Cherry Studio, Cursor and other MCP clients
+
+An MCP server from the AntV team that turns data into charts through one tool per chart type.
+
+**What it does:** exposes tools such as `generate_bar_chart`, `generate_line_chart`, `generate_pie_chart`, `generate_sankey_chart`, `generate_mind_map` and `generate_flow_diagram`, covering more than 25 chart types including maps. You can filter tools with `DISABLED_TOOLS` and run it over SSE or streamable HTTP.
+
+**When to use:** when you want the agent to draw a chart or diagram from data it has just analyzed.
+
+> [!WARNING]
+> Runs a Node process on your machine through `npx`. The npm package is published without provenance, so the installed code may not match this repository. The README has a Private Deployment section (`VIS_REQUEST_SERVER`) for rendering on your own server, so check it before charting sensitive data.
+
+**Install**
+
+```bash
+npx -y @antv/mcp-server-chart
+```
+
+Then add it to your MCP client config with `"command": "npx"` and `"args": ["-y", "@antv/mcp-server-chart"]`.
+
+**Repository:** [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart) · MIT
 
 </details>
 
